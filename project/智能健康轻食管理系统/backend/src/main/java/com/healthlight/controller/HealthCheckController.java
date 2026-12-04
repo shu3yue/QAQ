@@ -20,7 +20,7 @@ import java.util.Map;
 
 /**
  * 后端服务中心 / 健康检查 / 状态 API
- * 浏览器直接访问 http://localhost:8080/api/ 会渲染 static/index.html（深色大屏欢迎页）
+ * 浏览器直接访问 http://localhost:8086/api/ 会渲染 static/index.html（深色大屏欢迎页）
  * JSON 状态接口: GET /api/status
  */
 @RestController

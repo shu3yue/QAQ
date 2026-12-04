@@ -17,10 +17,10 @@ if errorlevel 1 goto nojava
 
 :run
 echo 正在启动服务，请稍候...
-echo 启动成功后浏览器会自动打开：http://localhost:8080
+echo 启动成功后浏览器会自动打开：http://localhost:8086
 echo 关闭本窗口即可停止服务。
 echo.
-start "" http://localhost:8080
+start "" http://localhost:8086
 "%JAVA_EXE%" -jar "%~dp0health-light.jar"
 echo.
 echo 服务已停止。

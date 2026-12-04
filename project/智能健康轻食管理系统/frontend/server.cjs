@@ -3,8 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve(process.argv[2] || path.join(__dirname, 'dist'));
 const port = Number(process.env.PORT || 5173);
-// 后端地址可通过环境变量覆盖，默认本机 8080
-const API_TARGET = process.env.API_TARGET || 'http://127.0.0.1:8080';
+// 后端地址可通过环境变量覆盖，默认本机 8086
+const API_TARGET = process.env.API_TARGET || 'http://127.0.0.1:8086';
 const apiTarget = new URL(API_TARGET);
 // 兜底：任何未捕获异常只记日志，不让进程退出
 process.on('uncaughtException', (e) => {
@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
     });
     proxyReq.on('error', () => {
       res.writeHead(502, { 'Content-Type': 'application/json;charset=utf-8' });
-      res.end(JSON.stringify({ code: 502, message: '后端未启动，请先在 IDEA 中运行 HealthLightApplication（端口 8080）' }));
+      res.end(JSON.stringify({ code: 502, message: '后端未启动，请先运行 health-light.jar（端口 8086）' }));
     });
     req.pipe(proxyReq);
     return;

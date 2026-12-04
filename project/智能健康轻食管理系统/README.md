@@ -9,7 +9,7 @@ Spring Boot + Vue 3 前后端分离项目，已改造为**免安装、可移植*
 
 ### Windows
 
-双击根目录 **`start.bat`**，等待几秒后浏览器会自动打开 <http://localhost:8080>。
+双击根目录 **`start.bat`**，等待几秒后浏览器会自动打开 <http://localhost:8086>。
 关闭命令行窗口即停止服务。
 
 > 项目自带 `runtime/`（Windows 64 位 JRE 8），无需另外安装 Java。
@@ -22,7 +22,7 @@ Spring Boot + Vue 3 前后端分离项目，已改造为**免安装、可移植*
 
 > 若系统未安装 Java，请先安装 JDK 8 及以上版本。
 
-启动成功后访问：<http://localhost:8080>
+启动成功后访问：<http://localhost:8086>
 
 ---
 
@@ -101,7 +101,7 @@ npm install
 npm run dev
 ```
 
-开发模式下前端运行在 <http://localhost:5173>，通过 Vite 代理访问 8080 后端。
+开发模式下前端运行在 <http://localhost:5173>，通过 Vite 代理访问 8086 后端。
 修改完成后重新执行 `npm run build`，把 `frontend/dist` 的内容复制到
 `backend/src/main/resources/static/`，再执行 `mvn package` 即可生成新的 jar。
 
@@ -115,8 +115,8 @@ npm run dev
 **2. 浏览器提示无法访问**
 等待 5~10 秒再刷新；若仍失败，查看命令行窗口中的报错信息。
 
-**3. 8080 端口被占用**
-关闭占用 8080 端口的程序（常见为已启动的旧实例），或在 `backend/src/main/resources/application.yml` 中修改 `server.port` 后重新打包。
+**3. 8086 端口被占用**
+关闭占用 8086 端口的程序（常见为已启动的旧实例），或在 `backend/src/main/resources/application.yml` 中修改 `server.port` 后重新打包。
 
 **4. 想换一台电脑使用**
 把整个文件夹压缩后拷贝到新电脑，解压后双击 `start.bat` 即可，无需安装任何环境。

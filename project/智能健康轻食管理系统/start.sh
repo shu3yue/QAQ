@@ -27,14 +27,14 @@ if [ -n "$JAVA_MAJOR" ] && [ "$JAVA_MAJOR" -gt 21 ]; then
 fi
 
 echo "正在启动服务，请稍候..."
-echo "访问地址：http://localhost:8080"
+echo "访问地址：http://localhost:8086"
 echo "按 Ctrl+C 停止服务。"
 echo
 
 if command -v xdg-open >/dev/null 2>&1; then
-  (sleep 4; xdg-open http://localhost:8080 >/dev/null 2>&1) &
+  (sleep 4; xdg-open http://localhost:8086 >/dev/null 2>&1) &
 elif command -v open >/dev/null 2>&1; then
-  (sleep 4; open http://localhost:8080 >/dev/null 2>&1) &
+  (sleep 4; open http://localhost:8086 >/dev/null 2>&1) &
 fi
 
 exec "$JAVA_EXE" -jar health-light.jar
