@@ -9,7 +9,19 @@ Spring Boot + Vue 3 前后端分离项目，已改造为**免安装、可移植*
 
 ### Windows
 
-双击根目录 **`start.bat`**，等待几秒后浏览器会自动打开 <http://localhost:8086>。
+**首次运行前必须先解除锁定**（压缩包从网络下载后，Windows 会拦截里面的 java.exe 和 jar）：
+
+1. 右键下载的 **zip 压缩包** → 属性 → 常规 → 勾选 **“解除锁定”** → 确定
+2. 再右键 → **全部解压缩**（不要直接在压缩包预览窗口里双击）
+3. 进入解压后的文件夹，双击 **`start.bat`**
+
+如果已经解压了，在解压后的文件夹里打开 PowerShell 执行：
+
+```powershell
+Get-ChildItem -Recurse | Unblock-File
+```
+
+然后重新双击 `start.bat`。等待几秒后浏览器会自动打开 <http://localhost:8086>。
 关闭命令行窗口即停止服务。
 
 > 项目自带 `runtime/`（Windows 64 位 JRE 8），无需另外安装 Java。
