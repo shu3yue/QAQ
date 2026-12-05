@@ -18,7 +18,11 @@
 
       <el-row :gutter="16">
         <el-col :span="8" v-for="item in filteredList" :key="item.id" style="margin-bottom:16px">
-          <el-card class="dish-card card-hover" shadow="hover">
+          <el-card
+            class="dish-card card-hover"
+            shadow="hover"
+            :style="{ '--dish-image': `url(${dishImage(item)})` }"
+          >
             <div class="dish-info">
               <h3>{{ item.name }}</h3>
               <el-tag size="small">{{ item.category }}</el-tag>
@@ -88,6 +92,10 @@ const totalAmount = computed(() => {
   return cart.value.reduce((sum, item) => sum + item.price * item.quantity, 0)
 })
 
+function dishImage(item) {
+  return item.image || `/images/dishes/${item.id}.webp`
+}
+
 function addToCart(item) {
   const exist = cart.value.find(c => c.id === item.id)
   if (exist) {
@@ -126,7 +134,24 @@ onMounted(loadDishes)
   height: 100%;
 }
 .dish-card :deep(.el-card__body) {
+  position: relative;
+  overflow: hidden;
   padding: 16px;
+}
+.dish-card :deep(.el-card__body)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--dish-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.dish-info {
+  position: relative;
+  z-index: 1;
 }
 .dish-info h3 {
   margin: 0 0 8px;

@@ -1,41 +1,43 @@
 <template>
   <el-card>
     <template #header><b>💪 我的健康档案</b></template>
-    <el-form :model="form" :rules="rules" ref="formRef" label-width="120px" style="max-width: 600px">
-      <el-form-item label="性别">
-        <el-radio-group v-model="form.gender">
-          <el-radio value="男">男</el-radio>
-          <el-radio value="女">女</el-radio>
-        </el-radio-group>
-      </el-form-item>
-      <el-form-item label="年龄">
-        <el-input-number v-model="form.age" :min="1" :max="120" />
-      </el-form-item>
-      <el-form-item label="身高(cm)" prop="height">
-        <el-input-number v-model="form.height" :min="50" :max="250" :precision="1" />
-      </el-form-item>
-      <el-form-item label="体重(kg)" prop="weight">
-        <el-input-number v-model="form.weight" :min="20" :max="300" :precision="1" />
-      </el-form-item>
-      <el-form-item label="目标体重(kg)">
-        <el-input-number v-model="form.targetWeight" :min="20" :max="300" :precision="1" />
-      </el-form-item>
-      <el-form-item label="活动量">
-        <el-select v-model="form.activityLevel" style="width: 200px">
-          <el-option label="低（久坐办公室）" value="LOW" />
-          <el-option label="中（适量运动）" value="MODERATE" />
-          <el-option label="高（经常锻炼）" value="HIGH" />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="饮食目标">
-        <el-select v-model="form.dietGoal" style="width: 200px">
-          <el-option label="减脂" value="LOSE_WEIGHT" />
-          <el-option label="维持健康" value="KEEP" />
-          <el-option label="增肌" value="GAIN_MUSCLE" />
-        </el-select>
-      </el-form-item>
+    <el-form :model="form" :rules="rules" ref="formRef" label-width="120px" class="health-form">
+      <div class="health-form-grid">
+        <el-form-item label="性别">
+          <el-radio-group v-model="form.gender">
+            <el-radio value="男">男</el-radio>
+            <el-radio value="女">女</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="年龄">
+          <el-input-number v-model="form.age" :min="1" :max="120" />
+        </el-form-item>
+        <el-form-item label="身高(cm)" prop="height">
+          <el-input-number v-model="form.height" :min="50" :max="250" :precision="1" />
+        </el-form-item>
+        <el-form-item label="体重(kg)" prop="weight">
+          <el-input-number v-model="form.weight" :min="20" :max="300" :precision="1" />
+        </el-form-item>
+        <el-form-item label="目标体重(kg)">
+          <el-input-number v-model="form.targetWeight" :min="20" :max="300" :precision="1" />
+        </el-form-item>
+        <el-form-item label="活动量">
+          <el-select v-model="form.activityLevel">
+            <el-option label="低（久坐办公室）" value="LOW" />
+            <el-option label="中（适量运动）" value="MODERATE" />
+            <el-option label="高（经常锻炼）" value="HIGH" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="饮食目标">
+          <el-select v-model="form.dietGoal">
+            <el-option label="减脂" value="LOSE_WEIGHT" />
+            <el-option label="维持健康" value="KEEP" />
+            <el-option label="增肌" value="GAIN_MUSCLE" />
+          </el-select>
+        </el-form-item>
+      </div>
 
-      <el-form-item>
+      <el-form-item class="form-actions">
         <el-button type="primary" @click="handleSave" :loading="saving">保存</el-button>
         <el-button @click="handleReset">重置</el-button>
       </el-form-item>
@@ -146,6 +148,28 @@ onMounted(loadData)
 </script>
 
 <style scoped>
+.health-form {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.health-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+}
+.health-form-grid :deep(.el-input-number),
+.health-form-grid :deep(.el-select) {
+  width: 100%;
+}
+.form-actions :deep(.el-form-item__content) {
+  justify-content: center;
+  margin-left: 0 !important;
+}
+@media (max-width: 768px) {
+  .health-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .bmi-section {
   text-align: center;
   padding: 20px;

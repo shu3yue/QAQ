@@ -1,0 +1,1 @@
+import{r}from"./request-81Lj5oOK.js";const t=e=>r.post("/record/add",e),d=e=>r.get("/record/list",{params:{date:e}}),o=e=>r.post("/record/delete",{id:e}),a=(e=7)=>r.get("/record/trend",{params:{days:e}});export{t as a,o as d,a as g,d as l};
