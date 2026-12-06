@@ -42,8 +42,8 @@
         </el-tabs>
 
         <div class="tips">
-          <p>💡 测试账号：admin / admin123（管理员）</p>
-          <p>💡 测试账号：user01 / admin123（普通用户）</p>
+          <p>💡 测试账号：admin / 123456（管理员）</p>
+          <p>💡 测试账号：user01 / 123456（普通用户）</p>
         </div>
       </div>
     </div>

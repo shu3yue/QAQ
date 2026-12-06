@@ -1,0 +1,1 @@
+import{r as t}from"./request-BF9ha2PO.js";const a=o=>t.post("/favorite/add",{dishId:o}),r=o=>t.post("/favorite/remove",{dishId:o}),s=()=>t.get("/favorite/list"),i=()=>t.get("/favorite/count");export{a,i as c,s as l,r};

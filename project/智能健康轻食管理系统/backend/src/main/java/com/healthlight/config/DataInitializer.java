@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
@@ -28,6 +29,7 @@ public class DataInitializer implements ApplicationRunner {
     public void run(ApplicationArguments args) throws Exception {
         try (Connection connection = dataSource.getConnection()) {
             if (tableExists(connection)) {
+                migrateDefaultPasswords(connection);
                 return;
             }
             ResourceDatabasePopulator populator = new ResourceDatabasePopulator();
@@ -38,6 +40,21 @@ public class DataInitializer implements ApplicationRunner {
             System.out.println("========================================");
             System.out.println("  内置数据库初始化完成（首次启动）");
             System.out.println("========================================");
+        }
+    }
+
+    /**
+     * 兼容旧数据：若默认账号仍在使用旧密码 admin123，则统一升级为 123456。
+     * 已自行修改过密码的账号不会被覆盖。
+     */
+    private void migrateDefaultPasswords(Connection connection) throws Exception {
+        String oldHash = "0192023a7bbd73250516f069df18b500"; // admin123
+        String newHash = "e10adc3949ba59abbe56e057f20f883e"; // 123456
+        try (PreparedStatement ps = connection.prepareStatement(
+                "UPDATE `user` SET `password` = ? WHERE `username` IN ('admin', 'user01', 'user02') AND `password` = ?")) {
+            ps.setString(1, newHash);
+            ps.setString(2, oldHash);
+            ps.executeUpdate();
         }
     }
 

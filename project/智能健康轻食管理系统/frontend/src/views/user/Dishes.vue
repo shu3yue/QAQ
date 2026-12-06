@@ -18,12 +18,16 @@
 
       <el-row :gutter="16">
         <el-col :span="8" v-for="item in filteredList" :key="item.id" style="margin-bottom:16px">
-          <el-card class="dish-card card-hover" shadow="hover">
+          <el-card
+            class="dish-card card-hover"
+            shadow="hover"
+            :style="{ '--dish-image': `url(/images/dishes/${item.id}.webp)` }"
+          >
             <div class="dish-info">
               <h3>{{ item.name }}</h3>
               <el-tag size="small">{{ item.category }}</el-tag>
               <p class="desc">{{ item.description }}</p>
-              <el-descriptions :column="2" size="small" style="margin-top:8px">
+              <el-descriptions :column="2" style="margin-top:8px">
                 <el-descriptions-item label="热量">{{ item.calories }} kcal</el-descriptions-item>
                 <el-descriptions-item label="蛋白质">{{ item.protein }} g</el-descriptions-item>
                 <el-descriptions-item label="脂肪">{{ item.fat }} g</el-descriptions-item>
@@ -124,19 +128,59 @@ onMounted(loadDishes)
 <style scoped>
 .dish-card {
   height: 100%;
+  background: transparent;
+  border: none;
 }
 .dish-card :deep(.el-card__body) {
+  position: relative;
+  overflow: hidden;
   padding: 16px;
+  background: transparent;
+}
+.dish-card :deep(.el-card__body)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--dish-image);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+}
+.dish-info {
+  position: relative;
+  z-index: 1;
 }
 .dish-info h3 {
   margin: 0 0 8px;
-  color: #303133;
+  color: #111827;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.7);
 }
 .desc {
-  font-size: 12px;
-  color: #909399;
+  font-size: 14px;
+  color: #1f2937;
+  line-height: 1.5;
   margin: 8px 0;
-  min-height: 36px;
+  min-height: 42px;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.7);
+}
+.dish-card :deep(.el-descriptions) {
+  --el-fill-color-blank: transparent;
+  --el-descriptions-table-border: transparent;
+}
+.dish-card :deep(.el-descriptions__body),
+.dish-card :deep(.el-descriptions__table),
+.dish-card :deep(.el-descriptions__cell) {
+  background: transparent !important;
+}
+.dish-card :deep(.el-descriptions__label),
+.dish-card :deep(.el-descriptions__content) {
+  color: #111827;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+.dish-card :deep(.el-descriptions__label) {
+  font-weight: 600;
 }
 .dish-footer {
   display: flex;
