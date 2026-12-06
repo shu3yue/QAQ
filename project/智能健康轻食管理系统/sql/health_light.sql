@@ -109,11 +109,11 @@ CREATE TABLE `order_item` (
 -- 初始化示例数据
 -- =============================================
 
--- 管理员账号 (密码 admin123 的 MD5: 0192023a7bbd73250516f069df18b500)
+-- 管理员账号 (密码 123456 的 MD5: e10adc3949ba59abbe56e057f20f883e)
 INSERT INTO `user` (`username`, `password`, `role`, `nickname`) VALUES
-('admin', '0192023a7bbd73250516f069df18b500', 'ADMIN', '系统管理员'),
-('user01', '0192023a7bbd73250516f069df18b500', 'USER', '小明'),
-('user02', '0192023a7bbd73250516f069df18b500', 'USER', '小红');
+('admin', 'e10adc3949ba59abbe56e057f20f883e', 'ADMIN', '系统管理员'),
+('user01', 'e10adc3949ba59abbe56e057f20f883e', 'USER', '小明'),
+('user02', 'e10adc3949ba59abbe56e057f20f883e', 'USER', '小红');
 
 -- 用户健康档案
 INSERT INTO `user_health` (`user_id`, `gender`, `age`, `height`, `weight`, `target_weight`, `activity_level`, `diet_goal`, `bmi`) VALUES
