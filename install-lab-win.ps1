@@ -4,10 +4,10 @@
   安装内容：
     1. Node.js 24.x（含 npm，加入 PATH）
     2. Git for Windows
-    3. Postman 桌面版
-    4. JDK 21（Temurin，配置 JAVA_HOME / PATH）
-    5. Jenkins LTS 通用包 jenkins.war -> 下载文件夹
-  用法：双击同目录下的“一键安装.bat”，或右键本文件 -> 使用 PowerShell 运行
+    3. JDK 21（Temurin，配置 JAVA_HOME / PATH）
+    4. Jenkins LTS 通用包 jenkins.war -> 下载文件夹
+  （Postman 已有，脚本不再安装）
+  用法：双击同目录下的 install-lab-win.bat，或右键本文件 -> 使用 PowerShell 运行
 #>
 [CmdletBinding()]
 param(
@@ -116,14 +116,13 @@ function Test-Url {
 Refresh-Path
 
 # ---------- 0. 网络连通性 ----------
-Write-Step '0/5 网络连通性检查（GitHub / npm / Jenkins 插件站点）'
+Write-Step '0/4 网络连通性检查（GitHub / npm / Jenkins 插件站点）'
 $targets = @(
     @{ Name = 'GitHub'; Url = 'https://github.com' },
     @{ Name = 'npm 仓库'; Url = 'https://registry.npmjs.org' },
     @{ Name = 'Jenkins 插件站点'; Url = 'https://updates.jenkins.io/update-center.json' },
     @{ Name = 'Jenkins 下载站'; Url = 'https://get.jenkins.io' },
-    @{ Name = 'Node.js 官网'; Url = 'https://nodejs.org' },
-    @{ Name = 'Postman 下载'; Url = 'https://dl.pstmn.io' }
+    @{ Name = 'Node.js 官网'; Url = 'https://nodejs.org' }
 )
 $badNet = @()
 foreach ($t in $targets) {
@@ -138,7 +137,7 @@ if ($badNet.Count -gt 0) {
 }
 
 # ---------- 1. Node.js 24 ----------
-Write-Step '1/5 安装 Node.js 24.x（含 npm，自动加入 PATH）'
+Write-Step '1/4 安装 Node.js 24.x（含 npm，自动加入 PATH）'
 try {
     $nodeOk = $false
     if (Get-Command node.exe -ErrorAction SilentlyContinue) {
@@ -167,7 +166,7 @@ try {
 }
 
 # ---------- 2. Git for Windows ----------
-Write-Step '2/5 安装 Git for Windows'
+Write-Step '2/4 安装 Git for Windows'
 try {
     $gitOk = $false
     if (Get-Command git.exe -ErrorAction SilentlyContinue) {
@@ -208,37 +207,8 @@ try {
     Add-Result 'Git' $false $_.Exception.Message
 }
 
-# ---------- 3. Postman ----------
-Write-Step '3/5 安装 Postman 桌面版'
-try {
-    $postmanPaths = @(
-        (Join-Path $env:LOCALAPPDATA 'Postman\Postman.exe'),
-        (Join-Path $env:ProgramFiles 'Postman\Postman.exe')
-    )
-    $postmanExe = $null
-    foreach ($p in $postmanPaths) { if (Test-Path $p) { $postmanExe = $p; break } }
-
-    if (-not $postmanExe) {
-        Use-Winget 'Postman.Postman' | Out-Null
-        Start-Sleep -Seconds 5
-        foreach ($p in $postmanPaths) { if (Test-Path $p) { $postmanExe = $p; break } }
-    }
-    if (-not $postmanExe) {
-        $setup = Join-Path $DownloadDir 'Postman-win64-Setup.exe'
-        Download-File -Url 'https://dl.pstmn.io/download/latest/win64' -Dest $setup
-        Write-Host '    静默安装 Postman ...'
-        Start-Process -FilePath $setup -ArgumentList '--silent' -Wait | Out-Null
-        Start-Sleep -Seconds 5
-        foreach ($p in $postmanPaths) { if (Test-Path $p) { $postmanExe = $p; break } }
-        if (-not $postmanExe) { throw "未能静默安装，请手动双击安装包：$setup" }
-    }
-    Add-Result 'Postman' $true $postmanExe
-} catch {
-    Add-Result 'Postman' $false $_.Exception.Message
-}
-
-# ---------- 4. JDK 21 ----------
-Write-Step '4/5 安装 JDK 21（Temurin）并配置 JAVA_HOME'
+# ---------- 3. JDK 21 ----------
+Write-Step '3/4 安装 JDK 21（Temurin）并配置 JAVA_HOME'
 try {
     $javaOk = $false
     if (Get-Command java.exe -ErrorAction SilentlyContinue) {
@@ -291,8 +261,8 @@ try {
     Add-Result 'JDK 21' $false $_.Exception.Message
 }
 
-# ---------- 5. Jenkins LTS ----------
-Write-Step '5/5 下载 Jenkins LTS（jenkins.war）到下载文件夹'
+# ---------- 4. Jenkins LTS ----------
+Write-Step '4/4 下载 Jenkins LTS（jenkins.war）到下载文件夹'
 try {
     $war = Join-Path $DownloadDir 'jenkins.war'
     Download-File -Url 'https://get.jenkins.io/war-stable/latest/jenkins.war' -Dest $war
@@ -328,7 +298,7 @@ if ($fail.Count -gt 0) {
 
 Write-Host ''
 Write-Host '下一步：' -ForegroundColor Green
-Write-Host '  1. 打开 Postman，登录你的实验工作区，导入集合与环境，保存并导出测试。'
+Write-Host '  1. Postman 你已有，登录实验工作区后导入集合与环境，保存并导出测试。'
 Write-Host '  2. 第 6 页启动 Jenkins：'
 Write-Host ('       cd "' + $DownloadDir + '"')
 Write-Host '       java -jar jenkins.war --httpPort=8080'
