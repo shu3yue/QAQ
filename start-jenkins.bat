@@ -5,9 +5,9 @@ title Jenkins LTS
 REM ============================================================
 REM  Double-click to start Jenkins LTS (JDK 21 + jenkins.war).
 REM  Keep this window open; press Ctrl+C to stop Jenkins.
-REM  Edit HTTP_PORT below if 8080 is already in use.
+REM  Edit HTTP_PORT below if the port is already in use.
 REM ============================================================
-set "HTTP_PORT=8080"
+set "HTTP_PORT=8081"
 
 REM ---- Locate jenkins.war (same folder as this .bat first, then Downloads) ----
 set "WAR=%~dp0jenkins.war"
