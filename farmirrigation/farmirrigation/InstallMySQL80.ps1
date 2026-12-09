@@ -1,7 +1,9 @@
-﻿# MySQL 8.0 portable installer (port 3307, root/123456)
+﻿﻿# MySQL 8.0 portable installer (port 3307, root/123456)
 # Downloads from a China-fast mirror first, official site as fallback.
 # Also reuses any MySQL already extracted under .\mysql8\mysql-*  (no re-download).
 $ErrorActionPreference = 'Stop'
+# Disable the progress bar: it makes Invoke-WebRequest extremely slow on Windows PowerShell 5.1
+$ProgressPreference = 'SilentlyContinue'
 
 $proj       = Split-Path -Parent $MyInvocation.MyCommand.Path
 $mysqlRoot  = Join-Path $proj 'mysql8'
