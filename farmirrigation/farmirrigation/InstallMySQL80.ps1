@@ -1,7 +1,7 @@
-﻿﻿# MySQL 8.0 portable installer (port 3307, root/123456)
+﻿# MySQL 8.0 portable installer (port 3307, root/123456)
 # Downloads from a China-fast mirror first, official site as fallback.
 # Also reuses any MySQL already extracted under .\mysql8\mysql-*  (no re-download).
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 # Disable the progress bar: it makes Invoke-WebRequest extremely slow on Windows PowerShell 5.1
 $ProgressPreference = 'SilentlyContinue'
 
@@ -64,7 +64,7 @@ if ($mysqlHome) {
             try {
                 Write-Host "[1/5] Downloading:" -ForegroundColor Yellow
                 Write-Host "      $u" -ForegroundColor Yellow
-                Invoke-WebRequest -Uri $u -OutFile $zipPath -UserAgent 'Mozilla/5.0' -UseBasicParsing
+                Invoke-WebRequest -Uri $u -OutFile $zipPath -UserAgent 'Mozilla/5.0' -UseBasicParsing -ErrorAction Stop
                 if ((Test-Path $zipPath) -and ((Get-Item $zipPath).Length -gt 100MB)) { $ok = $true; break }
             } catch {
                 Write-Host "      failed: $($_.Exception.Message)" -ForegroundColor DarkYellow
@@ -127,7 +127,7 @@ if (-not $svc) {
 }
 try {
     Start-Service -Name 'MySQL80' -ErrorAction Stop
-    Set-Service -Name 'MySQL80' -StartupType Automatic
+    Set-Service -Name 'MySQL80' -StartupType Automatic -ErrorAction Stop
 } catch {
     Write-Host "Start service failed: $($_.Exception.Message)" -ForegroundColor Red
     Write-Host "Please run as Administrator and make sure port 3307 is free." -ForegroundColor Yellow
