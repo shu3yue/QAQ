@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乡镇农田灌溉设备巡检管理系统</title>
+  <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+  <style>
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body { font-family: "Microsoft YaHei", Helvetica, Arial, sans-serif; }
+    #app { height: 100%; position: relative; }
+    /* 背景层：使用 static/img/bg.jpg 整屏铺满，轻微模糊 + 浅色蒙版，保证内容可读 */
+    .app-bg {
+      position: fixed; inset: -24px; z-index: -1; pointer-events: none; overflow: hidden;
+    }
+    .app-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background: #eef5f0 url('img/bg.jpg') center center / cover no-repeat;
+      filter: blur(2px) saturate(1.08);
+    }
+    .app-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(238,245,240,.46), rgba(231,241,238,.32) 45%, rgba(233,239,248,.40));
+    }
+    .layout { position: relative; height: 100vh; display: flex; flex-direction: column; }
+    .layout-header {
+      color: #fff; display: flex;
+      align-items: center; justify-content: space-between;
+      padding: 0 20px; height: 56px; flex-shrink: 0;
+      background: linear-gradient(90deg, rgba(35,120,80,.86), rgba(45,140,90,.72));
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border-bottom: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 4px 18px rgba(24,60,42,.16);
+    }
+    .layout-header .title { font-size: 18px; font-weight: 600; }
+    .layout-header .right { display: flex; align-items: center; gap: 14px; }
+    .layout-header .right .role-tag { background: rgba(255,255,255,.18); color:#fff; border: none; }
+    .layout-body { flex: 1; display: flex; min-height: 0; }
+    .layout-aside {
+      width: 232px; flex-shrink: 0; overflow-y: auto;
+      background: linear-gradient(180deg, rgba(24,36,48,.74), rgba(18,28,38,.66));
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border-right: 1px solid rgba(255,255,255,.14);
+      box-shadow: 4px 0 24px rgba(20,40,55,.14);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .layout-aside { background: linear-gradient(180deg, #22303f, #2a3a4c); }
+      .layout-header { background: #2d8c5a; }
+    }
+    .layout-aside .el-menu { border-right: none; background: transparent; padding-bottom: 24px; }
+    .side-user {
+      display: flex; align-items: center; gap: 10px;
+      padding: 16px 16px 14px; border-bottom: 1px solid rgba(255,255,255,.07); margin-bottom: 6px;
+    }
+    .su-ava {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #2d8c5a, #42c37b); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 600; box-shadow: 0 4px 10px rgba(45,140,90,.35);
+    }
+    .su-name { color: #fff; font-size: 14px; font-weight: 600; line-height: 1.2; }
+    .su-role { color: #9fb0c0; font-size: 12px; margin-top: 4px; }
+    .su-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #42c37b; margin-right: 5px; }
+    .menu-group { color: #6f8091; font-size: 11px; letter-spacing: 1px; padding: 12px 20px 6px; }
+    .layout-aside .el-menu-item {
+      height: 44px; line-height: 44px; margin: 2px 10px; padding-left: 20px !important;
+      border-radius: 6px; color: #c2cdd8; position: relative; transition: all .18s ease;
+    }
+    .menu-icon { font-size: 16px; width: 20px; text-align: center; margin-right: 8px; }
+    .layout-aside .el-menu-item .el-icon { color: #9fb0c0; transition: color .18s ease; }
+    .layout-aside .el-menu-item:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .layout-aside .el-menu-item:hover .el-icon { color: #fff; }
+    .layout-aside .el-menu-item.is-active {
+      color: #fff; background: linear-gradient(90deg, rgba(45,140,90,.95), rgba(66,195,123,.72));
+      box-shadow: 0 4px 12px rgba(45,140,90,.28);
+    }
+    .layout-aside .el-menu-item.is-active::before {
+      content: ''; position: absolute; left: -10px; top: 8px; bottom: 8px;
+      width: 3px; border-radius: 2px; background: #8ef0b4;
+    }
+    .layout-aside .el-menu-item.is-active .el-icon { color: #fff; }
+    .menu-ai-icon { color: #8fb0ff !important; }
+    .layout-aside .el-menu-item.is-active .menu-ai-icon { color: #fff !important; }
+    .menu-ai-tag {
+      margin-left: 6px; font-size: 9px; line-height: 14px; padding: 0 4px; border-radius: 3px;
+      background: rgba(124,156,255,.18); color: #9db9ff; border: 1px solid rgba(124,156,255,.35);
+    }
+    .menu-badge {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+      background: #f56c6c; color: #fff; font-size: 11px; line-height: 18px; text-align: center;
+    }
+    .layout-aside .el-menu-item.is-active .menu-badge { background: #fff; color: #2d8c5a; }
+    .layout-main { flex: 1; padding: 16px; background: transparent; overflow-y: auto; }
+    /* 卡片只做半透明白，不加 backdrop-filter：否则会形成层叠上下文，遮住页面内的 el-dialog */
+    .layout-main .page-card,
+    .layout-main .stat-card,
+    .layout-main .chart-box {
+      background: rgba(255,255,255,.86);
+    }
+    .page-card { background: #fff; border-radius: 4px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .toolbar { margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pager { margin-top: 14px; text-align: right; }
+    .stat-card { background:#fff; border-radius:4px; padding:18px 22px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+    .stat-card .num { font-size: 28px; font-weight: 600; color: #2d8c5a; }
+    .stat-card .lbl { color:#909399; font-size: 13px; margin-top: 4px; }
+    .chart-box { background:#fff; border-radius:4px; padding:16px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+    /* 超时工单整行标红 */
+    .layout-main .el-table .overdue-row td { background: #fef0f0 !important; }
+    .layout-main .el-table .overdue-row:hover td { background: #fde2e2 !important; }
+
+    /* ================= AI 悬浮助手 ================= */
+    .ai-assist { position: fixed; z-index: 3000; }
+    .ai-fab {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, #2d8c5a, #42c37b);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 25px; cursor: grab; user-select: none; position: relative;
+      box-shadow: 0 8px 22px rgba(45,140,90,.45);
+      transition: transform .18s ease;
+    }
+    .ai-fab:hover { transform: translateY(-2px) scale(1.05); }
+    .ai-fab--pulse::after {
+      content: ''; position: absolute; inset: -5px; border-radius: 50%;
+      border: 2px solid rgba(66,195,123,.6);
+      animation: aiPulse 2s infinite;
+    }
+    @keyframes aiPulse {
+      0% { transform: scale(.9); opacity: .85; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .ai-fab-tag {
+      position: absolute; top: -4px; right: -2px; background: #ff6b35; color: #fff;
+      font-size: 10px; line-height: 16px; padding: 0 5px; border-radius: 9px;
+    }
+    .ai-panel {
+      position: absolute; right: 0; bottom: 72px;
+      width: 372px; max-width: calc(100vw - 32px);
+      height: 540px; max-height: calc(100vh - 120px);
+      background: #fff; border-radius: 14px; display: flex; flex-direction: column;
+      overflow: hidden; box-shadow: 0 18px 48px rgba(0,0,0,.18);
+    }
+    .ai-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: linear-gradient(135deg, #2d8c5a, #3aa568); color: #fff;
+    }
+    .ai-hd-l { display: flex; align-items: center; gap: 10px; }
+    .ai-ava {
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.22);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .ai-title { font-size: 14px; font-weight: 600; }
+    .ai-status { font-size: 11px; opacity: .92; margin-top: 2px; }
+    .ai-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #7dffb0; margin-right: 4px; }
+    .ai-hd-r .el-button { color: #fff; padding: 4px 6px; }
+    .ai-body { flex: 1; overflow-y: auto; padding: 12px; background: #f7f9fa; }
+    .ai-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: flex-start; }
+    .ai-row.user { justify-content: flex-end; }
+    .ai-ava-sm {
+      width: 24px; height: 24px; border-radius: 50%; background: #2d8c5a; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;
+    }
+    .ai-bub {
+      max-width: 76%; padding: 8px 11px; border-radius: 10px;
+      font-size: 13px; line-height: 1.55; word-break: break-word; white-space: pre-line;
+    }
+    .ai-bub--ai { background: #fff; border: 1px solid #e8eaed; border-top-left-radius: 2px; color: #303133; }
+    .ai-bub--user { background: #2d8c5a; color: #fff; border-top-right-radius: 2px; }
+    .ai-typing i {
+      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+      background: #9aa4ad; margin-right: 4px; animation: aiBlink 1.2s infinite;
+    }
+    .ai-typing i:nth-child(2) { animation-delay: .2s; }
+    .ai-typing i:nth-child(3) { animation-delay: .4s; }
+    @keyframes aiBlink {
+      0%, 80%, 100% { opacity: .25; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
+    }
+    .ai-foot {
+      border-top: 1px solid #eef0f2; padding: 10px 12px; background: #fff;
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    }
+    .ai-grow { flex: 1; min-width: 150px; }
+    .ai-hint { color: #909399; font-size: 12px; }
+    .ai-pop-enter-active, .ai-pop-leave-active { transition: all .18s ease; }
+    .ai-pop-enter, .ai-pop-leave-to { opacity: 0; transform: translateY(10px) scale(.97); }
+    @media (max-width: 480px) {
+      .ai-assist { right: 14px; bottom: 14px; }
+      .ai-panel { height: calc(100vh - 100px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="app-bg"></div>
+    <div class="layout">
+      <div class="layout-header">
+        <div class="title">乡镇农田灌溉设备巡检管理系统</div>
+        <div class="right">
+          <span>{{ userInfo.realName }}</span>
+          <el-tag size="small" class="role-tag">{{ roleName }}</el-tag>
+          <el-button type="text" style="color:#fff" @click="onLogout">退出</el-button>
+        </div>
+      </div>
+      <div class="layout-body">
+        <div class="layout-aside">
+          <el-menu :default-active="activeMenu" @select="onMenu">
+            <div class="side-user">
+              <div class="su-ava">{{ (userInfo.realName || 'U').slice(0, 1) }}</div>
+              <div>
+                <div class="su-name">{{ userInfo.realName }}</div>
+                <div class="su-role"><i class="su-dot"></i>{{ roleName }} · 在线</div>
+              </div>
+            </div>
+            <template v-for="(g, gi) in menuGroups" :key="'g' + gi">
+              <div class="menu-group">{{ g.label }}</div>
+              <el-menu-item v-for="m in g.items" :key="gi + '-' + m.path" :index="m.path">
+                <el-icon :class="['menu-icon', m.ai ? 'menu-ai-icon' : '']"><component :is="m.icon" /></el-icon>
+                <span v-text="m.title"></span>
+                <span class="menu-ai-tag" v-if="m.ai">AI</span>
+                <span class="menu-badge" v-if="badgeOf(m)">{{ badgeOf(m) }}</span>
+              </el-menu-item>
+            </template>
+          </el-menu>
+        </div>
+        <div class="layout-main">
+          <component :is="currentView" :user="userInfo"></component>
+        </div>
+      </div>
+    </div>
+    <!-- AI 巡检助手：仅巡检员可见，悬浮在右下角 -->
+    <ai-assistant v-if="userInfo.role === 'INSPECTOR' || userInfo.role === 'OPS'" :user="userInfo"></ai-assistant>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/element-plus"></script>
+  <script src="https://unpkg.com/@element-plus/icons-vue"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@0.27.2/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/views.js"></script>
+  <script>
+    // 菜单按角色分组配置：ai:true 表示 AI 类功能，单独高亮
+    const MENU_GROUPS = {
+      INSPECTOR: [
+        { label: '工作台', items: [
+          { path: 'home', title: '我的工作台', icon: 'House' }
+        ]},
+        { label: 'AI 智能辅助', items: [
+          { path: 'ai-recognize', title: 'AI照片识别', icon: 'Picture', ai: true },
+          { path: 'record', title: '巡检填报', icon: 'Edit' },
+          { path: 'route', title: '智能巡检路线', icon: 'Location', ai: true }
+        ]},
+        { label: '巡检业务', items: [
+          { path: 'task', title: '我的巡检任务', icon: 'Document' },
+          { path: 'order', title: '我的报修工单', icon: 'Tickets' }
+        ]},
+        { label: '系统', items: [
+          { path: 'notice', title: '系统公告', icon: 'Bell' }
+        ]}
+      ],
+      OPS: [
+        { label: '工作台', items: [
+          { path: 'home', title: '运维看板', icon: 'House' }
+        ]},
+        { label: 'AI 智能辅助', items: [
+          { path: 'route', title: '智能巡检路线', icon: 'Location', ai: true },
+          { path: 'knowledge', title: '故障知识库', icon: 'PriceTag', ai: true },
+          { path: 'heatmap', title: '故障热力图', icon: 'DataAnalysis', ai: true }
+        ]},
+        { label: '运维业务', items: [
+          { path: 'device', title: '设备档案管理', icon: 'Monitor' },
+          { path: 'task', title: '巡检任务分配', icon: 'Document' },
+          { path: 'order', title: '工单处理', icon: 'Tickets' },
+          { path: 'repair', title: '维修登记', icon: 'Tools' },
+          { path: 'record', title: '巡检记录', icon: 'Edit' }
+        ]},
+        { label: '数据与通知', items: [
+          { path: 'stats', title: '统计看板', icon: 'TrendCharts' },
+          { path: 'notice', title: '系统公告', icon: 'Bell' }
+        ]}
+      ],
+      ADMIN: [
+        { label: '工作台', items: [
+          { path: 'home', title: '管理看板', icon: 'House' }
+        ]},
+        { label: 'AI 智能辅助', items: [
+          { path: 'heatmap', title: '故障热力图', icon: 'DataAnalysis', ai: true },
+          { path: 'knowledge', title: '故障知识库', icon: 'PriceTag', ai: true },
+          { path: 'farming', title: '农时维保提醒', icon: 'Clock', ai: true }
+        ]},
+        { label: '业务管理', items: [
+          { path: 'device', title: '设备档案', icon: 'Monitor' },
+          { path: 'task', title: '巡检任务', icon: 'Document' },
+          { path: 'order', title: '工单管理', icon: 'Tickets' },
+          { path: 'repair', title: '维修记录', icon: 'Tools' },
+          { path: 'stats', title: '统计看板', icon: 'TrendCharts' }
+        ]},
+        { label: '系统管理', items: [
+          { path: 'user', title: '用户管理', icon: 'User' },
+          { path: 'notice', title: '公告管理', icon: 'Bell' }
+        ]}
+      ]
+    };
+
+    const ROLE_NAME = { ADMIN: '管理员', OPS: '运维', INSPECTOR: '巡检员' };
+
+    const VIEW_MAP = {
+      home: 'home-view',
+      device: 'device-view',
+      task: 'task-view',
+      route: 'route-view',
+      record: 'record-view',
+      order: 'order-view',
+      repair: 'repair-view',
+      stats: 'stats-view',
+      user: 'user-view',
+      notice: 'notice-view',
+      'ai-recognize': 'ai-recognize-view',
+      knowledge: 'knowledge-view',
+      farming: 'farming-view',
+      heatmap: 'heatmap-view'
+    };
+
+    const app = Vue.createApp({
+      data() {
+        const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
+        const path = (location.hash || '#home').slice(1);
+        return {
+          userInfo,
+          activeMenu: path,
+          badges: { task: 0, order: 0 }
+        };
+      },
+      computed: {
+        roleName() { return ROLE_NAME[this.userInfo.role] || this.userInfo.role; },
+        menuGroups() { return MENU_GROUPS[this.userInfo.role] || []; },
+        currentView() {
+          const p = this.activeMenu;
+          return VIEW_MAP[p] || 'home-view';
+        }
+      },
+      methods: {
+        // 菜单右侧红点：巡检员看未完成任务/未结案工单，运维与管理员看待审核工单
+        badgeOf(m) {
+          if (m.path === 'task' && this.userInfo.role === 'INSPECTOR') return this.badges.task;
+          if (m.path === 'order') return this.badges.order;
+          return 0;
+        },
+        loadBadges() {
+          const role = this.userInfo.role;
+          API.orderPage({ page: 1, size: 200 }).then(res => {
+            const rows = (res.data && (res.data.records || res.data.list)) || [];
+            this.badges.order = role === 'INSPECTOR'
+              ? rows.filter(o => o.status !== 'CLOSED').length
+              : rows.filter(o => o.status === 'PENDING_AUDIT').length;
+          }).catch(() => {});
+          if (role === 'INSPECTOR') {
+            API.taskPage({ page: 1, size: 200 }).then(res => {
+              const rows = (res.data && (res.data.records || res.data.list)) || [];
+              this.badges.task = rows.filter(t => t.status === 'PENDING').length;
+            }).catch(() => {});
+          }
+        },
+        onMenu(index) {
+          location.hash = index;
+          this.activeMenu = index;
+          this.loadBadges();
+        },
+        onLogout() {
+          localStorage.removeItem('token');
+          localStorage.removeItem('userInfo');
+          location.href = 'index.html';
+        }
+      },
+      mounted() {
+        // 同步 hash 变化
+        window.addEventListener('hashchange', () => {
+          const p = (location.hash || '#home').slice(1);
+          this.activeMenu = p;
+        });
+        // 简易登录态校验
+        if (!this.userInfo.token) {
+          location.href = 'index.html';
+        }
+        this.loadBadges();
+      }
+    });
+    app.use(ElementPlus);
+    // 注册全部 Element Plus 图标为全局组件（支持 icon="xxx" 字符串）
+    for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+      app.component(key, component);
+    }
+    // 注册 views.js 中收集的业务组件
+    for (const [name, def] of (window.__components || [])) {
+      app.component(name, def);
+    }
+    app.mount('#app');
+  </script>
+</body>
+</html>

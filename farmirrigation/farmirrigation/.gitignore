@@ -1,0 +1,52 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### 项目自己的大文件/运行时产物 ###
+# 绿色版 MySQL 整体不上传（含程序 + 数据库数据）
+mysql8/
+
+# 用户上传的图片（运行时生成）
+upload/
+
+# 日志
+*.log
+logs/
+
+# 临时文件
+tmp/
+*.tmp
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db

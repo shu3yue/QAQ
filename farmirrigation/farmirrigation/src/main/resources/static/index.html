@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乡镇农田灌溉设备巡检管理系统</title>
+  <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: #eef5f0;
+      font-family: "Microsoft YaHei", Helvetica, Arial, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    /* 与系统主界面同一张背景图：轻微模糊 + 浅色蒙版 */
+    body::before {
+      content: ''; position: fixed; inset: -24px; z-index: -1;
+      background: url('img/bg.jpg') center center / cover no-repeat;
+      filter: blur(2px) saturate(1.08);
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(160deg, rgba(238,245,240,.46), rgba(231,241,238,.32) 45%, rgba(233,239,248,.40));
+    }
+    .login-card {
+      width: 420px; background: rgba(255,255,255,.92); border-radius: 8px;
+      padding: 36px 40px 28px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.6);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
+    }
+    .login-title { text-align: center; margin: 0 0 6px; font-size: 20px; color: #2d8c5a; }
+    .login-sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 26px; }
+    .login-tip { color: #999; font-size: 12px; margin-top: 14px; line-height: 1.6; }
+    .login-tip b { color: #2d8c5a; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="login-card">
+      <h2 class="login-title">乡镇农田灌溉设备巡检管理系统</h2>
+      <p class="login-sub">Township Farmland Irrigation Equipment Inspection System</p>
+      <el-form :model="form" :rules="rules" ref="loginForm" label-width="0" @submit.prevent="onLogin">
+        <el-form-item prop="username">
+          <el-input v-model="form.username" placeholder="账号" clearable>
+            <template #prefix><el-icon><User /></el-icon></template>
+          </el-input>
+        </el-form-item>
+        <el-form-item prop="password">
+          <el-input v-model="form.password" placeholder="密码" show-password @keyup.enter="onLogin">
+            <template #prefix><el-icon><Lock /></el-icon></template>
+          </el-input>
+        </el-form-item>
+        <el-button type="primary" :loading="loading" style="width:100%" @click="onLogin">登 录</el-button>
+      </el-form>
+      <div class="login-tip">
+        演示账号：<br>
+        <b>admin / 123456</b> 管理员　<b>ops / 123456</b> 运维　<b>inspector / 123456</b> 巡检员
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/element-plus"></script>
+  <script src="https://unpkg.com/@element-plus/icons-vue"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@0.27.2/dist/axios.min.js"></script>
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          form: { username: '', password: '' },
+          rules: {
+            username: [{ required: true, message: '请输入账号', trigger: 'blur' }],
+            password: [{ required: true, message: '请输入密码', trigger: 'blur' }]
+          },
+          loading: false
+        }
+      },
+      methods: {
+        onLogin() {
+          this.$refs.loginForm.validate(async valid => {
+            if (!valid) return;
+            this.loading = true;
+            try {
+              const fd = new FormData();
+              fd.append('username', this.form.username);
+              fd.append('password', this.form.password);
+              const { data } = await axios.post('/api/login', fd);
+              if (data.code === 200) {
+                localStorage.setItem('token', data.data.token);
+                localStorage.setItem('userInfo', JSON.stringify(data.data));
+                this.$message.success('登录成功');
+                location.href = 'app.html';
+              } else {
+                this.$message.error(data.msg);
+              }
+            } catch (e) {
+              const msg = (e.response && e.response.data && e.response.data.msg) || e.message;
+              this.$message.error('登录失败：' + msg);
+            } finally {
+              this.loading = false;
+            }
+          });
+        }
+      }
+    });
+    app.use(ElementPlus);
+    for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+      app.component(key, component);
+    }
+    app.mount('#app');
+  </script>
+</body>
+</html>
