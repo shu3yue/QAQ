@@ -1587,7 +1587,7 @@ register('ai-assistant', {
   template: `
     <div class="ai-assist" :style="assistStyle">
       <div class="ai-fab" :class="{ 'ai-fab--pulse': !open }" @mousedown="onDragStart" @click="toggle">
-        <i class="el-icon-cpu"></i>
+        <img src="/img/ai-avatar.svg" alt="AI" style="width:72%;height:72%;object-fit:contain;display:block">
         <span class="ai-fab-tag">AI</span>
       </div>
 
@@ -1595,7 +1595,7 @@ register('ai-assistant', {
         <div class="ai-panel" v-show="open">
           <div class="ai-hd">
             <div class="ai-hd-l">
-              <div class="ai-ava"><i class="el-icon-cpu"></i></div>
+              <div class="ai-ava"><img src="/img/ai-avatar.svg" alt="AI" style="width:72%;height:72%;object-fit:contain;display:block"></div>
               <div>
                 <div class="ai-title">AI 巡检助手</div>
                 <div class="ai-status"><i class="ai-dot"></i>在线 · 本地识别引擎</div>
@@ -1609,7 +1609,7 @@ register('ai-assistant', {
 
           <div class="ai-body" ref="body">
             <div v-for="(m, i) in messages" :key="i" class="ai-row" :class="m.role">
-              <div class="ai-ava-sm" v-if="m.role==='ai'"><i class="el-icon-cpu"></i></div>
+              <div class="ai-ava-sm" v-if="m.role==='ai'"><img src="/img/ai-avatar.svg" alt="AI" style="width:72%;height:72%;object-fit:contain;display:block"></div>
               <div class="ai-bub" :class="'ai-bub--' + m.role">
                 <el-image v-if="m.type==='image'" :src="m.text" :preview-src-list="[m.text]"
                           fit="cover" style="width:150px;height:110px;border-radius:6px;display:block"></el-image>
@@ -1617,7 +1617,7 @@ register('ai-assistant', {
               </div>
             </div>
             <div v-if="typing" class="ai-row ai">
-              <div class="ai-ava-sm"><i class="el-icon-cpu"></i></div>
+              <div class="ai-ava-sm"><img src="/img/ai-avatar.svg" alt="AI" style="width:72%;height:72%;object-fit:contain;display:block"></div>
               <div class="ai-bub ai-bub--ai ai-typing"><i></i><i></i><i></i></div>
             </div>
           </div>
