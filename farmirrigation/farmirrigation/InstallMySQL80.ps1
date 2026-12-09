@@ -1,24 +1,23 @@
-﻿# 一键安装 MySQL 8.0 到当前项目目录下的 mysql8\ 子目录
-# 端口 3307，root 密码 123456（与 application.properties 保持一致）
-# 用法：右键 安装MySQL80.bat -> 以管理员身份运行（注册 Windows 服务需要管理员权限）
+﻿# MySQL 8.0 portable installer (port 3307, root/123456)
+# Downloads from a China-fast mirror first, official site as fallback.
+# Also reuses any MySQL already extracted under .\mysql8\mysql-*  (no re-download).
 $ErrorActionPreference = 'Stop'
 
-$proj      = Split-Path -Parent $MyInvocation.MyCommand.Path
-$mysqlRoot = Join-Path $proj 'mysql8'
-$ver       = '8.0.44'
-$zipName   = "mysql-$ver-winx64.zip"
-$zipUrl    = "https://dev.mysql.com/get/Downloads/MySQL-8.0/$zipName"
-$zipPath   = Join-Path $mysqlRoot $zipName
-$mysqlHome = Join-Path $mysqlRoot "mysql-$ver-winx64"
-$mysqlExe  = Join-Path $mysqlHome 'bin\mysql.exe'
-$mysqldExe = Join-Path $mysqlHome 'bin\mysqld.exe'
-$iniPath   = Join-Path $mysqlHome 'my.ini'
-$dataDir   = Join-Path $mysqlHome 'data'
-$port      = 3307
-$rootPwd   = '123456'
+$proj       = Split-Path -Parent $MyInvocation.MyCommand.Path
+$mysqlRoot  = Join-Path $proj 'mysql8'
+$port       = 3307
+$rootPwd    = '123456'
+$defaultVer = '8.0.28'
+
+# China mirror first (Huawei Cloud), official as fallback
+$downloadUrls = @(
+    "https://mirrors.huaweicloud.com/mysql/Downloads/MySQL-8.0/mysql-$defaultVer-winx64.zip",
+    "https://dev.mysql.com/get/Downloads/MySQL-8.0/mysql-$defaultVer-winx64.zip"
+)
 
 Write-Host "================================================" -ForegroundColor Cyan
-Write-Host "  安装 MySQL $ver（端口 $port，root/$rootPwd）" -ForegroundColor Cyan
+Write-Host "  MySQL 8.0 Portable Installer  [v3-fast-mirror]" -ForegroundColor Cyan
+Write-Host "  Port: $port   User: root   Password: $rootPwd" -ForegroundColor Cyan
 Write-Host "================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -29,46 +28,69 @@ function Test-MySqlUp {
     return ($LASTEXITCODE -eq 0)
 }
 
-# 0) 若 3307 已有可用 MySQL，直接跳过安装
-$candidates = @()
-if (Test-Path $mysqlExe) { $candidates += $mysqlExe }
-$cmd = Get-Command mysql.exe -ErrorAction SilentlyContinue
-if ($cmd) { $candidates += $cmd.Source }
-foreach ($c in $candidates) {
-    if (Test-MySqlUp $c) {
-        Write-Host "检测到 MySQL 已在 127.0.0.1:$port 正常运行，跳过安装。" -ForegroundColor Green
+function Find-MySqlHome {
+    if (-not (Test-Path $mysqlRoot)) { return $null }
+    $d = Get-ChildItem $mysqlRoot -Directory -Filter 'mysql-*' -ErrorAction SilentlyContinue |
+         Where-Object { Test-Path (Join-Path $_.FullName 'bin\mysqld.exe') } | Select-Object -First 1
+    if ($d) { return $d.FullName }
+    return $null
+}
+
+# 0) already running?
+$found = Find-MySqlHome
+if ($found) {
+    $cand = Join-Path $found 'bin\mysql.exe'
+    if (Test-MySqlUp $cand) {
+        Write-Host "MySQL already running on 127.0.0.1:$port. Skip install." -ForegroundColor Green
         exit 0
     }
 }
 
-# 1) 下载
+# 1) locate / download / extract
 if (-not (Test-Path $mysqlRoot)) { New-Item -ItemType Directory -Path $mysqlRoot | Out-Null }
-$needDl = $true
-if ((Test-Path $zipPath) -and ((Get-Item $zipPath).Length -gt 100MB)) { $needDl = $false }
-if ($needDl) {
-    Write-Host "[1/5] 下载 MySQL $ver ZIP（约 250MB，请耐心等待）..." -ForegroundColor Yellow
-    try {
-        Invoke-WebRequest -Uri $zipUrl -OutFile $zipPath -UserAgent 'Mozilla/5.0' -UseBasicParsing
-    } catch {
-        Write-Host "下载失败：$($_.Exception.Message)" -ForegroundColor Red
-        Write-Host "可手动下载：$zipUrl" -ForegroundColor Yellow
-        Write-Host "下载后命名为 $zipName 放入 $mysqlRoot 再重新运行本脚本。" -ForegroundColor Yellow
-        exit 1
+
+$mysqlHome = Find-MySqlHome
+if ($mysqlHome) {
+    Write-Host "Found existing MySQL: $mysqlHome" -ForegroundColor Green
+} else {
+    $zip = Get-ChildItem $mysqlRoot -File -Filter 'mysql-*-winx64.zip' -ErrorAction SilentlyContinue |
+           Where-Object { $_.Length -gt 100MB } | Select-Object -First 1
+    if (-not $zip) {
+        $zipPath = Join-Path $mysqlRoot "mysql-$defaultVer-winx64.zip"
+        $ok = $false
+        foreach ($u in $downloadUrls) {
+            try {
+                Write-Host "[1/5] Downloading:" -ForegroundColor Yellow
+                Write-Host "      $u" -ForegroundColor Yellow
+                Invoke-WebRequest -Uri $u -OutFile $zipPath -UserAgent 'Mozilla/5.0' -UseBasicParsing
+                if ((Test-Path $zipPath) -and ((Get-Item $zipPath).Length -gt 100MB)) { $ok = $true; break }
+            } catch {
+                Write-Host "      failed: $($_.Exception.Message)" -ForegroundColor DarkYellow
+            }
+        }
+        if (-not $ok) {
+            Write-Host "Download failed." -ForegroundColor Red
+            Write-Host "Manually download mysql-$defaultVer-winx64.zip from:" -ForegroundColor Yellow
+            Write-Host "  https://mirrors.huaweicloud.com/mysql/Downloads/MySQL-8.0/" -ForegroundColor Yellow
+            Write-Host "and put the zip into: $mysqlRoot" -ForegroundColor Yellow
+            Write-Host "Then run this installer again." -ForegroundColor Yellow
+            exit 1
+        }
+        $zip = Get-Item $zipPath
     }
+    Write-Host ("[2/5] Extracting {0} ..." -f $zip.Name) -ForegroundColor Yellow
+    Expand-Archive -Path $zip.FullName -DestinationPath $mysqlRoot -Force
+    $mysqlHome = Find-MySqlHome
+    if (-not $mysqlHome) { Write-Host "Extract failed: bin\mysqld.exe not found." -ForegroundColor Red; exit 1 }
 }
-if (-not (Test-Path $zipPath)) { Write-Host "下载产物不存在：$zipPath" -ForegroundColor Red; exit 1 }
-Write-Host ("      下载完成：{0:N1} MB" -f ((Get-Item $zipPath).Length / 1MB)) -ForegroundColor Green
 
-# 2) 解压
-if (-not (Test-Path $mysqldExe)) {
-    Write-Host "[2/5] 解压中（约 1-2 分钟）..." -ForegroundColor Yellow
-    Expand-Archive -Path $zipPath -DestinationPath $mysqlRoot -Force
-}
-if (-not (Test-Path $mysqldExe)) { Write-Host "解压失败，未找到 bin\mysqld.exe" -ForegroundColor Red; exit 1 }
-Write-Host "      解压完成：$mysqlHome" -ForegroundColor Green
+$mysqlExe  = Join-Path $mysqlHome 'bin\mysql.exe'
+$mysqldExe = Join-Path $mysqlHome 'bin\mysqld.exe'
+$iniPath   = Join-Path $mysqlHome 'my.ini'
+$dataDir   = Join-Path $mysqlHome 'data'
 
-# 3) 生成 my.ini
-Write-Host "[3/5] 生成配置文件 my.ini ..." -ForegroundColor Yellow
+# 3) my.ini
+Write-Host "[3/5] Writing my.ini ..." -ForegroundColor Yellow
 $ini = @"
 [mysqld]
 basedir=$mysqlHome
@@ -85,61 +107,53 @@ port=$port
 "@
 Set-Content -Path $iniPath -Value $ini -Encoding ASCII
 
-# 4) 初始化数据目录（首次 root 为空密码）
+# 4) initialize data directory
 if (-not (Test-Path (Join-Path $dataDir 'mysql'))) {
-    Write-Host "[4/5] 初始化数据目录（首次较慢，请耐心等待）..." -ForegroundColor Yellow
+    Write-Host "[4/5] Initializing data directory (first run, please wait) ..." -ForegroundColor Yellow
     & $mysqldExe --defaults-file="$iniPath" --initialize-insecure --console
-    if ($LASTEXITCODE -ne 0) { Write-Host "数据目录初始化失败（退出码 $LASTEXITCODE）" -ForegroundColor Red; exit 1 }
+    if ($LASTEXITCODE -ne 0) { Write-Host "Initialize failed." -ForegroundColor Red; exit 1 }
 }
-Write-Host "      数据目录就绪：$dataDir" -ForegroundColor Green
 
-# 5) 注册并启动 Windows 服务 MySQL80
-Write-Host "[5/5] 注册并启动 Windows 服务 MySQL80 ..." -ForegroundColor Yellow
+# 5) register and start Windows service
+Write-Host "[5/5] Registering and starting service MySQL80 ..." -ForegroundColor Yellow
 $svc = Get-Service -Name 'MySQL80' -ErrorAction SilentlyContinue
 $binPath = "`"$mysqldExe`" --defaults-file=`"$iniPath`""
 if (-not $svc) {
     & $mysqldExe --install MySQL80 --defaults-file="$iniPath" | Out-Null
 } else {
-    # 服务已存在则把启动命令改指向本项目目录
     & sc.exe config MySQL80 binPath= $binPath | Out-Null
 }
 try {
     Start-Service -Name 'MySQL80' -ErrorAction Stop
     Set-Service -Name 'MySQL80' -StartupType Automatic
 } catch {
-    Write-Host "启动服务失败：$($_.Exception.Message)" -ForegroundColor Red
-    Write-Host "请确认已用管理员身份运行，且 3307 端口未被占用。" -ForegroundColor Yellow
+    Write-Host "Start service failed: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "Please run as Administrator and make sure port 3307 is free." -ForegroundColor Yellow
     exit 1
 }
 
-# 等待 3307 可连接
 $up = $false
 for ($i = 0; $i -lt 30; $i++) {
     Start-Sleep -Seconds 1
     & $mysqlExe --host=127.0.0.1 --port=$port --user=root --password= -e "SELECT 1" 2>$null | Out-Null
     if ($LASTEXITCODE -eq 0) { $up = $true; break }
 }
-if (-not $up) {
-    Write-Host "服务已启动但 3307 暂时无法连接，请稍后重试或检查端口占用。" -ForegroundColor Yellow
-    exit 1
-}
+if (-not $up) { Write-Host "Service started but 3307 not reachable." -ForegroundColor Yellow; exit 1 }
 
-# 设置 root 密码并放开 root@127.0.0.1（若已设置过则跳过）
-Write-Host "设置 root 密码并开放本地登录 ..." -ForegroundColor Yellow
 if (-not (Test-MySqlUp $mysqlExe)) {
+    Write-Host "Setting root password ..." -ForegroundColor Yellow
     & $mysqlExe --host=127.0.0.1 --port=$port --user=root --password= -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '$rootPwd'; CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY '$rootPwd'; GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' WITH GRANT OPTION; FLUSH PRIVILEGES;"
-    if ($LASTEXITCODE -ne 0) { Write-Host "设置 root 密码失败" -ForegroundColor Red; exit 1 }
+    if ($LASTEXITCODE -ne 0) { Write-Host "Set password failed." -ForegroundColor Red; exit 1 }
 }
 
 if (Test-MySqlUp $mysqlExe) {
     Write-Host ""
-    Write-Host "================================================" -ForegroundColor Green
-    Write-Host "  MySQL $ver 安装成功！" -ForegroundColor Green
-    Write-Host "  地址：127.0.0.1:$port   账号：root   密码：$rootPwd" -ForegroundColor Green
-    Write-Host "  服务：MySQL80（开机自启）" -ForegroundColor Green
-    Write-Host "================================================" -ForegroundColor Green
+    Write-Host "MySQL installed successfully!" -ForegroundColor Green
+    Write-Host "  Path   : $mysqlHome" -ForegroundColor Green
+    Write-Host "  Address: 127.0.0.1:$port   root / $rootPwd" -ForegroundColor Green
+    Write-Host "  Service: MySQL80 (auto start)" -ForegroundColor Green
 } else {
-    Write-Host "安装完成，但连接验证失败，请检查端口/防火墙。" -ForegroundColor Yellow
+    Write-Host "Installed, but connection check failed." -ForegroundColor Yellow
     exit 1
 }
 exit 0
