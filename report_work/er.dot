@@ -1,0 +1,24 @@
+digraph ER {
+  rankdir=LR;
+  bgcolor="white";
+  fontname="Noto Sans CJK SC";
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=12, color="#66BB6A", fillcolor="#E8F5E9", margin="0.18,0.10"];
+  edge [fontname="Noto Sans CJK SC", fontsize=10, color="#555555"];
+
+  user [label="用户\nuser", fillcolor="#C8E6C9", color="#388E3C"];
+  health [label="健康档案\nuser_health"];
+  dish [label="菜品\ndish", fillcolor="#C8E6C9", color="#388E3C"];
+  orders [label="订单\norders", fillcolor="#C8E6C9", color="#388E3C"];
+  item [label="订单明细\norder_item"];
+  favorite [label="收藏\nuser_favorite"];
+  record [label="饮食记录\ndaily_record"];
+
+  user -> health [label="1 : 1"];
+  user -> orders [label="1 : N"];
+  orders -> item [label="1 : N"];
+  dish -> item [label="1 : N"];
+  user -> favorite [label="1 : N"];
+  dish -> favorite [label="1 : N"];
+  user -> record [label="1 : N"];
+  dish -> record [label="1 : N"];
+}

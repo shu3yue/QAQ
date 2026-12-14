@@ -1,0 +1,21 @@
+digraph G {
+  rankdir=TB;
+  bgcolor="white";
+  fontname="Noto Sans CJK SC";
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=14, fillcolor="#E8F5E9", color="#66BB6A", margin="0.22,0.12", width=3.2];
+  edge [fontname="Noto Sans CJK SC", fontsize=11, color="#555555", arrowsize=0.8];
+
+  browser [label="浏览器\nVue 3 + Element Plus + ECharts + Axios", fillcolor="#E3F2FD", color="#42A5F5"];
+  controller [label="Controller 层\nREST API + JWT 拦截器"];
+  service [label="Service 层\n健康档案 / 智能推荐 / 订单"];
+  mapper [label="Mapper 层\nMyBatis-Plus"];
+  db [label="H2 文件数据库\ndata/health_light.mv.db", shape=cylinder, fillcolor="#F3E5F5", color="#AB47BC"];
+  static [label="内置前端静态资源\nstatic/ 打包进 jar", fillcolor="#FCE4EC", color="#EC407A"];
+
+  browser -> controller [label="HTTP / JSON"];
+  controller -> service;
+  service -> mapper;
+  mapper -> db [label="JDBC"];
+  controller -> static [style=dashed, label="页面/资源"];
+  static -> browser [style=dashed, label="HTML/JS/CSS", constraint=false];
+}

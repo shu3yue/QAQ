@@ -1,0 +1,28 @@
+digraph Modules {
+  rankdir=LR;
+  bgcolor="white";
+  fontname="Noto Sans CJK SC";
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize=11, color="#66BB6A", fillcolor="#E8F5E9", margin="0.16,0.08"];
+  edge [color="#888888"];
+
+  root [label="智能健康轻食\n管理系统", fillcolor="#C8E6C9", color="#388E3C"];
+  admin [label="后台管理子系统", fillcolor="#E3F2FD", color="#42A5F5"];
+  user [label="前台用户子系统", fillcolor="#FFF8E1", color="#FFB300"];
+
+  admin1 [label="数据大屏\n用户/订单/营收/图表"];
+  admin2 [label="菜品管理\n查询/新增/修改/删除/上下架"];
+  admin3 [label="订单管理\n查询/明细/状态更新"];
+
+  user1 [label="首页\n健康概览/推荐/热销"];
+  user2 [label="健康档案\nBMI/目标/活动量"];
+  user3 [label="智能推荐\n按目标筛选排序"];
+  user4 [label="轻食菜单\n分类/搜索/收藏/购物车"];
+  user5 [label="我的订单\n列表/明细/状态"];
+  user6 [label="我的收藏\n收藏/取消/加购"];
+  user7 [label="饮食记录\n添加/删除/趋势"];
+
+  root -> admin;
+  root -> user;
+  admin -> admin1; admin -> admin2; admin -> admin3;
+  user -> user1; user -> user2; user -> user3; user -> user4; user -> user5; user -> user6; user -> user7;
+}
