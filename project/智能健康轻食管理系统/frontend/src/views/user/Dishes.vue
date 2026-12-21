@@ -31,7 +31,13 @@
               </el-descriptions>
               <div class="dish-footer">
                 <span class="price">¥{{ item.price }}</span>
-                <el-button type="primary" size="small" @click="addToCart(item)">加入购物车</el-button>
+                <div class="dish-actions">
+                  <el-button size="small" :type="isFav(item.id) ? 'warning' : 'default'" @click="toggleFavorite(item)">
+                    <el-icon style="margin-right:4px"><StarFilled v-if="isFav(item.id)" /><Star v-else /></el-icon>
+                    {{ isFav(item.id) ? '已收藏' : '收藏' }}
+                  </el-button>
+                  <el-button type="primary" size="small" @click="addToCart(item)">加入购物车</el-button>
+                </div>
               </div>
             </div>
           </el-card>
@@ -68,6 +74,7 @@ import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listDishes } from '../../api/dish'
 import { createOrder } from '../../api/order'
+import { addFavorite, removeFavorite, listFavorites } from '../../api/favorite'
 
 const dishes = ref([])
 const keyword = ref('')
@@ -75,6 +82,32 @@ const category = ref('')
 const categories = ref(['主食', '沙拉', '汤品', '饮品', '小食'])
 const cart = ref([])
 const showCart = ref(false)
+const favIds = ref([])
+
+const isFav = (id) => favIds.value.includes(id)
+
+async function toggleFavorite(item) {
+  try {
+    if (isFav(item.id)) {
+      await removeFavorite(item.id)
+      favIds.value = favIds.value.filter(i => i !== item.id)
+      ElMessage.success('已取消收藏')
+    } else {
+      await addFavorite(item.id)
+      favIds.value = [...favIds.value, item.id]
+      ElMessage.success('收藏成功')
+    }
+  } catch (e) {
+    ElMessage.error(e?.message || '操作失败')
+  }
+}
+
+async function loadFavorites() {
+  try {
+    const res = await listFavorites()
+    favIds.value = (res.data || []).map(d => d.id)
+  } catch (e) {}
+}
 
 const filteredList = computed(() => {
   return dishes.value.filter(d => {
@@ -118,7 +151,10 @@ async function loadDishes() {
   } catch (e) {}
 }
 
-onMounted(loadDishes)
+onMounted(() => {
+  loadDishes()
+  loadFavorites()
+})
 </script>
 
 <style scoped>
@@ -143,6 +179,14 @@ onMounted(loadDishes)
   justify-content: space-between;
   align-items: center;
   margin-top: 12px;
+}
+.dish-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dish-actions :deep(.el-button + .el-button) {
+  margin-left: 0;
 }
 .price {
   font-size: 20px;

@@ -35,9 +35,15 @@
                 <div class="nut-lbl">纤维</div>
               </div>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px">
+            <div class="card-footer">
               <span class="price">¥{{ item.price }}</span>
-              <el-button type="primary" size="small" @click="$router.push('/user/dishes')">去下单</el-button>
+              <div class="card-actions">
+                <el-button size="small" :type="isFav(item.id) ? 'warning' : 'default'" @click="toggleFavorite(item)">
+                  <el-icon style="margin-right:4px"><StarFilled v-if="isFav(item.id)" /><Star v-else /></el-icon>
+                  {{ isFav(item.id) ? '已收藏' : '收藏' }}
+                </el-button>
+                <el-button type="primary" size="small" @click="$router.push('/user/dishes')">去下单</el-button>
+              </div>
             </div>
           </el-card>
         </el-col>
@@ -50,10 +56,38 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
 import { getHealthProfile, recommendDishes } from '../../api/health'
+import { addFavorite, removeFavorite, listFavorites } from '../../api/favorite'
 
 const health = ref(null)
 const recommendList = ref([])
+const favIds = ref([])
+
+const isFav = (id) => favIds.value.includes(id)
+
+async function toggleFavorite(item) {
+  try {
+    if (isFav(item.id)) {
+      await removeFavorite(item.id)
+      favIds.value = favIds.value.filter(i => i !== item.id)
+      ElMessage.success('已取消收藏')
+    } else {
+      await addFavorite(item.id)
+      favIds.value = [...favIds.value, item.id]
+      ElMessage.success('收藏成功')
+    }
+  } catch (e) {
+    ElMessage.error(e?.message || '操作失败')
+  }
+}
+
+async function loadFavorites() {
+  try {
+    const res = await listFavorites()
+    favIds.value = (res.data || []).map(d => d.id)
+  } catch (e) {}
+}
 
 const goalText = computed(() => {
   const map = { LOSE_WEIGHT: '减脂', KEEP: '维持健康', GAIN_MUSCLE: '增肌' }
@@ -75,6 +109,7 @@ async function load() {
     health.value = hRes.data
     recommendList.value = rRes.data
   } catch (e) {}
+  loadFavorites()
 }
 
 onMounted(load)
@@ -120,5 +155,19 @@ onMounted(load)
   font-size: 20px;
   color: #f56c6c;
   font-weight: bold;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-actions :deep(.el-button + .el-button) {
+  margin-left: 0;
 }
 </style>
