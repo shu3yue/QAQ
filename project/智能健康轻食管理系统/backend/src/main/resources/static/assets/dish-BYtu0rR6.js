@@ -1,1 +1,0 @@
-import{r as t}from"./request-V8TgvR1L.js";const e=()=>t.get("/dish/list"),i=s=>t.get("/dish/admin/page",{params:s}),d=s=>t.post("/dish/admin",s),h=s=>t.put("/dish/admin",s),o=s=>t.delete(`/dish/admin/${s}`),n=(s=10)=>t.get("/dish/admin/top-sale",{params:{limit:s}});export{d as a,o as d,e as l,i as p,n as t,h as u};

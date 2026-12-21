@@ -54,8 +54,8 @@
     />
 
     <!-- 新增/编辑弹窗 -->
-    <el-dialog v-model="dialogVisible" :title="isEdit ? '编辑菜品' : '新增菜品'" width="600px">
-      <el-form :model="form" :rules="rules" ref="formRef" label-width="100px">
+    <el-dialog v-model="dialogVisible" :title="isEdit ? '编辑菜品' : '新增菜品'" width="640px">
+      <el-form :model="form" :rules="rules" ref="formRef" label-width="96px">
         <el-form-item label="菜品名称" prop="name">
           <el-input v-model="form.name" />
         </el-form-item>
@@ -69,38 +69,42 @@
         </el-form-item>
         <el-row :gutter="12">
           <el-col :span="12">
-            <el-form-item label="价格" prop="price">
-              <el-input-number v-model="form.price" :min="0" :precision="2" style="width:100%" />
+            <el-form-item label="价格(元)" prop="price">
+              <el-input-number v-model="form.price" :min="0" :precision="2" :controls="false" style="width:100%" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="热量(kcal)">
-              <el-input-number v-model="form.calories" :min="0" style="width:100%" />
+              <el-input-number v-model="form.calories" :min="0" :controls="false" style="width:100%" @change="autoNutrition" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="12">
-          <el-col :span="6">
-            <el-form-item label="蛋白质">
-              <el-input-number v-model="form.protein" :min="0" :precision="1" style="width:100%" />
+          <el-col :span="12">
+            <el-form-item label="蛋白质(g)">
+              <el-input-number v-model="form.protein" :min="0" :precision="1" :controls="false" style="width:100%" />
             </el-form-item>
           </el-col>
-          <el-col :span="6">
-            <el-form-item label="脂肪">
-              <el-input-number v-model="form.fat" :min="0" :precision="1" style="width:100%" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="碳水">
-              <el-input-number v-model="form.carbohydrate" :min="0" :precision="1" style="width:100%" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="纤维">
-              <el-input-number v-model="form.fiber" :min="0" :precision="1" style="width:100%" />
+          <el-col :span="12">
+            <el-form-item label="脂肪(g)">
+              <el-input-number v-model="form.fat" :min="0" :precision="1" :controls="false" style="width:100%" />
             </el-form-item>
           </el-col>
         </el-row>
+        <el-row :gutter="12">
+          <el-col :span="12">
+            <el-form-item label="碳水(g)">
+              <el-input-number v-model="form.carbohydrate" :min="0" :precision="1" :controls="false" style="width:100%" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="纤维(g)">
+              <el-input-number v-model="form.fiber" :min="0" :precision="1" :controls="false" style="width:100%" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-alert type="info" :closable="false" show-icon style="margin-bottom:14px"
+          title="输入热量后会自动生成蛋白质、脂肪、碳水和纤维的参考值，也可以手动修改。" />
         <el-form-item label="状态">
           <el-switch v-model="form.status" :active-value="1" :inactive-value="0" active-text="上架" inactive-text="下架" />
         </el-form-item>
@@ -159,6 +163,15 @@ function resetForm() {
     id: null, name: '', category: '主食', description: '', price: 0,
     calories: 0, protein: 0, fat: 0, carbohydrate: 0, fiber: 0, status: 1
   })
+}
+
+// 按热量自动生成蛋白质、脂肪、碳水、纤维的参考值（蛋白质15%、脂肪25%、碳水45%供能，纤维按热量1%估算）
+function autoNutrition(cal) {
+  const kcal = Number(cal) || 0
+  form.protein = Math.round(kcal * 0.15 / 4 * 10) / 10
+  form.fat = Math.round(kcal * 0.25 / 9 * 10) / 10
+  form.carbohydrate = Math.round(kcal * 0.45 / 4 * 10) / 10
+  form.fiber = Math.round(kcal * 0.01 * 10) / 10
 }
 
 function openAddDialog() {

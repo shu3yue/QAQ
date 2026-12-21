@@ -1,1 +1,0 @@
-import{r as e}from"./request-V8TgvR1L.js";const a=r=>e.post("/order/create",r),o=r=>e.get("/order/my",{params:r}),d=r=>e.get(`/order/detail/${r}`),c=(r,t)=>e.put(`/order/status/${r}`,{status:t}),m=r=>e.get("/order/admin/page",{params:r});export{m as a,a as c,o as m,d as o,c as u};
