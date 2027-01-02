@@ -1,0 +1,50 @@
+附录 C ”有关工具和代码的博客文章
+Pr       +                                                   好
+二   [burstarmarte zhromme-appcomeot apeo2potLecofm:                                                         全志和 赤 六
+《站  Dashaoars | Rb                                                        busanuanieGyooogle com1Loa cui
+httpxhtinance.google com cr Latest Run                                 区EEC      可
+和
+Googie finance                     Goocglefinance
+TS了 ww wrmar                 IT ve                  和9 zemeneic
+和                          Europasn LeadersioLay Out                                 芝                          sian stockk rgbound an
+onlaoe                     Ps ic Coniain Cr                                          Waser                     hopes ror ero zcne plan                                 起
+2                              csm 汪汪二一
+Sen。人 scr        1 人
+Te      19好
+oo        Ne        人da 3。
+Top wories                        人 人           区 bela      站74.24
+sn                                  和
+aa aaaaaaaaamm                  5
+ro                      oem
+SI                      |
+ee                                人人和pe ion tbe 风
+tr                       rang resomeobrl sf
+en                  ar
+Ca                  2
+Chrome 15037424                                   Chrmomes 14.0835.186             Te
+4图 C.3 QualityBot 测试运行结果示例 ( 网站在不同版本间的泻染差异被显示出来 )
+开发人员和测试人员，可以用这些结果定位到由于在不同 Chrome 版本间出现较多泻
+染差异而需要注意的站点，也可以找到那些在不同版本间泻染结果完全相同的站点，并快
+速忽略掉，如图 C.4 所示。对于没变化的站点，这样做不仅节约了时间，还节省了大量烦
+人的兼容性测试。
+RE                             衬记记本从
+[Et Dashboara                                                 bosiamanie人agoogiscom jsa Cd
+Latest Run
+人
+Rn So由 Div Cor
+http:fwww pixlrcom
+hp -Chatter corn
+httpJfwww chase.com
+tpz1ywwww washington edtu/
+Putp:tibooks.goaogia.com
+http-ynews yahoo com ER
+httpJ/news.google com g2D
+http:Wwwwyoutube.com ER
+hpyrwwyaGacointgga                                                 E
+而”七    httpJfwww ebay.com 2
+间   httpyffinance google .corn ED
+知 二 生   hap-wwnw nytimes.com ED
+http:yiwww hui corm ED
+才   httpJiwww.google.com E229
+http:Jwvww xkcd corne3
+4图 C.4 _ QualityBot 的结果面板 ( 显示一系列被测站点在不同 Chrome 版本间的演染情况 )

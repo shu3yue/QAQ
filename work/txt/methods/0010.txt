@@ -1,0 +1,17 @@
+目录
+
+6.2.2 ”Web 客户端的 UI 自动化测试一-基于 Selenium 测试框架 ………… 162
+6.2.3 Web 客户端的 UI 自动化测试一一基于 Cypress 测试框架 ………… 169
+6.2.4 Android 应用的 UI 自动化测试 pp 172
+6.2.5 iiOS 应用的UI 自动化测试 pp 178
+6.2.6 移动应用测试工具 Appiumn pp 82
+
+小缚809
+思考题站80
+eeeoseoooosoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo oo 191
+
+7.1.1 系统性能指标和测试类型pp 192
+7.1.4 性能测试结果分析 .195
+7.1.9 后端性能测试工具.pp 204
+7.2.2 贯穿研发生命周期的安全性测试pp 211
+7.4.2 容错性测试pp 23

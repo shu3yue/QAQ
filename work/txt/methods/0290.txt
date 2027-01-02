@@ -1,0 +1,62 @@
+第9章，测试自动化及其框架
+Karate testal1() {
+return Karate. run( ) .relativeTo(getClass());
+}
+
+】}
+
+在 src/main/java/com. daasworld. hellokarate 目录下找到并运行 HelloKarateApplication. java
+文件,这时被测应用处于运行状态 .在本地机器的 8080 端口可以接收调用 API 的请求并返回
+响应信息。然后,执行 src/testVjava/karate/person 目录中的 PersonRunner. java 文件,这时
+create. feature 和 get. feature 两个 API 测试用例会被依次执行。测试完毕后,在 build/
+surefire-reports/res 目录中生成 HTML 格式的测试报告 karate-summary. html,如图 9-7
+所示。
+
+人       2        Ts
+AAA      0      Feature                     Te                        Passed 。 Failed scenarios     Time mg)
+arateypersonycreatefeature                        Create and Read persons _               0                       2                     576
+图 9-7 ”karate-summary. html 测试报告
+
+在报告中点击 karate/persony/create. feature,可以查看每个测试用例的具体测试步骤的
+结果和运行时间,如图 9-8 所示。
+
+Summary | Tags | Feature: karate/person/createfeature Create and Read persons
+
+Scenario: [17] Create a person
+
+>>Eadoon
+
+3 Genpathpersonlase
+
+4 And request(fistName John' lastName'Doe'age30
+
+5AndheaderAccept= applicationkor
+
+6 Whenmethodpot
+
+7Thenstats20
+
+8 Andmatchresponse=0
+
+Scenario: [2:16] Get person we just created                                                一
+
+>>Bidaan
+
+1 GenpathpersonBaset
+
+WhenmethodGT
+
+Thenstats20
+
+14 And match response == (fstNamer John', lastName''Doe'age30)
+图9-8 测试报告中测试用例的具体结果
+9.5 移动应用的自动化测试框架
+
+随着自动化测试技术的发展,出现了一批优秀的移动端自动化测试工具和框架,这其中最
+具代表性的就是跨平台的自动化测试框架 Appium 和支持图像识别技术的 Airtest。
+
+9.5.1 自动化测试的实现方式
+
+移动应用的自动化测试有两种实现方式。一种是基于软件和硬件结合的自动化测试工
+具,采用机械臂实现完全无侵入式的黑盒自动化测试; 另一种是以纯软件的形式实现的自动
+化测试。

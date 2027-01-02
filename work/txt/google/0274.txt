@@ -1,0 +1,38 @@
+C.2 发布 QualityBot
+另外，BITE 的录制回放机制还是容错的。UI 自动化测试有时候可能失败，而这时候往往
+是测试代码的问题而非产品问题。这种情况下，当 BITE 回放失败的时候，测试人员可以
+立即修复这个问题，他只需要在页面上重复操作一遍就行了。这时候没有必要去改动代码
+或者提交一个失败报告。如果你的脚本找不到要点击的按钮，你只需要再点一下就行了，
+脚本会被自动修复。当你必须要修改代码的时候，我们使用 Ace (http:/ace.ajax.org) 作为
+内联编辑器，你可以实时修改你的 JavaScript 代码。
+
+来访问我们的 BITE 项目页面吧，地址是 http:Wcode.google.com/p/biteproject。欢迎提交
+反馈意见到 bite-feedback@google.com。本文由 Web 测试技术团队的 Joe Allan Muharsky 摆
+写。团队成员还有 Jason Stredwick、Julie Ralph、Po Hu 和 Richard Bustamante，是他们共同
+创建的这个产品。
+
+LO发布 ualivBot
+
+2011 年 10 月6 日星期四下午 1:S2
+
+http://googletesting.blogspot.com/2011/10/unleash-qualitybots.html
+
+作者: Richard Bustamante
+
+作为网站开发者，你想知道 Chrome 的更新在到达稳定的发布版本之前，它是否会导
+致你的网站不可用吗? 你是否曾经期望有一种简单的办法，可以比较你的网站在 Chrome
+各个不同的发布版本上的展现? 现在可以了!
+
+QualityBots (http:/code.google.com/p/qualitybots/) 是 Google Web 测试团队为 Web 开
+发者编写的一款新的开源工具。它是利用像素级 DOM 分析，针对 Web 页面在 Chrome 不
+同发布版本间的比较工具。当一个新的 Chrome 版本发布的时候，QualityBot 可作为早期警
+告系统报告问题。除此之外，它还帮助开发人员快速轻松地了解他们的页面在不同的
+Chrome 发布版本上会如何展现。
+
+QualityBot 的前端构建于 Google AppEngine (http:/code.google.com/appengine/) 之上，
+后端的网页抓取器构建于Amazon 的 EC2 服务之上。使用 QualityBot 需要一个 Amazon EC2
+的账号启动虚拟机，并在虚拟机上使用不同版本 Chrome 浏览器来抓取网页。这个工具提
+供了一个前端页面，让用户可以登录并提供需要抓取的 URL，图 C.3 显示了最新一次运行
+结果的显示面板，并向下钻取得到导致问题的页面元素的详细信息。
+
+247

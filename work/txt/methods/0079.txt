@@ -1,0 +1,64 @@
+人件沿|:卡-疡、
+软件测试方法和技术(第4版)
+CH直开发了相应的工具一一Spec Explorer,如图 3-9 所示 ,它还能与 Visual Studio 集成在一起。
+官方网站: http://msdn. microsoft. comyVen-us/ydevlabs/ee692301. aspx。
+Spec Explorer 团队博客 : http://blogs. msdn. comy/ysechinay 。
+创建                                                                              1
+1                                             1
+反馈 @@)                             反馈 1 1
+生成   -一             全]   1 1
+国                                                                          1 1
+T                                  @              1 1
+测试用例                                     发现问题               1 1
+                见问题               1 1
+这全  |一旦昌人|
+(测试序列)               (测试期望)
+1
+反馈
+待测试系统 王----------:
+LE Ed View Project Build Debug Data Toolks Test SpecPplore' Anaze Window Help
+-本-杞回国攻忆机|可 辐-马| | eploesionMeneoer    | -|奇[bw        -|本村国梧天回归局-
+区EROEEEEEEIECE own    和|三关口史吕交台虽吕。
+Spec 6ploue Medeing Guidence    ~ 9 x Configcord Modelc [TREE                                 plorouon Meneoe           一平X
+Guidance，[Testedsingimplementaion “和@忆am回回尖可                                Saeced Ven [SaeDesapions 是司治问 由 -conn
+邮comeed |                                                                                                             眉 Selected Machine: Model
+二 lmport acticns from               一                                                   Machine Test Enabled Description Group proj  R
+implementation                   aeTmaReseal srnernese0rue         0
+] Completed                                                                         Test5uite tue            Modal
+aasadanac了| CC TinerReset ie
+hald state data                        本
+2 Dedare rule methods for actiors 四                                 StanStopBui re
+yoweog过                                                                                         cs
+Dedare rule mcthods                                                                          < TimerlRunning      > lsTimeri
+3 Wrte method bodies                                                                                                                                                        -一                一一一一一
+4 bample                    esetLapButton()                  ModeButton()     ModeButton() Reset
+CC              Copy co                                                       aa           一一-
+[和                       StartStopgtton() ganstopButton() < ”DateTimelRunning  > isTi
+tapc bool b /state variable                                                              人
+[Achonl                                                                            StartStopButton
+static void ”Negate0 11rulk                            ne     一
+网                                          一TimerlStopped 、 merneset0rrake             _                      ，
+                                          ModeButton()     ModeButton0)                                       souli。 醒Team-， 最 TestV
+加campeaa                                          汪  )                                                  properics                        -9
+2 seedgseenwwios                           CDateTimelStopped > IsTimerResetFalse                 [rrTrrerTcezrm
+ = 二
+凡 Combine parameter values                                                                                                                   二
+optionol                 CR                                     中。 GasckanupAtibut MicrozoftviualStudioTe<
+四Come                    Seates 8129 | Steps:23144 | Requirements 010 | Bounds 010 | Emors 00                               Classlnitalzehttnbutt MicrosoftviualStudio Td
+ra         Te Result                                                ar        FE
+上日ceompketed                    福生本| 克| weokeNtcom zs.10.191437 -| "py Run Checked Tests - 站] Debug CheckedTess - 且 也|防       DefautparameterEmpe 10240
+6 Create a test suite                                                                                                 DepthFirst        Fake
+有 | Ttunpied Reoukesgpayred iemglchected'3                                    广汉
+四               Resut     TesName     projedt     Emor Message                       EeplorationEmorBoun 5
+上                          本@ pmsed    Tessuites     Tessuie                                   本 国EASses
+已四@ piad      Testsuitesl0      Tea5uie      Test mehod GeneratedTests                     上      eneratedTestCbas
+本@@ pased Tetsuiesl2      Testsuite                                               上      eneratedTestFile                     有
+同回 passed      Testsuites14       Testsuite                                                  和
+吕二@ paed        Testsuites2         Testsuite        Tes method GeneratedTests                              ChamChemphieluts
+站    志     :本      本                一目 Anrbute tat wa be used te annotatethe generated
+Emma                                                               Her dss ceanup mehod
+Ready
+三。是    、        -    、            -    、、       、      ，
+一个程序的功能通常由静态说明和动态说明组成,动态说明描述了输入数据的次序或者
+习   让     玫   相    hs 一大     -  了7     -  :  太  本  >      =   二   大
+转换的次序; 静态说明摘述了输入条件和输出条件之间的对应关系。对于比较复杂的程序，

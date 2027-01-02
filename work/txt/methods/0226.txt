@@ -1,0 +1,48 @@
+第7章 “专项测试
+胁和商业逻辑漏洞,目前人们应用越来越多的渗透测试工具来完成测试任务 。
+[ITTITTITTTTTTZTTTCTTTTTTTTTTTTI和IT -Do寺
+Fle Toos Confguraton Hep
+JRewsam|芭出六以车总-5双|和好|加才思二
+全 王ax一一一:
+4这        站             honorwSenph
+全 ste aawler       四- 回力 Network               Nebwork scripts
+中TaoetFnder       日国曰 pere                Sanpts exeauted on eah fie
+四2       口口 Badap_Fesapt          ook for badaup fies
+站Se          四
+人          回 D xss_ in_URLscipt          Test for Cross Site Saipting vuinerabiityin URI
+日 Authenacaton Tester   由回呜 paroder               Saipts executed on eadh folder
+贸 compare Resuls     个回虽 webapps               Saipts exeauted on eadh web applcaton detected
+日全 Web services        外回四 Persdheme              Saipts exeauted on eadh sdheme
+站sa |               SC全Taeaad
+时全 Confguaton        由回史 puesamn               Sanpts exeauted after the scanis completed
+本
+| 站Se          CR
+钱 Lensne         回 吃 Inseaure transition fom HTTP to HTTPS in..。 Inseaure transition fom HTTP to HTTPS in form post
+向2      是全 To Et
+| SR Re
+回图content ypeisnotspeafed       Content typesnotspeafied
+回响 sesson token nuRL          Sesson token nURL
+回四password fed submtted usng GET method password fad submitted usng GET method
+回圈 cooke scoped to parentdoman      Cooke scoped to parent domam
+回蜂 Session cooke without Httponiy fag set 。。 Session Cookie without HttpOniy fag set
+回响 sesson cooke without Seaure fag set   Session Cookie without Seaure fag set
+回响 senstve page coud be caded      Sensttve page cpuld be cadhed
+回响 unenoypted _VEWsTATE parameter        Unenaypted _VIEWSTATE parameter
+由-回回 web Appicatons             Module for testing common problems in web applcations
+Ra]
+FT
+(3) 应用程序的安全测试: 针对 Web、Androidy/iOS 移动 App 等应用进行测试,包括收集
+这类应用程序的相关信息,发现系统漏洞或缺陷。
+(4) API安全测试: 识别 API 和网络服务中的漏洞(如 API注入.XML 注入等)。API 特
+别容易受到中间人(Man in The Middle,MiTM)攻击等威胁,如窃听 API 通信并窃取数据或
+凭证。
+(5) 配置扫措: 一般根据研究机构或合规标准指定的最佳实践列表来检查系统,识别软
+件、网络和其他计算系统的错误配置的过程。
+(6) 安全审计: 根据定义的法规和合规标准安全要求来审查代码或架构,分析安全漏
+洞 ,评估硬件配置 .操作系统和组织实践的安全状况。
+安全性测试工作也要从需求开始介入 ,贯穿整个软件生命周期 ,目的是通过在软件开发生
+命周期的每个阶段执行必要的安全控制或任务,保证应用安全最佳实践得以很好地应用。这
+里以微软的软件安全性开发生命周期(Security Development Lifecycle,SDL)为例,来介绍如
+何在整个软件生命周期开展测试工作 ,如图 7-8 所示。
+“安全的?开发生命周期能够在每一个开发阶段上尽可能地避免和消除漏洞,微软 SDL 在
+整个软件生命周期定义了 7 个接触点: 滥用案例、安全需求.体系结构风险分析、基于风险的

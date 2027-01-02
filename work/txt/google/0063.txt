@@ -1,0 +1,41 @@
+Im 第2章 软件测试开发工程师
+FEile: /depot/addur1/VBUILD
+# Erom before:
+Proto_1l1ibrary (name= “addur1”，
+srcs=[vadqdqur1 .proto”] )
+井 New:
+cc_library(name= “addur1l_frontend“，
+srcs=["addur1l_frontend.cc”]，
+Qqeps=[
+\path/to/httpdqueryparams”，
+”other httpP_ serVer _ stuff”，
+:addur1”，# Link against the addurl Library above-.
+])
+再次运行构建工具，同时修复在编译链接 addurl_frontend.h 和 addurl frontend.cc 过程
+中可能出现的错误，直到所有编译和链接不出现警告和错误为止。此时，可以去编写
+AddUrlFrontend 的单元测试代码了。单元测试在另外一个新文件“addurl_frontend testcc”
+中。在测试中定义一个虚假 (fake) 的后端服务，使用 AddUrlFrontend 的构造函数可以把
+这个虚假的后端服务在运行时刻调用。这样的话，单元测试在运行时，无需修改
+AddUrlFrontend 代码本身，代码逻辑能够进入 AddUrlFrontend 内部期望分支中或错误流程
+里(译注:阅读以下代码需要提前了解 Google's framework for writing C++ test, 即 googletest，
+参见 https:/code.google.comy/p/googletest/)。
+File: depot/addqur1/addur1l_frontend test.cc
+#include vaddurlVaddur1l1.pb.h”
+#includqe vaddurlVaddur1_ frontend.h”
+  // See http:/V/codqe.google.cormV/p/googletest/
+，#include \path/to/googletest.h7
+     // Defines a fake AddUrlService，which will be injected by
+AMV/ the AddUrlFrontendTest test fixture into RddUrIFrontend
+， 7/V/ instances under test.
+class EFakeaddUrlService : public RMddUrlService {
+,public:
+  FakeRadqdUr1lServicel()
+， :has_request_expPectations_(false)，
+|  erLzor_code_(0) 1{
+| }
+|  // AlLlows tests to set expectations on requests-
+  Void set_expectedqd_url (const String& Ur1I) 1{
+1 expected_ur1l_ = ur1;
+，  has_request_expectations = true;
+， )}
+36

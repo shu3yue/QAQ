@@ -1,0 +1,56 @@
+软件测试方法和技术(第4版)
+
+针对 Android 移动应用的 UI 自动化测试也通过工具来识别.控制或操作界面元素。
+Android 移动应用的自动化测试工具现在已经有很多选择。Google 官方提供了测试框架
+Expresso ,还通过 Android SDK 安装包提供了一些测试工具和辅助工具。另外,Robotium 和
+Calabash 也是支持移动应用的测试框架。
+
+在 Android 手机中识别元素信息可以借助 Android SDK (〈随 Android Studio 一同安装，
+https://developer. android. comystudioyreleasesVyplatformr-tools) 所带的工具 UI Automator
+Viewer ,在< android-sdk >/tools/bin 目录下。启动这个工具,可以浏览 layout view 及其每个
+view 的具体信息,如图 6-13 所示,可以浏览每个 UI元素,鼠标点到左边每个 UI 元素,在右边
+窗口就能定位其对象,如*(3) Button:登录”及其 index\text、class、package、checkable、
+clickable 等属性值。
+
+@R@                                               ULAutomator Viewer
+
+合咽轿量
+
+ 4[ wesd] AAA ww -= 604417)
+y 和 全              Yo) FrameLayout [0,1101540,960]
+                                Y(O) RelativeLayout [0,1101[540,960]
+Y(O) LinearLayout [18,134][522,206]
+国家和地区                               中国                                   (0) Textview:国家和地区 [30,153][462,186]
+(1) TextView:中国 [462,153][510,186]
+486                                                                       Y(D) LinearLayout [18,206][522,278]
+(0) EditText'+86 [18.206][123,278]
+密码                                                                                   (1) EditText:你的手机号码 [123,206][522,278]
+ve) LinearLayout [18,278]1522,350]
+盖一一一                                          (0) Textview:密码 [30,284][153,344]
+提                                          了                                  (1) EditText [162,285][510,343]
+Eee                                  人) Button:登录 [18.386][522,458]
+和EN                   (4) Button:登录过到问题? [375,470]1[522,499]
+(1) TextView:使用其他方式登录 [174,862][366,910]
+
+Node Detail
+index                        3
+text                         登录
+class                        android.widget.Button
+package                     com.tencent.mm
+content-desc
+checkable                    false
+checked                     false
+
+使用其他方式登录               clickable                     true
+enabled                      false
+focusable                    true
+focused                      false
+scrollable                    false
+
+有时,会有一些看不见的 UI元素,但在 UI Automator Viewer 中能一览无余。如图 6-14
+所示 ,有一个“(8)RelativeLayout”的信息 ,告诉用户“行驶 658 米后左转……”,但没有显示出
+来,在手机上往下滑动时才会显示出来。这说明程序设计时,预先多显示了一条数据,更能保
+证滑动时流畅显示信息 ,以使用户体验更好。
+
+由于 Android 设备多种多样 ,碎片化问题严重 ,难以在各种真实设备上执行测试,而且在
+真机上和运行测试也非常耗时,所以往往采取在 Android 模拟器上执行自动化测试,这样能够捕

@@ -1,0 +1,52 @@
+2398     肿志郭分“款伯测试扒赤来
+
+。Bug Net (www.bugnet.com)公布在商业软件中发现的软件缺陷，并指出相应的修复措施。
+
+es Softwatre Testing Hotlist (www'io.com/~wazmo/qa)列出了许多与软件测试相关的网站和
+文章的链接。
+
+。 Software Testing Online Resources(www.mtsu.edu/~storm)自称 “一系列软件测试联机资
+源……导在成为软件测试研究者和从业者的门户网站”。
+
+。QA Forums(www.qaforums.com)提供软件测试、自动化测试、测试管理、测试工具等主
+题的即时讨论。                                                                     -
+
+。 Sticky Minds (www:stickyminds.com) 是Betrer Sofzware杂志的在线电子版本。其口号
+是“构建更好软件的精神食粮”。
+
+。Security Focus (www.securityfocus.com) 自许为“互连网上最全面和可靠的安全信息
+资源站点。Security Focus是中立的站点，向安全界的所有同仁 ，从最终用户、安全妥
+好者、网络管理员到安全咨询员、IT经理、CIO和CSO ，提供客观、及时和全面的安全
+信息"”。
+
+          ecomp.software testing新闻组及其在www.faqs.org/faqs/software-eng/testing-faq上的FAQ
+〈当见问题) 文档，提供测试员和测试管理员关于工具、技术和项目的即时讨论。
+。comprisks新闻组描述和分析近期的软件失败。
+22.6 专注于软件和软件质量的专业组织
+专注于软件、软件测试和软件质量保证的一些非盈利性专业组织也许令人感兴趣。他们
+的网站提供了其专业范围的详细信息。                                                     4
+
+e 美国软件测试协会 (AST) 在www.associationforsoftwaretesting.org，是个非恤利性专
+业服务组织，专注于软件测试的理解和实践的推动。他们的文档提供了软件测试的丰富
+信息一一强调实践而不是理论。
+
+，。美国质量委员会 (ASQ) 在www.asq.org发表质量方面的刊物和文章，并管理认证质量
+工程师 (CQE) 和认证软件质量工程师 (CSQE ) 的任命。        .
+
+。美国计算机协会 (ACM) 在www.acm.org 及其软件工程特别兴趣小组 (SIGSOFT) 在
+www.acm.org/sigsof拥有教育和科学计算方面的80 000多个会员。
+
+。软件质量委员会 (SSQ) 在www.ssq.org目标定在“成为那些志在把提高“质量，作业
+
+             -软件通用目标的人们的协会”。
+22.7 更进一步阅读
+以软件测试和软件质量保证为题目的书难以数计。每一本书都有自己针对的对象和独到
+之处，但有一些是针对测试新手的。到目前为止读者已经学习了软件测试的基础，要更深入
+一步，可以阅读以下列出的书厌:
+
+Lesso1s Learned 训 Sofiware 7esfi8i 作者Kaner，Bach和Pettichord; 由Wiley出版。这
+本书包含了作者在其职业生涯中获得的293个艰难的教训。这本书中许多关于软件测试
+的实质是通过现实世界的实际示例来展示的。
+
+SUrVivin8g 1pe TDP Ten Challienges or Sofiware 72sfing: 4 People-Oriented 4pproacp; 作
+/者是Perry和Rice; 由Dorset House出版。这本书以诸如“测试扔出去的内容”以及“击

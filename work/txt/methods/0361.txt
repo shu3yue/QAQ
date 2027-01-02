@@ -1,0 +1,55 @@
+软件测试方法和技术(第4版)
+
+(4) 流水线的 Jenkinsfile 同样在文本编辑器或集成开发环境(IDE)中进行编写并存放到
+pipeline 目录中。脚本示例在本节末尾。
+
+(5) 把 Dockerfile Jenkinsfile 和被测试应用的代码一起用 git 命令提交到代码仓库。
+
+6) 登录 SonarQube(http://localhost:9000)配置 SonarQube 与 Jenkins 的集成使用,可
+以参考文档 https://docs. sonardube. org/latestyanalysis/jenkins/
+
+7) 建立一个 Jenkins 流水线任务
+
+在 Jenkins 管理界面上选择“新建任务”,然后选择流水线”,出现的界面如图 12-22 所示 。
+
+General 。 构建般发器 。。 高级项目选项 流水线
+
+描述
+
+俩文预
+ GitHub 项目
+
+j 萝目URL                                                                       @
+| hapsWgithub com/yourgithub-accounysample-application
+
+有
+口 preserve stashes from completed builds                                                    >】
+口 Throttle builds                                                                       人@
+口 不允许并发构建
+
+口 丢弃|的构建                                                                       @
+口 参数化构建过程                                                                      @
+口 当 master 重启后，不允许恢复流水线
+
+口 流水线效率、持久保存设置笑盖                                                                @
+构建触发器
+
+口 其他工程构建后触发                                                                    @
+口 定时构建                                                                          @
+ GitHub hook trigger for GITScm polling                                                        人@@
+口 轮询 SCM                                                                          @
+口 关闭构建                                                                          @
+口 静默期                                                                           @
+口 前发远程构建 (例如,使用脚本)                                                              @
+
+(1) 勾选“GitHub 项目?并填写项目在 GitHub 上的地址。
+
+(2) 构建触发器勾选^“GitHub hook trigger for GITScm polling”,Jenkins 会接收来自
+GitHub 的通知,GitHub 插件触发对 GitHub 的轮询,当发现有代码变更就会启动一次流水线
+任务对被测试应用进行构建测试。
+
+(3) 在相同页面配置流水线。如图 12-23 所示 ,选择*Pipeline script from SCM”,SCM 选
+择“Git”,Repository URL 指的是流水线脚本文件 Jenkinsfile 所在位置.这里把它放在被测试
+应用项目的 pipeline 目录下 。因此,Repository URL 填写和 GitHub 项目一样的内容,指定分
+支为 master,脚本路径为“pipeline/Jenkinsfile”。另外.为了能够访问脚本文件所在的代码仓
+库,这里还需要添加一个类型为“username and password”的凭据(Credentials) ,username 和

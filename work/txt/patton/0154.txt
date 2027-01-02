@@ -1,0 +1,59 @@
+XP SP1版本，最新的版本Windows DDK和平台SDK中已经具有。常用的操作系统、编译器，
+处理器也具有其他很多实现了安全字符串的商用的或免费的库。
+
+以下列出的几条解释了使用新了国数的好处(摘自msdn.microsoft.comylibrary的文章Using
+Safe String Functions ):
+
+。 每个函数接收目标缓冲的长度作为输入。这样函数就能确保在写和人时不会超过缓冲区的
+
+长 度 所
+
+。国数空字符中止所有的输出字符串，即使操作截断了预计的结果。在返回字符串上进行
+
+操作的代码就能安全地假定其会最终遇到空字符-一表示字符串的结束。在空字符前的
+
+数据是有效的，并且字符不会无穷尽地延长。
+
+e所有国数返回一个NTSTATUS值，该值只有一个可能成功的代码。调用函数能轻易地确
+
+定函数的执行是否成功。
+
+。每个都提供版本。一个支持单字节的ASCIH字符，另一个支持双字节的Unicode字符。
+
+记住在第10章“外图语言测试”中讲到的，要支持多种外国语言的字符或象形文字，字
+
+符必须占用超过一个字节的空间。
+
+表13-1显示了不安全国数以及其替代函数的清单。项目小组在进行代码评审或者握盒测
+试时，注意关注不安全的函数以及其使用。显然，小组程序员应该使用安全版本的国数。但
+是如果没有使用，代码评审就要更加严格地执行，确保任何可能的安全漏洞都被发现并解决。
+
+表13-1 有旧的“不安全”C字符训函数和其新的“安全画数"
+旧的“不安全”基数                  新的“安全”函数                                 目的
+Strcat                             RtLStringCbCat                      Concatenate two strings.
+wcscat                             RtlStringCcbCatEx
+Rt1StringCcchCat ，
+-               Rt1lStringCchCatEx
+strncat                        RtlStringCbCatN                 Concatenate two byte-counted .
+wCSsncat                          RtlStringCbCatNEX                strings, while limiting the size of the
+Rt1lStringCchCatN                 appended string.
+RtlStringCchCatNEX
+Strcpy                           RtlStringCcbCcopy                   Copy a string into a buffer.
+WwWCSCpy                             Rt1lStringCbCcopyEx
+RtlStringCchCopy
+RtlStringCchCopyEx
+Strncpy                         RtLStringCbCopyN                Copy a byte-counted string into a
+wCcsncpy                         Rt1lStringCbCopyNEX              buffer while Nimiting the size of the
+RtiStringCchCopyN                 copied string.                                           。
+Rt1lStringcchCopyNEX                                                                              ，
+strlen                          RtLStringCbLength                Determine the length of a supplied
+wcslen                             RtlStringcchLength                string.
+sprintf                         ” RtlStringCbPrintf                 Create a formatted text string that is
+Swprintf                         RtlStringCbPrintfEx             based on a format string and a set of
+_snprintf                    Rt1StringCchPrintf             additional function argumments.
+_Snwprintf                       Rt1lStringCchPrintfEx
+vSprintf                         RtlStringCbVPrintf               Create a formatted text string that i5
+VSwprintf                         Rt1LStringCbVvPrintfEx             based on a format string and one
+_yvsnprintf                       RtlLStringCchVPrintf              additional function argument.
+_VSnwprintf                      Rt1LStringCchVPrintfEx
+Lv -一-一一一

@@ -1,0 +1,12 @@
+AN
+致中国读者
+It brings me great pleasure that the demand for this book was strong enough in China to
+make this translation possible. China is a major player in the software industry ，and I am
+pleased that some of my work is available to the millions of software professionals in this country.
+May your code have few bugs and many adoring usersl!
+James Whittaker
+“看到这本书在中国的需求如此旺盛，以及它的中译版最终付梓，真让我喜出望外，难
+以言表。在整个软件产业版图中，中国占据着非常重要的位置，如果说我的一些工作能
+给中国的软件同仁带来些许帮助，幸甚至哉。祝愿你们的代码少一些 bug，多一些健爱的
+用 户 了 2
+James Whittaker

@@ -1,0 +1,64 @@
+第5章 “单元测试与集成测试
+
+等。CI 调度工具包括 Jenkins、Bamboo Travis、GitLab CI 等。关于测试工具,前面已经介绍
+过代码静态分析工具和单元测试工具,UI 自动化测试工具包括 Selenium、Appium 等 ,接口自
+动化工具包括 REST Assured\Jmeter 等。
+
+「” ”> ”> ”77777777777777 777777777777777777777777777” ”了
+
+                集成环境                    |
+
+息              获取系统               一
+
+光                                 Cg度 “呈现各种状态 |
+
+| 闪           Check out                              、 获取      忠心                          1
+
+      获取源代码              源代码
+
+1                源    自动
+
+               加   区      部署    国
+
+1               码        帮                         1 口 去全
+
+1            库      2       _ -一-           1三田咎有有
+
+                  | 环境
+
+，         提交代码 <              测试环境     1
+
+LP
+
+量 开发人员  则 开发人员 则
+
+Jenkins 是一个可扩展的自动化服务器,可以用作持续集成中的调度管理服务器。它通过
+1000 多个搬件集成持续集成环境中需要的几乎所有的工具。另外,Jenkins 支持分布式运行，
+支持跨多个平台的构建.测试和软件部署。
+
+Jenkins 中提供对 Maven \Gradle、\Ant 等构建工具的支持。开发人员将代码提交到源代
+码库 ,Jenkins 作为 CI调度中心可以定时或周期性的触发构建,或定时检查是否有代码变更，
+有变更时就会触发构建。如 5. 3 节和 5. 6 节所讲解的,构建工具通过配置各类工具的插件支
+持代码静态测试和单元测试。当构建触发时,构建工具就会启动包括代码静态检测 .单元测试
+在内的构建过程。
+
+Jenkins 1. x通过界面手动操作来配置各类任务 ,Jenkins 2. x 以代码的形式进行配置,用
+户可以选择创建一个 pipeline 项目,所有的逻辑写在 Jenkinsfile 中。下面举例进行说明。
+
+(1) 执行持续集成时 ,在 Jenkins 中收集并展示JUnit 测试报告: 首先需要在 Gradle 项目
+中 build. gradle 文件添加JUnit 的依赖,然后在 Jenkins 中安装 Jenkins JUnit 插件.并在
+Jenkins 中加入下列 JUnit 步骤。
+
+post {
+
+always{
+junit testResults: "##x /target/surefire - reports/ # .xml"
+】}
+
+】}
+
+(2) 在 Jenkins 中集成 SonarQube: 首先在 Gradle 项目 build, gradle 文件中添加
+sonarscanner 插件,然后在 Jenkins 中安装 SonarScanner 插件(https:/V/plugins. jenkins. io/
+sonar/ ) ,接着配置 SonarQube 服务器信息 ,并在 Jenkinsfile 中加入以下步骤。
+
+node {

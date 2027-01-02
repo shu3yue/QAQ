@@ -1,0 +1,32 @@
+附录 C 有关工具和代码的博客文章
+USRSDELETIS                                     jimGamusive com | Sand Fesdback | Sion ou
+LSsmoke websto 引] Simple Web Store
+EL              Risk displayed by Attribute and Component
+Social is Secure
+User purchases not revealed outside granted permission.
+User social graph not disclosed without permission.
+^图 C.7 在Test Analytics 中显示特质和组件和矩阵中的风险
+
+第二个部分使 ACC 计划的风险矩阵能够自动更新。要做到这一点,测试分析系统从你
+的项目中导入质量信号: bug、测试用例、测试结果，以及代码变化。通过导入这些数据，
+测试分析系统让你可以可视化地显示风险，它不再是估计或猜测，而是基于定量数据分析
+的结果。如果你的项目模块或者功能发生了大量代码变更，或者还有很多缺陷没有修复，
+抑或是还没通过验证，那相应区域的风险就会升高。工具的测试结果部分可以提供化解这
+些风险的方法，如果对某区域执行了测试并导入了测试通过的结果，那该区域的风险就会
+降低。
+
+这一部分仍然是实验性的。我们还在调试基于这些输入信号，如何计算才能最准确地
+确定风险，如图 C.8 所示。然而，我们希望尽早地发布这个功能，这样可以从测试社区获
+得这个功能的使用反馈，  然后不断欠代让这个工具更加有用 。如果能有更多的输入信和号也
+会更好，如代码复杂度、静态代码分析、代码覆盖度、外部用户反馈等，这些都是我们想
+到的可以加入的更高层次的动态数据。
+
+你可以体验一下托管版本 (http:/goo.gVCv2QB ) ，查看或导出代码 Chttp:Wcode.google.
+comy/py/test-analytics/) 和文档 〈http:/code.google.comy/p/test-analytics/wiki/AccExplained ) 。
+当然，如果你有任何意见，请让我们知晓。我们会在这个 Google Group 讨论组
+Chttp:/groups.google.com /groupy/test-analytics-discuss) 分享我们已有的测试分析系统的使用
+经验并积极解答问题。
+
+测试计划永生!
+
+254

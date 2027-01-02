@@ -1,0 +1,22 @@
+DECLARE 1 EMpTAB(*)，  Vx*INPUT AND OUTPUT*x/
+2 NAME CHARACTER(6) ，
+2 5C0DE CHARACTER(1 ) ，
+2 DEPT CHARACTER(3) ，
+2 SALARY FIXED DECIMAL(7 ,2);
+DECLARE 1 DEPTTAB(*) ，   /六INPUTx/
+2 DEPT CHARACTER(3) ，
+2 SALES FIXED DECIMAL(8,2);
+DECLARE (ESIZE，DSIZE) FIXED BINARY ，    /*INPUTx/
+DECLARE ERRCODE FIXED DECIMAL(1)，   /x*0OUTPUTx/
+模块假设传递的参数具有以上属性。ESIZE、DSIZE分别表示
+EMPTAB、DEPTTAB表中的条目数量，而EMPTAB、DEPTTAB表中
+的条目顺序未作任何假设。该模块的功能是为销售额
+(DEPTTAB.SALES) 最高的一个或多个部门的雇员增加薪水
+(EMPTAB.SALARY) 。如果某个符合条件的雇员当前工资已经达到
+或超过了$150000，或者该雇员为管理人员
+(EMPTAB.CODE=:“M') ，则薪水只增加$1000，否则增加$2000。模
+块假设增加的薪水放入EMPTAB.SALARY中。如果ESIZE、DSIZE不
+大于0，则将ERRCODE设置为1，并且不进行任何操作。在所有其他
+情况下，完整地执行模块的功能。然而，如果某个具有最大销售额的
+部门没有雇员，程序继续执行，但将ERRCODE设置为2 ; 否则设置为
+0。

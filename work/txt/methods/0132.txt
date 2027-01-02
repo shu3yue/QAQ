@@ -1,0 +1,52 @@
+第5章 “单元测试与集成测试
+其运行很简单,选择要被测试的.class 或源文件,右击选择 FindBugs 菜单,执行
+FindBugs ,检查完成后生成报告。
+PMD(Chttp://pmd. sourceforge. net)是一款采用 BSD 协议发布的 Java 程序代码检查工
+具,其功能强 ,效率高,能检查 Java 代码中是否含有未使用的变量.空的抓取块,不必要的对
+象.过于复杂的表达式、宛余代码等。
+PMD 既支持单独安装运行,也可以在开发环境中运行。这里以 PMD 在 IntelliJ IDEA 中
+的使用为例。在 IDEA 中的 Settings~Plugins-~Marketplace 中直接查找 PMDPlugin 进行安
+装。安装后,可以在 Settings 中以及IDEA 界面下方看到PMD。PMD 包含内置规则集 ,并支
+持用户编写自定义规则,可以在 Settings 中的 PMD 界面中添加自定义规则。
+PMD 为 Java 语言内置了以下 7 类规则集。
+(1) 最佳实践(Best Practices) : 检查代码是否遵循了公认最佳实践。
+(2) 代码风格(Code Style) : 强制遵守特定的代码风格。
+(3) 设计(Design): 帮助用户发现设计问题的规则集。
+(4) 文档(Documentation) : 检查代码中的注释文档。
+(5) 易错倾向(Error Prone) : 用于检测损坏的、容易混消或出现运行错误的代码结构。
+(6) 多线程(Multithreading): 检查代码中处理多个执行线程的问题。
+(7) 性能(Performance) : 标记次优代码的规则集。
+在 IDEA 中的代码编辑框或 Project 窗口的文件夹`包、文件右击选择 Run PMD,再右击
+选择 Pre Defined 并选择规则集 ,就可以运行 PMD,如图 5-3 所示。
+周 project ~      四王 从一贞demojava                                    和
+人       人 e com.dashuai.Learning.docker;                  vv 目
+  Add Framework Support-。              司                             喜        ，
+， 9 Ce                    SC
+由                       Ca eedostmn
+>》自。 FndUsegee               ARe7 0 DockerApptication {
+Y 重  Find in Path-             Cl+Shift+F
+Replcein Path-.           Cul+shiftrR utowired
+Anayee                      ampLeservice exampteService;
+Befactor                    >
+Add to Favorites                  * equestapping("/”)
+Reformat Code             Cul+At+L blLic String getDate() { return new Date()] .toString(); 上
+Optimize Imports           Cul+Alt+O
+Remove Module            Delete equestHapping("/auto/{fname}j")
+Build Module springboot               btLic String getWap(@PathVariabtLe String name) { return examp1
+Rebuild Module springboot            Ctrl+Shift+F9
+> Run Testsin springboot-      Csshift*Fl0 btLic static void main(String[] args) { SpringApptication.run(
+着 Debug Tests in springboot"
+G Run Tests in springboot" with Coverage
+aa
+》则  Directory Path            Ctrl+Alt+F12
+》 生国 Openin Terminal
+》自。 Local History                  生             而
+ 让亿 Reload from Disk                            bestpractices
+E   》 让 六 Compare With_             Cel+D            codestye
+站 。 ，”语 。 Open Module Settings             了             design
+]   ”7  Load/Unload Modules-.                          documentation
+是  Mark Directory as                和             arrorprone
+是  Remove BOM                               multithreading
+TITIRECIED
+和NO create Get-                     |
+二DO pebene achedoyle 国Tomiial 和aid Ph                             Qaeaama

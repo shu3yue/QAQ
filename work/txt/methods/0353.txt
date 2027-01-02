@@ -1,0 +1,67 @@
+软件测试方法和技术(第4版)
+$ docker build -上 /home/Dockerfile-tmy- image:1.0.0 .
+S docker run -- nanemy- image -dany- inage:1.0.0
+
+假设 Dockerfile 放在了/home/dockerfiles 目录下面,第一条 docker 命令调用/home/
+dockerfiles 目录下的 Dockfile 制作了一个名为 my-image:1. 0. 0 的 Docker 镜像。其中,my-
+image 是镜像名称,1. 0. 0 为镜像的版本号。“. "意味着指定当前路径为构建镜像的上下文
+Ccontext)路径。第二条命令是用生成的镜像启动一个容器,容器命名为 my-image。
+
+常用的 docker 命令还包括 ，
+
+(1) 从镜像仓库中拉取镜像: docker pull LOPTIONS] NAME[ :TAGI@DIGEST]。
+
+(2) 查看本地已有的镜像， docker images。
+
+(3) 创建并运行容器: docker run [LOPTIONS] IMAGE [COMMAND] [ARG...] 。
+
+(4) 从 Dockerfile 制作镜像: docker build LOPTIONS] PATH | URL | -。
+
+(5) 将本地镜像提交到镜像仓库 : docker push [OPTIONS] NAME[T:TAG]。
+
+(6) 创建并启动 Docker 容器: docker run [LOPTIONS] IMAGE [COMMAND]
+[ARG...]。
+
+(7) 获取容器的列表: docker ps LOPTIONS]。
+
+(8) 启动一个容器:, docker start CONTAINER 。
+
+(9) 停止一个容器: docker stop CONTAINER 。
+
+(10) 删除一个容器: docker rm [OPTIONS] CONTAINER [CONTAINER...]。
+
+(11) 查看一个容器的日志: docker logs LOPTIONS] CONTAINER 。
+
+(12) 在运行的容器中执行命令: docker exec -it CONTAINER /bin/bash 。
+
+具体用法可以参考 https://docs. docker. comy/engine/reference/commandline/docker/ 。
+
+微服务架构是当前最流行的软件架构风格 ,强调业务系统彻底的组件化和服务化,一个微
+服务完成一个特定的业务功能。每个微服务可以独立开发,独立部署,微服务既可以部署在物
+理机上 .也可以部署在虚拟机上 ,但更适合部署在 Docker 容器(Container) 上 ,把每个微服务
+打包成 Docker 镜像进行独立部署和启动。
+
+关于如何基于容器的集群环境来完成部署,这里给出了一个完整的 Kubernetes 集群环境
+中软件产品从持续集成到发布的工作流程,如图 12-14 所示,也能更好理解 Docker、
+Kubernetes 和 Terraform 等工具的各自位置,以及它们如何在部署流程中发挥的作用。
+
+(1) 将软件开发.调试和测试环境部署在同一个 Kubernetes 开发集群中,实施快速欠代。
+
+(2) 将代码合并到 GitHub 代码库中,并进行检查 ,然后运行自动化的构建和 BVT(作为
+CD 的一部分) 。
+
+(3) 验证容器镜像的来源和完整性 ,在通过扫描之前镜像处在被隔离状态 。
+
+(4) Kubernetes 使用 Terraform 之类的工具集群,Terraform 安装的 Helm 图表定义了
+所需的应用程序资源和配置状态 。
+
+(5) 强制执行策略以管理 Kubernetes 集群的部署。
+
+(6) 发布管道会自动执行每个代码的预定义部署策略。
+
+(7) 将策略审核和自动修复添加到 CI/CD 管道,比如,只有发布管道有权在 Kubernetes
+环境中创建新的 Pod。
+
+(8) 启用应用琐测(Telemetry) ,容器运行状况监视和实时日志分析。
+
+(9) 利用深度分析发现问题,并为下一个迭代制订计划。

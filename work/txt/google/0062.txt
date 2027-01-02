@@ -1,0 +1,48 @@
+2.1 SET 的工作
+// and transforming the backendq reply into an appropriate
+// HTTP reply.
+/7
+// Rrgs :
+// http_Fedquest -~ The raw HTTP Yeguest Teceived by the servez.
+// httpP_reply - The raw HTTP reply to send in response.
+void RMddUrlFrontenda: :HandleaddUr1LFrontendRequest (
+Const HTTPRequest* httPp_request， HTTPReply* httP_reply) {
+// Extract the query Parameters from the raw HTTP request.
+HTTPQueryParams query_params7
+EXxtractHttpPpoueryParams (http_Trequest，&query_ Params):
+// Get the \url′ and \comment”′ query components .
+// Default each to an empty string if they were not Present
+// in http_ reduest，
+String url = query_params .GetQueryComponentDefault ( "ur1I”“，”);
+String comment = query_pParams .GetQueryComponentDefault (\Ccomment”，\”) ;
+// Prepare the request to the RddUr1lService backend.
+AddqUr1lRequest adqd_url_request;
+AddqUr1IRepLY adq_url_reply;
+add_uUr1l_request .set_url(url):，
+if (!comment -empty()) {
+addq_url_request .set_comment (comment)
+】}
+// Issue the redquest to the RddUr1lService backend .
+RPC rpc;
+add_url_servVice_->RAddUrl (
+&rpPc，&adqd_ Url request，&add_url_replYy)
+// Block until the reply is received from the
+// addUr1lService backend .
+PCc.Wait ()
+// Handle errors，if any:
+if (add_url_reply.has_error_code()) {
+WriteHttPRep1LVYWithErrorDetails (httP_reply，aqd_ur1l_reply)
+}) else 1{
+// No errors. Sendq HTTP 200 OK response to client-.
+WriteHttp200Repl1Yy(httpP_rep1LY)
+】}
+}
+
+HandleAddUrlFrontendRequest 是一个经常被调用的成员函数。许多 Web 处理函数大多
+如此。开发人员可以通过提取一些功能到 helper 函数中，用来简化这个函数。但是，类似
+这样的重构在构建稳定之前和单元测试编写完成并可以顺利通过运行之前是很少去做的。
+
+在这个时候，开发人员修改已有 addurl 项目的构建文件，为 addurl_frontend 库增加入
+口。在构建的时候会产生一个 C++静态库 AddUrlFrontend。
+
+35

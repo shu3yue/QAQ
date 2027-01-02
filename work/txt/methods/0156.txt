@@ -1,0 +1,35 @@
+第5章 “单元测试与集成测试
+首先 ,将 JaCocCo 插件添加到需要统计测试覆盖率的项目的 build. gradle 中。
+plugins {
+id "jacoco"
+】}
+Gradle 将创建一个名为 jacocoTestReport 的新任务。默认情况下, HTML 报告是在
+$buildDir/reportsy/jacocoytest 中生成的。
+还需要在 build. gradle 中定义测试任务执行完毕后生成测试覆盖率报告。
+test {
+finalizedBV jacocoTestReport        // report is alwaVys generated after tests run
+】}
+jacocoTestReport {
+dependsOn test                         // tests are required to run before generating the report
+}
+测试覆盖率报告的格式包括 xml\csv\html。在 build. gradle 中指定生成格式为 html 的
+报告。
+JjacocoTestReport {
+reports {
+xml. enabled false
+CSVv. enabled false
+html. destination file("$ {buildDir}/jacocoHtml")
+】}
+}
+项目构建完毕后生成的测试覆盖率报告如图 5-14 所示 。
+加quickstart                           一                           eSessions
+quickstart
+Element “= Missed Instructions> Cov.* Missed Branches: Cov.= Misseds Cxty= Missed: Lines Misseds Methods= Missed: Classes“
+由orggrmadle 一一一一一一 100%             nia     0 5     0    7     0     5     0     1
+Total      0of17          100% 0of0          nia      0 5      0    7      0      5      0      1
+通过JUnit 了解了单元测试工具的基本构成和功能。实际上,JUnit 只是开源的单元测试
+工具中的一个代表,还有许多开源的单元测试工具可以使用。例如,在JUnit 基础之上扩展的
+一些工具,如 Boost Cactus\CUTest JellyUnit Junitperf JunitEE、Pisces 和 QtUnit 等。
+在选择测试工具时 ,首先可考虑开源工具,毕竟开源工具投入成本低 ,而且有了源代码,能
+结合自己特定的需求进行修改.扩展,具有良好的定制性和适应性。如果开源工具不能满足要
+求,再考虑选用商业工具。

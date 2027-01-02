@@ -1,0 +1,39 @@
+软件测试方法和技术(第4版)
+testHelloWorld() {
+{
+//创建 Servlet 的运行环境
+ServletRunner sST =    ServletRunner( ) ;
+// 向环境中注册 Servlet
+Sr.registerServlet("HelloNorld"，HelloWorld.         .getName( ) ) ;
+// 创建访问 Servlet 的客户端
+ServletUnitClient sc = sr.newClient();
+// 发送请求
+WebRequest request =          GetMethodWebRequest("http://localhost/HelloWorld" ) ;
+request. setParameter("username"， "testuser") ;
+InvocationContext ic = sc.newInvocation(request) ;
+HelloWorld is = (HelloWorld) ic.getServlet();
+// 测试 servjlet 的某个方法
+Rssert. assertTrue (is.authenticate( ) ) ;
+// 获得模拟服务器的信息
+WebResponse response = sc. getResponse(request) ;
+// 断言
+Rssert. assertTrue (response. getText( ) .equals("testuser:Hello World!") );
+}       (Exception e) {
+e.printStackTrace( ) ;
+}
+}
+】}
+单元测试一般针对程序代码进行测试,这决定了其测试工具和特定的编程语言密切相关 ，
+所以单元测试工具基本是相对不同的编程诸言而存在,多数集成开发环境(如 Intellij IDEA、
+Microsoft Visual Studio Eclipse)会提供单元测试工具,甚至提供测试驱动开发方法所需要的
+环境。最典型的就是 xUnit 工具家族。
+(1) JUnit 是针对 Java 的单元测试工具。
+(2) CppUnit 是 C++单元测试工具。
+(3) NUnit 是C# 〈. Net)单元测试工具。
+(4) HtmlUnit\ JsUnit、PhpUnit、 PerlUnit、 XmlUnit 则分别是针对 HTML Javascript、
+PHP、Perl、 XML 的单元测试工具(框架) 。
+除了上述典型的 xUnit 单元测试框识之外,还有 GoogleTest 单元测试框架Chttp://
+code. google. comy/Vpy/googletest/) ,它是基于 xUnit 架构的测试框架,在不同平台上(Linux、
+Mac OS X、Windows\、Cygwin、Windows CE 和 Symbian)为编写 C++测试而生成的,支持自动
+发现测试 .丰富的断言集.用户定义的断言,death 测试.致命与非致命的失败、类型参数化测
+试.各类运行测试的选项和 XML 的测试报告等。

@@ -1,0 +1,38 @@
+二大后拓册
+二
+喜
+长
+哄
+s       1
+必有 二
+全
+!    ，        设备驱动
+二 吕 辣  制造商   型号  程序版本 选项  选项
+_              1  激光 3 HAL打印机 LDIY2000 1.0  B/W 草稿质量
+演   喷墨 1 HAL打印机 IDIY2000  1.0a  Color 草稿质量
+B/W 草稿质量
+5   喷墨 1 HAL打印机 IUDIY2000 2.0   Color 艺术图片
+B/W 草稿质量
+10  激光 5  OkeeDohKee LJ100    过   B/W 100dpi
+200dpi
+              300dpi
+2   喷墨 2 OkeeDohKee EasyPrint   1.0   Auto 600dpi
+图8-7 在电子表格中组织配置信息
+8.2.5 了明确与硬件配置有关的软件唯一特性
+这里的关键词是唯一。不应该也没有必要在每一种配置中完全测试软件。只需测试那些
+与硬件交互时互不相同〈不同等价划分) 的特性即可。
+例如，如果测试写字板之类的文字处理程序 (见图8-8 ) ，就不必在每一种配置中测试保
+存和打开特性。文件保存和打开与打印无关。设计良好的测试会创建一个文档，包含不同的
+(当然，由等价划分来选择) 字体、字体大小、颜色和骨入的图片等。接下来设法在选好的每
+一种打印机配置中打印该文档。
+二aa 六二     j
+ee cvve
+THIS 全 的 CONIC 人
+|   bc df的tkimnopq9rruwexy
+| Te
+CCbEFGHIJKLMNOPGQRSTUYWXYZ
+bcdefghillmnepqqrshumwoxyz
+BCL 7TTLC DERLDJE
+OFQPSTUAWOZ
+RE
+图8-8 由各种字体和样式组成的示例文档可以用于对打印机进行配置测试

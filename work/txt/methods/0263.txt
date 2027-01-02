@@ -1,0 +1,51 @@
+软件测试方法和技术(第4版)
+const integer DateTimeZone: :ATLANTIC = 32 ;
+const integer DateTimeZone: :AUSTRRLIRA = 64 ;
+const integer DateTimeZone: :EUROPE = 128 ;
+const integer DateTimeZone: :INDIRAN = 256 );
+const integer DateTimeZone: :PACIFIC = 512 );
+const integer DateTimeZone: :UTC = 1024 ;
+const integer DateTimeZone: :RARLL = 2047 ;
+const integer DateTimeZone: :ALL_WITH_BC = 4095 ;
+const integer DateTimeZone: :PER_COUNTRY = 4096 ;
+/ * Methods * /
+public construct ( string $S timezone )
+public array getLocation ( void )
+public string getName ( void )
+public int getOffset ( DateTime $ adatetime )
+public array getTransitions ([ int $ timestamp_begin [，int $timestamp_end ]] )
+public static array 1isthbbreviations ( void )
+public static array listIdentifiers ([ int 8$what = DateTimeZone:: AI [，string
+S$Scountry = NULL ]] )
+】}
+
+在有些本地化软件中,有时会发现乱码的问题,这是由于没有设置相应的本地化字符集或
+字符编码方式不支持本地化语言,不同的浏览器或邮件接收软件的编码解码方式不同,解决这
+类问题的方法如下 。
+
+(1) 开发本地化时应用自定义函数 GetCurCharset() 。
+
+function GetCurCharSet()                                             // bind charset to language
+
+{
+$ CharSet = "iso- 8859 一1";                  //标准字符集
+$ LanguageID = GetCurLanguageID( ) ;
+jE ($LanguageID==3)  $ CharSet = "gb2312";     //简体中文版
+诗 ( $LanguageID ==4)  $ CharSet = "big5";     //繁体中文版
+if ( $LanguageID==5)  $CharSet ="shift_jis"; //日文版
+诗 ( $ LanguageID== 6)  $ CharSet = "euc-kr";  //韩文版
+Teturn $ CharSet;
+
+))
+
+这个函数中调用了另一个自定义函数 GetCurLanguageID() ,而函数的值是通过本机的
+Cookies 取到的,这样可以通过 GetCurCharset()调用该函数来判断采用相应的字符集。
+
+function GetCurLanguageID() ”//取得相应的语言版本
+
+{
+$ LanguageID = GetCookie("CK_LanguageID_". GetSiteConfig("SiteID") ) ;
+if(intval( $ LanguageID) == 0)
+$ LanguageID = GetLanguageIDFromUr1(BrandName( ) ) ;
+return intval( $ LanguageID) ;
+}

@@ -1,0 +1,61 @@
+第9章，测试自动化及其框架
+
+而 Poco 采用的是 UI控件识别,通过对元素的属性,如 name ,id,text 的搜索获取控件。
+Poco 的测试脚本是基于控件元素的属性和操作来编写的,和传统的 UI 自动化测试脚本类似，
+Poco 测试代码示例如下所示 。
+
+井 coding = utf -8
+
+importtime
+
+frompoco. drivers.unity3dimportUnityPoco
+
+poco = UnityPocol)
+
+poco( "btn_start') .click()
+
+poco(text = 'basic').click()
+
+star = poco('star_single')
+
+ifstar. exists( ) :
+
+pos = star. get_position()
+
+input_field= poco( "pos_input'")
+
+time. sleep(1)
+
+input_field. set_text('x= {:.02f}，Y= {:.02f}'.format(* pos)) 并 very fast
+
+time. sleep(3)
+
+title = pocol( 'title').get_text()
+
+iftitle== "Basic test'":
+
+back = poco( 'btn_back',type = 'Button')
+
+back. click()
+
+back. click()
+
+Airtest 自身不具备 OCR 文字识别的功能,但是可以通过其他开源的 OCR 文字识别软件
+在测试中对截取的图片进行文字解析,如 Tesseract-OCR 。
+
+测试工具的使用是自动化测试的主要特征,也是自动化测试的主要手段。自动化测试有
+时不需要测试工具 ,而是使用一些命令 .Shell 脚本就可以完成测试任务; 其次,自动化测试不
+能仅仅局限于工具本身,必须和测试目标和测试策略结合起来,包括自动化测试的思想 ,流程
+和方法,在流程上支撑自动化测试的实现,在方法上保证选用正确的测试工具。
+
+测试工具可以根据不同的测试方法、,对象和目的进行分类,如白盒测试工具、.黑盒测试工
+具、.单元测试工具功能测试工具、负载测试工具等。选择测试工具不仅要遵守一定的程序和
+步骤,而且要注重测试工具的特性,结合自己的实际应用特点 ,选择合适的工具。同时 ,在测试
+自动化实施时,不仅要了解普遍存在的问题,克服这些问题 ,建立合适的目标,做好人才和知识
+等各方面的储备。此外,要将自动化测试纳入整个的软件开发流程之中,找准切人点,逐步扒
+进自动化测试的工作,达到事先设定的目标。
+
+随着自动化测试技术的发展和开源运动在软件测试领域的推动,几乎各种自动化测试需
+求都可以找到相应的开源测试工具的支持。因此,本竟着重介绍了各类开源测试工具和框架
+的一些关键特性,还系统地介绍了自动化测试框架的概念构成和分类,对选择合适的工具/杠
+架和充分使用好测试工具/框架都有很大帮助 。

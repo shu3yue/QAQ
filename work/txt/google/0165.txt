@@ -1,0 +1,29 @@
+第3章 测试T和j
+含的CL (change list) 很少，也方便了确定导致问题的代码提交。
+下3 2                BE ，Ezine              Er
+G@rticles    oemuaaumwenven Qirticles    es
+二              了
+0 国               >
+^图 3.31 bot 的首次运行发现的第一个 bug
+
+一次代码提交(导致回归的提交URL 是 http:Wtrac.webkit.org/changeset/81691)到 WebKit
+代码库 〈bug 56859: reduce float iteration in logicalLeft/RightOffsetForLine) 造成了一个回归
+问题 (WebKit BugZilla 的问题链接是 https:Wbugs.webkit.org/show_bug.cgi?id=56859。在
+Chromium 中的问题跟踪链接是 http:/code.google.com/p/chromiumyissues/detail?id=77261 )，
+使得该页面中部的 div 被泻染在了首屏之外。Issue 77261: ezinearticles.com layout looks
+broken on Chrome 12.0.712.0。
+
+正如我们所预期的那样，bot 收集的数据与人工结果不相上下，甚至在很多方面更胜一
+筹。绝大多数的网页是相同的，而对于那些存在差异的网页，工程师借助结果视图可以很
+快的判定这些差别是否无关紧要 (见图 3.29)。现在，不存在回归问题的判断可以由机器完
+成了。这件事情的意义不容忽视，这意味着靠人工点击网页累吐血的时代一去不复返了一一
+严格讲砍掉了 90%左右的人工劳动。原来持续数日的测试任务现在几《或几十) 分钟内即
+可搞定。原来每周运行一次，现在可以每天执行数次。测试人员翻身得解放，可以集中精
+力寻找更有价值的bug 了。
+
+从另外一个角度看，如果在浏览器保持不变的情况下长时间观察一个网站，我们就不
+是测试浏览器，而是在测试这个网站了。变换不同的浏览器访问一个网站也是一样。从而，
+网页开发者也可以借助这个工具检查网站的所有变化。也就是说，网页开发者可以在每次
+推出新版本时运行 bot，在其结果表格中查看变化的内容。无须手工测试，网页开发者一眼
+
+138                                                        三

@@ -1,0 +1,33 @@
+第12章“部署测试基础设施
+password 分别为登录 GitHub 的用户名和密码。
+General 。 构建秀发器 高级项目选项。 | 流水线
+流水线
+定义
+Pipeline script from SCM                                                                                                                                  习
+ SCM                                                   @
+  Git                                                    Y
+| | Repositories                                         @
+| |  Repository URL                                            @@
+|
+| | 昌i答和cit库
+| |  Credentials                                              > 】
+| | Branches to build                                        @
+|                                         和
+;指定分支 (为空时代表any)                                @
+ 源码库浏览器                                          @
+| | 折动                                  >
+| | Additional Behaviours
+|
+| 脚本路径                                                     @
+| pipeline/Jenkinsfile
+这时就完成了 CI/CD 流水线环境的搭建,接下来是流水线任务的运行。登录 Jenkins 管
+理界面,打开 Blue Ocean (一种直观并可视化的流水线编辑器),可以看到创建成功的
+Pipeline,单击进入,会看到所有已经完成和正在进行的构建任务。当开发人员向 GitHub 代
+码仓库提交代码时,一个新的流水线任务会被自动触发。也可以单击页面上的“运行?手动启
+动一个任务 。
+任务结束后界面中会呈现本次任务的运行结果及每一步的详细信息,如果任务运行成功，
+界面会变成绿色 ,如图 12-24 所示。单击每一个步骤,都可以在下方看到该步骤的详细日志。
+另外,在页面上方的制品界面可以下载一份完整的运行日志。
+Jenkinsfile 文件内容示例如下。
+pipeline {
+agent any

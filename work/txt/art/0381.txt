@@ -1,0 +1,20 @@
+String [] args= new String[1]，
+args[0]="-1";
+check4prime.checkArgs(args);
+fail("Should raise an Exception.");
+] catch (Exception SucceSSs) {
+/1/SucceSsSsfu] test
+}
+1A end testCheck4pPrime_checkArgs_neg_input( )
+/1/Test Case 0
+publ1ic void testCheck4pPrime_checkArgs_2_inputs() {
+有号
+String [] args= new String[2];
+args[0]= 5”;
+argSs[1]="99";
+Check4prime.CheckArgs(args);
+fail("9Should raise an Exception, ");
+} catch (Exception SuUCCeSsS) {
+/1SUCccessful test
+}
+) /7 end testCheck4pPrime_checkArgSs_2_inputs

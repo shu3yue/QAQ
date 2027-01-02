@@ -1,0 +1,33 @@
+软件测试方法和技术(第4版)
+的镜像显示 ,并可以进行实时操作。
+国Anestipev26-- CNDemountuedainuntuedpy                                                  -0 xx
+文件     运行    Firebase     Headspin    选项    宇品    帮助                                               风至录
++      加      上      和      呈      四      目
+Airtest铺助窗                              X    半本久久窗                         X    设备窗                       S
+一                       -       司 coding-utf8 -*-    一   本动设备连接
+4   ”     国          序列号     设备状态     操作
+auto_setup(_file
+Poco铺助定                               X
+5                                                                         Pene coaeea ye phoma       ?> 】
+Uni洒鲍
+RHADE       得户ADB
+Log埋看窗                  了
+远得设备过接
+四          名                                        windows窜轩失
+噩 start web                                                               选择游戏画面     搜索宣品
+Rio                                                                罗 连接iOSs设备
+0                                            和接包toiOS友香         (? 】
+回tex                                                                 httpy/10.25170.197:20094    连接
+Airtest 的图像识别原理是基于 OpenC 提供的图像识别算法,包括模板匹配 (cv2.
+matchTemplate)和特征匹配(cv2. FlannBasedMatcher) ,在被测应用界面上截取图片,对比测
+试脚本传人的图片获取能够匹配上的图片位置坐标,随后发送操作命令。对于采用控件识别
+定位不到的对象,如 H5、小程序 ,游戏等,图像识别提供比较好的支持。在 AirtestIDE 界面中
+编写或录制的 Airtest 测试脚本如图 9-12 所示。
+|  一author = “mest”
+3 et title
+7
+|
+了       一一一
+还
+touch《(          用
+2

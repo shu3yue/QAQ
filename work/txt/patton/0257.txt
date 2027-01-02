@@ -1,0 +1,55 @@
+条2?才 菊件测大员的中业 239
+中移动的目标”为话题，讲解软件测试员如何处理棘手的，但是每天都会遇到的情形。
+
+e4 Practitioners Guide lo Sofware 7Test Desigmji 作者Lee Copeland; 由Artech House出
+版。从书名看这本书是软件测试培训向下一步进阶的最好书籍。书中详细讲述了黑盒测
+试、白盒测试、边界值测试以及等价类测试。书中许多实际的例子参考价值很高。
+
+e Pow io Break Sofware Secauripy;i 作者Whittaker和Thompson; 由Addison Wesley出版。
+如果软件测试员在测试软件时突然分配了查找软件缺陷的工作，需要好好读一读此书。
+WwWhittaker博士是Florida Tech的教授，也是自动化测试方面的专家。也可以读读他早期
+的书籍一一Eow io Break Softrware:4 Practical Guide io Testin8g。
+
+Sams出版的下述书目可以作为加强理解计算机和编程的范本。这些书籍是专门为加快人
+
+门步伐挑选的，非常适合软件测试新手阅读。
+
+e 《Sams Teach Yourself Beginning Programming in 24 Hours》是编程基础的优秀人门书。
+虽然仅仅读了本书尚不能成为白盒副试员，但是从中可以洞悉软件是如何编号的一-有
+助于更好地设计测试用例。
+
+e 《Sams Teach Yourself HTML in 24 Hours》、《Sams Teach Yourself Visual Basic in 24
+Hours》、《kSams Teach Yourself Java in 24 Hours》和《Sams Teach Yourself C++ in 24
+Hours》是掌握编程基础之后很好的下一步。
+
+e 如果目标是成为严肃的白盒测试员, 《Sams Teach Yourself Visual Basic in 21 Bays少、
+
+               《Sams Teach Yourself Java in 21 Bays》、《Sams Teach Yourself C in 21 Bays》、《Sams
+Teach Yourself C++ in 21 Bays》将讲授用具体语言进行编程的细节 。
+
+e 《Sams Teach Yourself Upgrading and Fixing PCs in 24 Hours》  将讲授为PC机潜加新硬件
+
+和外设的基础一 对于软件测试员是一个很重要的话题，特别是对配置测试感兴趣时。
+《Internationalization with Visual Basic》将讲述如何 创建国际市场都接受的VB应用程序。
+注意”为了引上最新的编程书目，可定期查看Sams出版社的网站www.Samspublishing
+
+.Com 。
+
+” 22.8 小结
+
+到此为止，本书应该结束了。这里我们以总结作为软件测试员在工作中期望达到的目标
+作为本书的结束语。本书通篇使用诸如“根据公司和项目小组”和“根据行业情况”之类的
+限定词来描述开发过程、测试技术和质量等级。使用此类限定词不可能对软件质量的通用目
+标做一个普遍的定义。然而，这些限定词是必要的，至少到目前是这样，软件质量定义是
+“根据”某些条件而定的。
+
+1998年，IBM公司在纽约Hawthore的Thomas J. Watson研究中心的心理学家和用户界面设
+计员Clare-Marie Karat 博士提出计算机用户的权利议案，该议案设立了最低质量界限、计算
+机用户应该从他们使用的软件中得到的最低期望界限。 要达到该质量等级，计算机行业还有
+很长的路要走，但是软件测试员的工作有助于该目标的实现。
+
+计算机用户的权利议案 (在Karat博士的许可下复制) 如下:
+
+1 观点。用户总是对的。如果使用系统出现问题，就是系统的毛病，而不是用户的。
+
+2) 安装。用户有权轻易安装/印载软件和硬件系统，而不产生负面后果。

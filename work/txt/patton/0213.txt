@@ -1,0 +1,45 @@
+RE
+一果8交 编写和中共测试用网 95
+么? 需要执行多少个测试用例?”
+
+    红    4         <                避        oa
+|                                         Purple Dinosaur Tesf Tracking                               量
+人 TstP558 TGF5SSTTesl 555                            |
+se |
+ea Am Mobon        Pass Pass Pass       区
+Right An Motion        |   人   一一    到      1
+四Head Motion             Fai     .Pass    Pass   其               |]
+人Touch Sensors              Pass     Pass     .Pass          和
+| Peek-a-Boo Sensor          Pass “Pass     Pass
+PC Radio Transemission       区      Fail      Pass    .19,.22         0    直
+上 pc Rado Reception      [9
+全丰TV Radio Transmission      Pass    Pass    Pass
+，          上全 rv Radio Reception       Pass Pass “Pass
+全Summary                               FAIL          FAIL          PASS                        ee            1
+6 basic sofware Fundionalty     |    7
+鸭， Songs             Pass   Pass   Pass     让            |
+[国轴cames                Fail     Pass    Pass 3     -
+下多 Peek-sBoo          Pass   ,Pass   Pass   1
+作 全 cleanup Song         Pass   Pass   Pass
+正光 Timeout Sleep                    Pass       .Pass       ,Pass
+1 commanded Sleep                    Pass          Pass          Pass
+[vcCR Broadcast Mode              Pass Fall          Fail         1 罗                          所
+| 给,PC Single Unit Mode              Pass       ,Pass        Pass                               |
+上 3 Summary                FAIL     FAIL     FAIL                    ，
+图18-4 电子表格可以用于有效跟踪和管理测试集和测试用例
+18.4 小结
+又该提醒仔细计划测试用例的4个原因了: 组织、重复性、跟踪和测试证实。这样强调得
+还不够，因为人很容易犯懒，忽视非常重要的测试员工作一一记录下所做的事。
+用酒桌餐巾纸背面滚草地进行工作的工程小组，他们设计和检测的汽车没有人愿意开;
+由特别测试人员组成的小组来测试核电站控制软件 ，该核电站附近没有人愿意住。和希望见到
+的是建造和检测这些系统的工程师们应用良好的工作实践经验，用文档记录下他们的工作，
+并且保证按原定计划工作。
+测试新手也许不能控制项目所用的计划和文档的等级，但是应该努力使自己的工作尽可
+能富有成效。找出什么必要，什么不必要，调查研究运用技术的方式以改进进程，但是不要
+投机取巧。这是专业和蛮干的区别。
+本章和17章讲述计划和编写要测试的内容。以下两章将讲述如何记下测试结果，如何宣
+布发现的软件缺陷。
+18.5 小测验
+以下是帮助读者加深理解的小测验。答案参见附录A一一但是不要偷看!
+1. 测试用例计划的4个理由是什么?
+2. 什么是特别测试?

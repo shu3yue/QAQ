@@ -1,0 +1,64 @@
+第6章 “系统测试
+
+块之间的接口 ,供方法和模块之间互相调用。系统对外的接口是指暴露给外部应用系统调用
+的接口。接口测试既可以用于组件测试(通过调用系统组件间的接口) ,又可以用于系统测试
+(通过调用被测系统对外暴露的接口) ,这里重点介绍用于系统级的接口测试。
+
+根据接口所遵循的协议,常见的接口包括 HTTP 接口`、Web Service 接口`RESTful 接
+口等。
+
+1) HTTP 接口
+
+HTTP 接口是基于超文本传输协议(Hyper Text Transfer Protocol, HTTP)开发的接
+口。HTTP 是万维网上定义数据传输规则的应用层协议 。
+
+客户端通过 HTTP 协议向服务器请求服务时 ,一个 HTTP 请求由请求行、消息头、空行
+和请求正文组成,如下所示。
+
+< request - 1ine >
+
+< headers >
+
+<blank line >
+
+[< request - body>]
+
+其中,请求行的格式为 Method RequestrURI HTTP-Version CRLF。
+
+(1) Method 表示客户端和服务器进行交互的请求方法,除了基本方法 GET(获取资源信
+息)`. POST(创建/追加新的资源) .PUT(替换资源)\DELETE(删除资源)等,HTTP 请求还
+包括 PATCH OPTIONS CONNECT 等多种方法。
+
+(2) RequestrURI 表示请求路径,即统一资源定位符(CURL), 例如, https://pages.
+github. com 。
+
+(3) HTTP-Version 表示 HTTP 协议版本,例如,HTTP/1. 1。
+
+(4) CRLF 表示一个回车符和一个换行符。
+
+HTTP 请求发送到服务器后,服务器会给出相应的应答,称之为 HTTP 响应。一个
+HTTP 响应由状态行、消息头、空格和响应正文等组成,如下所示。
+
+< status - 1]ine>
+
+< headers >
+
+<blank line >
+
+[< response- body>]
+
+其中,状态行格式为 HTTP-Version Status-Code Reason-Phrase CRLF ,例如,HTTP/1.1 200
+OK /rn。
+
+(1) HTTP-Version 表示服务器 HTTP 协议版本,例如,HTTP/1. 1。
+
+(2) Status-Code 表示服务器返回的响应状态码,例如,200(OK: 客户端请求成功) ,400
+(Bad Request: 客户端请求有语法错误) 。
+
+(3) Reason-Phrase 表示状态代码的文本描述。
+
+(4) CRLF 表示一个回车符和一个换行符。
+
+HTTP 接口响应正文可以采用多种格式,如JSON XML HTML 等。其中,JSON 是一
+种轻量级的数据交换格式 ,采用文本格式来存储和表示数据,易于阅读和编写,因此应用非常
+广泛,其格式示例如下 。

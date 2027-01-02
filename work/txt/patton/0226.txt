@@ -1,0 +1,48 @@
+RE
+208      划五部分“使用测试文赵
+二
+息的标题头。如果要输入一个新软件缺陷所要做是按照提示来做一-输入测试目标、  设置步
+又、再现步又、预期结果、实际结果，  看到软件缺陷时正在使用的硬件和软件配置。
+单个缺陷列表
+了风   于   we   ww                                          押门税
+和
+TDTTTTT IPTITT ET TS ET
+HH
+Morse Shoud posl nettage fen ein To RE 0p    an be shuppOO SugOe3NOR 。 关f税虹半68 Ma
+325   PTF   RTXRTRFIRI            [TI    ETATTF
+ar Poduct Gpr Support xs De   [pen SNMua 了     本        testManws
+duct Groupmg                     Cosed “ZN了    [SS      ed   CR
+1让TI 生国后T
+ov COPPOP CS[ 丰全         Dpen   了Shot je ne 了ol上Emo 0LTM辣ee抽5
+Prodcty cn Caged Dipen 35houd人NIR T IRON ETOTNO 了R 了2了
+二                            GDpen    Should ix 和ne    9    |
+|
+PeartCorpele 100
+|       Total                              From 了人aet
+Sakur Closed                       Seveniy 4-5Suggeston
+Poducr 机aiis                   Regessn Courier 昌
+AP Per                Palmedgug 23049   hom Realehed Bo 半
+|          Yeswprr 得                     Polectgd Work Da
+soond TO Fion Rohy             Poecled Complebon Dale
+一~一Gpen TODJAC 970772000 8站加一                                                     略
+Dbyecbve
+The pieiected jhe 3 on he你 jen Dr9 《8n me 了寻them io ye New ard Resokved creerey 下of te 户esOhyved Neen only add he propecied dopa
+Can we change PC 3 1 PC hg 人dr 中人 从过180hyet Du SOxTehang mm io is Tid 和he lesokbor is jned7 Th wouid ptovade 4 me to
+本    OCT PINRCS Of HI PC 人 省 OO ED El bt 打 CPeaOrd sai03 Th 330 Le 5 proecied Gaps 二 nol 护U 5 Going ac hours wpotkedt
+-Aggredic DA on GE70772000共0855 am
+Rezolved DAVBAL 08708/2000 1048 mm -一-                                                           |
+8     0和、 aipcireBu |和Re In40028
+所选缺陷的生命                                      详细缺陷信息
+周期汇总信息
+图19-6 说明可以提供何种自动化系统的典型软件缺陷报告数据库主窗口
+(Mantis软件缺陷数据图像取材于Dave Ball and HBS International 公司)
+顶层缺陷信息
+ER ，
+-open pwvaAt oznp2mo 320mm
+wu sp                                     相
+四
+了     [本                                              和
+cue
+ormentIDS.RAM_ wdeo osahion
+详细的输入和过程步骤
+图19-7 一个新的软件缺陷的生命周期开始于新缺陷对话框

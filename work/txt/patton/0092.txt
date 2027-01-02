@@ -1,0 +1,41 @@
+74 忆=间分 训诚共才
+与其通过设法控制温度计的温度来测试温度显示模块，不如编写一小段称为柱 (Stub )
+的代码充当接口模块，从文件中把温度值直接提供给显示模块。显示模块将会读取数据并显
+示温度，就像直接从实际温度计接口模块中读取数据一样。它不可能有何不同。有了这个测
+试桩配置，就可以快速从头到尾试验各种测试值，验证显示模块的操作。
+7.3.2 单元测试示例
+许多编译器会提供一个把ASCI字符转换为整数值的常用函数。
+该函数接收一串带正负号的数字或者空格、字母等特殊字符，将其转换为数值一 例如字
+符“12345”转换为数字12，345。这是用于处理用户在对话框中输入值的一个相当常用的函
+数一一例如，某人的年龄或者财务账目。
+执行该操作的C语言函数是atoiO ，表示“把ASCII字符转换为整数 。图7-6给出了该函数
+的说明。如果不是C程序员，也不需气包。除了第1行是说明如何调用函数的，其他部分说明
+采用英语，可以用来为任何计算机语言定义同样的函数。
+int atoil (conat char "string) ;
+.                         The ASCllto integer function converts a string to an integer.
+Return Value
+The function returns the integer value produced by interpreting the input
+characters as a number The return value is 0 if the input cannot be
+Coverted to an integer value. The return value is undefined in case of overflow.
+Input Parameter
+string
+String to be converted
+Remarks
+The input string is a sequence of characters that can be interpreted as a
+numerical vaiue. The function stops reading 让he input string at the first
+character that it canpnot recognize as part of a number. This character may be
+the null character (0) termination the string.
+              The string parameter for this function has the form:
+[wiiespacel [sgnm digits
+A whitespace consists of space andior tab characters, which areignored;
+sign is elher plus (+) or minus (-) ; and dgigits are one or more decimal digits.
+The function does not recognize decimal points, exponents or any other
+character not mentioned above、
+图7-6 C语言atoiO函数的说明页
+如果作为软件测试员受命对该模块进行动态白盒测试，该怎么办?
+首先可以确定该模块属于程序中的底层模块，可以由高层模块调用，但是自己不能调用
+其他模块。通过查看内部代码可以确认这一点。如果是这样，合理的做法是编写一个测试驱
+动以独立于程序其他部分的形式测验该模块。
+测试驱动将向atoiO函数发送创建好的测试字符串，读取这些字符串的返回值，与预期结
+果相比较。测试驱动完全可以用与函数相同的语言编写一在本例中，用C语言一-但是用其
+他语言编写也可以，只要能够与测试模块接口即可。

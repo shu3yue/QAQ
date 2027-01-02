@@ -1,0 +1,60 @@
+第7章 “专项测试
+代码,只需做简单配置即可。同时,JMeter 也提供了丰富的逻辑控制器 ,以控制线程的运行。
+
+四 目 人@ PerformanceTestplanMemoryThread.jmx (usrllocalljimeter-5.4.1/binfexamples/PerformanceTestPlanMemoryThread.jmx) - Apache JMeter (5.4.1)
+
+文件 编辑 查找 运行 选项 工具 帮助
+
+加|龟| 量|园| |总|定|四| +| = |过|| | 罗| 国| @@| |可|动| |乱| |司| 加      oooooo 人ooo 图 妈
+
+ER                                                 |
+
+痰 HTrrp Header Manager     名称: | memorySamplel
+关 User pefined variables               注购:
+关 HTTP Request Defauls             ~
+8E hrrp cookle Manager       天本 | 高员
+Re。 | wamma
+memonSampke     协议: hap “| 服务各名称或IP:                          地吕号:
+AL p-Sttextlh-Sttext2h-Stte 站 [HTTP求
+LV memorySample2     Icer |了/exampleslisp/memorjsp                内容编码:
+全oeme 5 | 。口gamem 四 mm证则四 人 KeepAive 口 对posTRmoiipart / form-datn 口] 与的
+| Cenerate Summary Results      吉政| 消息体数据 | 文件上传 |
+败 Summary Report                                同请求一起发送参数:
+View Resuis Tree                名种:              什        编可?       内容类型      包全等于?
+四| 相           Size                  7000                  日_ textyplain                 加
+
+4         ]         ee  让
+
+(1) 测试计划(CTest Plan)作为JMeter 测试元件的容器,是使用 JMeter 进行测试的起点。
+
+(2) 线程组(Thread Group)代表一定数量的虚拟用户 ,用来模拟并发用户发送数据请求。
+实际的请求数据在采样避(Sampler)中定义。
+
+(3) 逻辑控制器(Logic Controller) 可以自定义 JMeter 发送请求的行为逻辑, 它与
+Sampler 结合使用可以模拟复杂的请求序列。
+
+(4) 采样器(Sampler)定义包括 FTP.HTTP.SOAP、.LDAP、TCP JUnit Java 等各类请
+求,如 http 请求默认值负责记录请求的服务器.协议 .端口等参数值。
+
+(5) 配置单元(Config Element)维护采样器需要的配置信息 ,并根据实际的需要来修改请
+求的内容。配置单元包括登录配置单元、简单配置单元.FTP/HTTP 配置单元等。
+
+(6) 定时器(Timer)负责定义请求之间的延迟间隔。
+
+(7) 断言(Assertions)可以用来判断请求响应的结果是否如用户所期望的。它可以用来
+隔离问题域,即在确保功能正确的前提下执行压力测试。这个限制对于有效的测试是非常有
+用的。
+
+(8) 监听器(Listener)负责收集测试结果 ,并可以设置所需的、特定的结果显示方式。
+
+(9) 前置处理器(Pre Processors)和后置处理器(Post Processors)负责在生成请求之前和
+之后完成工作。前置处理器常常用来修改请求的设置,后置处理器则常常用来处理响应的
+数据。
+
+使用JMeter 进行性能测试,其操作相对简单。如以 Web 服务器的性能测试为例,按下列
+5 个步骤进行操作就基本能完成测试任务 。
+
+(1) 在JMeter 里增加一个线程组、一个简单控制器.一个 Cookie 管理器、一个综合图形
+器(Aggregate Graph)和若干个 HTTP 请求。
+
+(2) 在线程组中定义线程数 .产生线程发生的时间和测试循环次数。

@@ -1,0 +1,38 @@
+软件测试方法和技术(第4版)
+英文的姓名格式是名在前,姓在后,姓名之间还需空一格 ,而亚洲人的姓名格式通常是姓
+前名后,且中间无须空格。巾于这个区别 ,在做本地化测试的时候,一定要确保受影响的部分
+都做了相应的改动 ,否则会导致显示和查找的时候产生错误。在测试的时候如果发现此类错
+误,可以建议编码人员根据不同国家和地区的语言习惯考虑姓名以及全名之间的关系,自定
+义一些函数来处理此类问题。
+这里定义了函数 GetFullNameforMultipleLanguage,来帮助编码人员识别姓名的类型,从
+而选取正确的显示格式。
+function GetFul1NameforMultipleLanguage( $ FirstName， $ LastName = "") //根据语言版本取得相应的
+//姓名格式
+{
+//如果全名中包含英文大写字符 RA一z 或小写字符 a一z, 则保留名和姓之间的空格
+S$ strFullName = trim( SFEirstName."”". $ LastName);
+if(eregi("[a-z]"，5$ strFullName[0]))             //如果姓名是英文字符,则立刻返回其值
+Teturn $ strFullName'
+//如果当前语言是繁体中文,则删除其中的空格
+S$ LanguageID = GetCookie("CK_LanguageID_ ". GetSiteConfig("SiteID" ) ) ;
+if(intval( $ LanguageID) == 0)
+$ LanguageID = GetLanguageIDFromUr1(BrandName( ) ) ;
+主 ( $ LanguageID == 4|| $ LanguageID == 5)    // 针对繁体中文和日语
+return ereg_replace(”* "，""，5$ strFullName)
+if(eregi("[a-z]",，5$ strFullName) )
+return trim( $ strFullName) ;
+else
+return ereg_replace("”* "，""，5$ strFullName);
+}
+生成复数的规则因语言的不同而有差异。即使在英诸中,复数的规则也并不是始终如一
+的,如"bed”的复数是"beds”,而"leaf的复数却不是"leafs”,以下例子说明了复数的问题。如:
+"第d program贞SS Searched"
+和
+"名dfile光ss searched"
+如果%%d大于1.%%s 将把*s?捅和人该单词中从而组成其复数形式,则该信息显示格式
+如下;
+"1 program searched"” and "1 file searched"
+或者
+"3 programs searched" and "3 files searched"
+在英语中,这样编码是没有问题的,但是对于德语和多数其他欧洲语言,它们的复数规则
+却不是这样的,如:

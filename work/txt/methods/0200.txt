@@ -1,0 +1,44 @@
+第6章 “系统测试
+四 Appium                                                                              一      口      X
+File_ View Help
+1
+国      welcome to Appium v1.22.0
+加       Non-default server arg
+国        relaxedsecurityEnabled: true
+四         allowInsecure: {
+四
+加         denyInsecure: {
+四          】}
+加       Appium REST http interface 1istener started on 0.0.0.0:4723
+Appium 支持多种语言编写测试脚本,不同的诸言需要安装不同的 Client。以 Java 语言
+和 Intellij IDEA 中的 Gradle 项目为例,在 Intellij IDEA 中创建一个 Gradle 项目.在 build.
+gradle 中添加依赖引入 javar-client。
+dependencies {
+implementation "com. github.appium: java- client:latest commit id from master branch'
+}
+其他语言的 Client 的配置可以参考 http://appium. io/docs/en/about-appiumy/appium
+clients/index. html。
+Java 语言结合 TestNG 测试框架对一个 Native App 进行测试的代码示例如下 。
+import io. appium. java_client. android. androidDriver';
+import io. appium. java_client. service. local. RppiumDriverLocalService;
+import org. openqa. selenium. WebElement;
+import org. openqa. selenium. remote. DesiredCapabilities';
+import org. testng. Rssert/;
+import org. testng. annotations.RfterSuitey
+import org. testng. annotations. BeforeSuitey;
+import org. testng. annotations. Test/
+import java. io.File;
+import java.util.List'，
+public class MndroidSelectorsTest extends BaseTest{
+private MndroidDriver < WebElement > driver;
+private static AppiumDriverLocalService service;
+private final String PRCKRGE = "io.appium.android.apis":;
+包BeforeTest
+public void setUp() throws Exception {
+DesiredCapabilities capabilities = new DesiredCapabilities();
+capabilities. setCapability("PLRATFORM_VERSION"，"11.0");
+capabilities. setCapability("PLRATFORM_NRME"，"Rndroid" ) ;
+capabilities. setCapability("RUTOMRTION_NRME"，"uiautomator2" ) ;
+capabilities. setCapability("deviceName"，"Rndroid Emulator" ) ;
+capabilities. setCapability("app"，"/apps/demo/RpiDemos - debug.app");
+capabilities. setCapability("appPackage"，"io.appium. android.apis");

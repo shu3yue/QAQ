@@ -1,0 +1,43 @@
+第3章 测试工程师
+http:Wen.wikipedia.org/wiki/XPath) 及其位置，如图 3.30 所示。工程师还能看到各 URL 的
+历史平均最小分和最大分等情况。
+Geegle                                                                         |
+天          Chrome 14.0.798.0 Canary
+Suae tist                                                                             |
+Canrt Sa
+人                            Lyn scors Driven
+Score Sats                                       匡Atbow 的
+一效名                                  |
+， 失 3040                             ]
+本to
+加340
+|
+上
+en                            生   A                                    |
+5   人                                  Crrome Comy vs
+.                                   mw和                                |
+                               |
+和                            六                       |
+    s                               |
+羡 和                        人人盾人mA                     |
+和                                   生oA ne
+^图 3.27 ”机器人数据汇总面板; 跨 Chrome 版本的变化趋势
+Geekle Suite: Tue 21 Jun,2011 04:21:55 PM                                                              |
+unot so     Do nearet 8
+[L -“ “ uhaaihal                                                               |
+Caream      站-人 Mad 2 >                                                                   Se Leat | Scom Hgh > 用
+Soes Siats
+ass soian ec   3    ER   和  和     ne   |
+这     FFsaqP9Tawsrpaaranvaeol preeyrrrrrenyrroprwrrew<pcyraisfrretnomrvrrroy=sa          |
+5区aaa aa 一|疝iRaE语              |
+haeme 140.798.0 initked_fai rnern | Chtone 140.798.0 | Itpiliwwt Ritanico.册99.2204 Tue it Jon 181839了UTC RE      |     re  1
+口 Chmeme140.798.0 iniched far | Chreme 142.798.2 | iptiwnww heoora com   4.46179 Toe 2 ma20tt101728了UTC NE 一    q    |
+] (Chame14生70 intcked Gil Pr ord Chrome140798.0 tipciisnwe juginir    100.0008 Tue 21 4mv3014 44723 了UTC FRR           一
+[天元生    Se  myE ww 100.0000 Tue厅贡2TTETTRWUC 流二
+口 Chemg149.798.0 imicaed_ fastiPr sm ET 0  39.9445 Tue 11 am.2911119721了UTC | je
+已 Cheeme 140.798.0 Iniched fastl prore | Chrome149.798.0 | Irisnpe piduae    100.0000 Tue 2 nz011915:抬UTC Ne
+避 chrome140798.0 xicked anal wanr 1 ieilioorcrrsegh_com    100.0000 Tuc 14 na014 14:15:07 PUTC | RN
+司 cheme 140.798.0 nicked JR Romed 本 100.0000 Top24 jn20111915506 PUTC 卫      ]     3
+局 Gmnelan7sa0 iuigad inglns si | chsome1487990 iauuiisecuoarod ny    100.0008 Tos 2 jn.20tt4613.53MUTC Te               8
+4图 3.28 机器人典型的表格细节视图
+136

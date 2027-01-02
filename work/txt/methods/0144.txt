@@ -1,0 +1,64 @@
+第5章 “单元测试与集成测试
+
+actionPerform( ) ;
+
+verifyForward("1ogin")
+
+VerifVyRctionErrors(      String[ ] {"error. password.mismatch"} ) ;
+
+assertNul1((String) getSession( ). getRttribute("authentication”") ) ;
+
+】}
+
+业务逻辑层 ,一般用于处理比较复杂的逻辑,也用于 DAO 层的数据操作。对于简单的业
+务逻辑,可以用JUnit 测试,而对复杂的逻辑,可以用 Mock 对象来模拟测试。如果测试对象
+依赖于 DAO 的代码,可以采用 Mock Object 方法。但是,如果测试对象变成了 DAO 本身,又
+如何进行单元测试呢? 开源的 DbUnit 项目就是为了解决这一问题。
+
+DbUnit(Chttp://dbunit. sourceforge. net/)是为数据库驱动的项目而对JUnit 的扩展,可
+以控制测试数据库的状态。在 DAO 单元测试之前,DbUnit 为数据库准备好初始化数据; 而
+在测试结束时,DbUnit 会把数据库状态恢复到测试前的状态。DbUnit 的主要功能是为数据
+库测试提供稳定且一致的数据。DbUnit 通过预先在 XML 文件设置数据值、.使用 SQL 查询
+另外的表格为测试提供数据等方式来达到这个目的,而通常只需要使用XML 文件预置数据
+的方法即可。
+
+DbUnit 支持多种方式向数据库中插和人数据,如 FlatXmlDataSet\DTDDataSet 等 ,而最常
+用的是 FlatXmlDataSet。顾名思义,这种方式就是用 XML 的方式准备数据,DbUnit 载人
+XML 文件并完成插入数据库的操作。
+
+首先需要准备一份 XML 的数据文件,格式如下(数据文件 dataset. xml) :
+
+1 <?xmlversion = "1.0"”encoding = "GB2312"?>
+
+2 < dataset >
+
+3<TRBLEid = "001" name = "mike"” />
+
+4<TRBLEid = "002"” name = "jack"” />
+
+5 </dataset >
+
+其中,第 2 行 dataset 标签是 XML 的根节点,对应于 DbUnit 中的一个 FlatXmlDataSet
+对象。第 3 行表示要插入的一条记录 ,表名为TABLE,插入的字段为id.name,对应的值分别
+为“001” mike”。整个XML 文件一共搬入两条记录。注意: XML 文件中的值必须用双引
+号,DbUnit 会根据实际的表结构进行类型转换。DbUnit 无法插入空值,只能跳过该字段。
+
+接下来要做的就是载人这份数据文件(载和人 XML 文件中的数据) 。
+
+1     public IDataSet getDataSet(String path) {
+
+2     FlatXm1lDataSet dataSet = nul1;
+
+3     try {
+
+4        dataSet = newFlatXmlDataSet(new FileInputStream(new File (path) ) ) ;
+
+5     } catch (Exception e) {
+
+6       e. printStackTrace( )
+
+7     }
+
+8     Ireturn dataSet;
+
+9 }

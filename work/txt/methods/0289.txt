@@ -1,0 +1,58 @@
+软件测试方法和技术(第4版)
+
+dependencies {
+
+testImplementation"com. intuit.karate:karate- junit5:0.9.6"
+
+testImplementation'"com. intuit.karate:karate一apache:0.9.6"
+
+}
+
+SourceSets{
+
+test {
+
+Tesources {
+
+srcDir file('src/test/java')
+
+exclude ' xx/x< .java'
+】}
+】}
+
+}
+
+在 testyjava/karate/目录下有两个目录“hello”和“person”, 分别存放 Hello API 和
+Person API 的测试用例.“person”目录下有两个 API 测试用例: create. feature 和 get.
+feature ,分别测试 Person 创建和按照 id 查询 Person 的功能。create. feature 测试用例如下
+所示。
+
+Feature: Create and Read persons .…
+
+Background :
+
+#x UrlbaseUr1l
+# def personBase = '/api/person/
+Scenario: Create a person
+Given path personBase
+Rnd request { firstName: 'John'，1lastName: "Doe'，age: 30 }
+Rnd header Rccept = "application/json'”
+When method post
+Then status 200
+Rnd match response == "0
+Scenario: Get person we just created
+Given path personBase + '0"
+When method GET
+Then status 200
+Band match response == { firstName: 'John'，lastName: 'Doe'，age: 30 }
+
+在同一目录下,有一个 PersonRunner. java 文件,它采用JUnit5 运行 Karate 测试用例的
+执行代码,代码如下所示。
+
+Package karate. person;
+
+import com. intuit.karate. junit5. Karate7
+
+class PersonRunner {
+
+@@Karate. Test

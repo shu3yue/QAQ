@@ -1,0 +1,25 @@
+软件测试方法和技术(第4版)
+或多个对象传递给 onView() 方法,以在当前视图层次结构中找到某个视图。
+Your Virtual Devices
+Android studio
+Type Name ^         play Store ，Resolution ”Apl ，Target             CPU/ABI ，Size on Disk ，Actions
+EECIEEDIEEEGEOEEIIEEE
+十 Create Virtual Device.…                                                                         总           ?
+(3) ViewActions: 可以传递给 ViewInteraction. perform() 方法的 ViewAction 对象的集
+合,如 click() 。
+(4) ViewAssertions: 可以通过 ViewInteraction. check() 方法传递的 ViewAssertion 对
+象的集合。在大多数情况下使用视图匹配器断言 ,以确定当前选定视图的状态。
+Espresso 的代码示例如下。
+// withId(R. id.name field) or withText("Hello Steve!") is a ViewMatcher
+// typeText("Steve" ) orclick() is a ViewRction
+// matches( isDisplayed()) is a ViewRssertion
+(QTest
+publicvoidgreeterSaysHello(){
+onView(withId(R. id. name_field) ). perform(tYypeText("Steve") ) ;
+onView(withId(R. id. greet_button) ) . perform(click() ) ;
+onView(withText("Hello Steve! ") ) . check(matches(1isDisplayed( ) ) ) ;
+}
+一个简单的完整代码示例如下 ,更多代码示例可以参考 https://github. comyandroid/
+testing-samples。
+因为 Espresso 运行机制是利用JUnit 的,所以脚本前后可加 setup()和 tearDown()方法。更多
+内容可参考 https://developer. android. comy reference/yandroidx/test/yespresso/ package-summary。

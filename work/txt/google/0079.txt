@@ -1,0 +1,23 @@
+们再看一个例子。
+GMAIL                    BUZZ
+| Test Target:                      Test Targets:
+name: /depoVygmail_client_tests                                    name: /depotbuzz_server_tests
+name: /depoVgmail_server_tests                                name: /depotbuzz_client_tests
+    二
+^图 2.7 ”构建依赖示例
+我们观察两个独立的代码变更，它们发生在依赖树的不同深度上，通过分析来决定哪
+些测试会受影响。这些受影响的测试就是需要运行的最小集合测试,它们用来保证 GMAIL
+和了BUZZ 项目的构建保持“绿色”。
+1.， 案例: 在通用库上的代码变更
+对于第一个场景，考虑 common collection_util 部分的代码修改，如图 2.8 所示。
+buzz_client_tests      gmail_client_tests      gmail_server_ tests     buzz_server_tests
+SS        |
+buzz_clent ，   |   buzz_server
+素         SAY            y       N
+youtube_client         gmail_client         gmail_server        youtube_server
+SS         SN         ， 了
+4图 2.8 文件 common_collections_util.h 中发生代码变更
+当这个代码变更 CL 提交时，我们沿着依赖图向上找到所有依赖于它的测试。当这个
+查找结束时《实际上只需要一瞬间)，我们发现所有的测试都需要运行。在运行之后，根据
+运行结果更新项目的构建状态，如图 2.9 所示。
+52

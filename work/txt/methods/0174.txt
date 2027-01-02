@@ -1,0 +1,49 @@
+第6章“ 系统测试
+
+(3) 验证请求的返回状态码是否正确，
+
+pm.     ("Status code is 200"，          () {
+
+pm. response. to. have. status(200) ;
+} )
+把用户请求保存下来就形成了一个接口测试的测试用例 ,如图 6-1 所示。
+Postman Echo API | Postman Echo GET                                             避     b 团
+GET        Y https://www.postman-echo.com/get
+Params     Authorization     Headers (9)      Body     Pre-request Script     Tests 生    Settings                                      Cookies
+1工  1 use the “pm.*”API to WIite youT test                         Test scripts are written in JavaScript, and
+2 /1/ the 'pm.test() method accepts two parameters                    dmiecbedaesementedonaeeas
+3 /1/ the first parameter is the name of your test (be descriptivel!         站
+4 /1/ the second parameter is a function. If any assertions within the      SNippETS
+function fails，the test fails                            -
+5                                                                             Get an environment variable
+6 pm.test("Name of the first test"，function() 用                        Get a global variable
+   ae        了seems
+9       pm.response.to.have.status(494) ;                                        Get a collection variable
+19 四);
+11                                                                             Set an environment variable
+12 “ pm.test("Name of the second test"，function() 革                       Set a global variable
+|           seta colecionvanabls
+15       站,Tesponse thavevstatus(299);                                        Wasouiiaveailis
+Body ”Cookies (T) Headers (6) Test Results (1/2)                                       各  2000K 90ms 718B6 Save Response ~
+Al passed Skipped 。 Failed
+国一 、ame of hefirsttest| Assertiongrror expected response to have status code 404 but got 200
+ane or he secodtest
+
+Postman 中可以创建多个 Collection 来分类保存多个测试请求 ,每个 Collection 相当于一
+个测试用例集。Collection Runner 是一个执行吉,用来执行接口的自动化测试.批量运行
+Collection 中的所有测试请求并报告测试结果。
+
+在 Postman 中可以将测试用例转换为 JavaScript 和 Python 等语言的测试代码,通过命
+令行的方式执行测试,利用 Postman 的命令行工具 Newman 以命令行方式执行 Postman
+Collection 中的测试脚本 ,这样 Newman 作为接口测试工具可以集成在开发环境以及持续集
+成环境中 。
+
+Postman 支持 Windows、Mac OS 和 Linux 操作系统。在 Postman 官网(https://www.
+postman. comy/downloads)上提供了安装/使用 Postman 的两种方式,一种是直接将 Postman
+安装包下载到本地,双击安装包,Postman 会月动安装到本地; 另一种方式是通过浏览器访问
+Postman 的 Web 版本 ,创建用户并使用。
+
+安装 Newman 的步骤很简单,首先在电脑上安装 Node. js,然后使用 npm 命令“npm
+install -g newman”安装 Newman。
+
+下面用一个例子演示如何使用 Postman 开发测试用例。

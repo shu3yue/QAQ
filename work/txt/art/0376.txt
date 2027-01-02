@@ -1,0 +1,25 @@
+primeBucket[ij]=false;,               /1/Set all multiples to false
+|
+for (j=3; j(=sqroot; j=j+2) {         1 dou邮tosqrt ofn
+if (primeBucket[j]==true) {         /1 only doifjisaprime
+for (int i=j+j; 1C=max; i=i+j) { // Start with 2j as j is prime
+primeBucket[i]=false;           /1/ set 311 multiples to fal1se
+L
+}
+|
+/Check input against Prime array
+if (primeBgucket[num] == true) {
+return truei;
+|elsel
+return false;
+}
+上/end primeCheck()
+1//Method to valiidate input
+public void checkArgs(String [] args) throws Exceptionli
+/VCheck arguments for Correct number of parameters
+if (args.]ength != 1) |
+throw new Exception( );
+elsel
+1/VGet integer from character
+Integer num = [Integer.value0f(args[0]);
+input = num.intVvaluef );

@@ -1,0 +1,45 @@
+软件测试方法和技术(第4版)
+(3) 常见问题: http://strutstestcase. sourceforge. net/faq. htm 。
+模拟用户登录的例子,使用 MockStrutsTestCase 测试,因为它需要更少的启动和更快的
+运行。
+LoginRction              Rction {
+RctionForward perform(RctionMapping mapping,
+RctionForm form,，
+HttpServletRequest request,
+HttpServletResponse response) {
+String username = ((LoginForm) form). getUsername( ) ;
+String password = ((LoginForm) form). getPassword( ) ;
+RctionErrors errors =      RctionErrors( ) ;
+//如果用户名密码不是 Schadmin/BJ@2008,则返回 Login 页面,并显示错误的信息
+((!"Schhdmin" .equals(username)) || (!"BJQ@2008".equals(password) ) )
+erITors. add("password"，       RctionError("error. password.mismatch" ) ) ;
+(!errors.empty()) {
+SaveErrors(Tequest, errors) ;
+mapping. findForward("1ogin" ) ;
+}
+//用户名与密码正确,保存认证的信息到 Session 中,并跳转到成功页面
+HttpSession session = request. getSession( ) ;
+session. setaRttribute("authentication"，username) ;
+mapping. findForward("success");
+}
+编写成功的测试案例(用户名与密码都正确,测试其跳转) :
+TestLoginRction              MockStrutsTestCase {
+TestLoginaction(String testName) {
+(testName) ;
+}
+testSuccessfulLogin() {
+setConfigFile("mymodule","/WEB- INF/struts - config - mymodule.xml");
+setRequestPathInfo("/mymodule","/1login. do" );
+addRequestParameter( "username","Schhdmin”") ;
+addRequestParameter("password" ,"BJ(W2008") ;
+actionPerform( ) ;
+VerifyEorward("success") ;
+assertEquals("Schhdmin", (String) getSession( ). getattribute("authentication") ) ;
+VerifVyNoRctionErrors( )
+}
+}
+编写出错的测试案例(用户名正确但密码不正确,测试其跳转与出错信息):
+testFailedLogin() {
+addRequestParameter( "username","Schhdmin") ;
+addRequestParameter("password","111111") ;
+setRequestPathInfo("/1login") ;

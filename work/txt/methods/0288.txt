@@ -1,0 +1,59 @@
+第9章，测试自动化及其框架
+
+Given path response. id                        //请求的 RPI 为上一个 aPI 返回信息中的 id
+
+When method get
+
+Then status 200
+
+在 Github 网站上有一个开源项目 hello-karate(https://github. com/Sdaas/hello-karate) ,提
+供了测试 Sprint Boot 应用的 RESTful API 的实例,对于理解如何搭建并使用 Karate 很有帮
+助。下载该项目的源代码并使用 Intellij IDEA 打开,目录结构如图 9-6 所示 。
+
+Project ~                      四三 次
+Y 需 helle-karate-master CiDemo\hello-karate-master
+》 有 .gradle
+》 中 jdea
+Y 曙 build
+》 需 classes
+》 呆 generated
+》 瘟 reports
+》 斋 resources
+》 需 surefire-reports
+》 需 test-results
+>》 知tmp
+出 Test workerlog
+》 有 grade
+Y 曙 src
+Y 电main
+v 并java
+Y 了加 com.daasworld.hellokarate
+》 上加 controlers
+》 PE entities
+》 PE services
+舍 HellokarateApplication
+》 有 resources
+v 晤test
+v 咽java
+》 卫 comdaasword hellokarate
+Y 四karate
+>》四halo
+v 四person
+图 createfeature
+图 getfeature
+辕personRunner
+
+被测应用的源代码在 src/main/java 目录下 ,对外暴露了两个 API,一个是 Hello API, 另
+一个是 Person API。
+
+当发送 GET 请求*/api/hello”给 Helloe API 时,返回的响应信息为“Hello world”; 当发
+送 GET 请求的同时把 name 作为参数传人时,如 name= 'Peter' ,返回的响应信息为“Hello
+Peter”。
+
+Person API用于创建新的 Person 对象。比如,发送 POST 请求给"api/person/”, 创建
+“firstName: 'John'，lastName: 'Doe'，age: 30”的一个 Person 对象。该 Person 对象会创建
+成功,并返回“200"状态码。
+
+该项目分别给出了 Maven 和 Gradle 两种构建工具中 Karate 的配置及说明,在构建文件
+中添加了 karate-apache 和 karate-junit 的两个依赖,并设置了测试资源所在的目录。在
+Gradle 的配置文件 build. gradle 中的配置如下所示 。

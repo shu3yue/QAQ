@@ -1,0 +1,35 @@
+第5章 “单元测试与集成测试
+5. 如何做好单元测试各个阶段的管理工作?
+6. 动手写一个类的 JUnit 单元测试方法,并让其运行成功,体验JUnit 的使用方法。
+7. CheckStyle/PMD 与 FindBugs 各自的主要功能是什么?试着在某个 Java EE 项目中
+使用 FindBugs 进行检查 ,并分析检查结果。
+8. SonarQube 的主要功能是什么?试着对一个已有的项目用 SonarQube 进行代码质量
+分析 。
+9. 进一步了解持续集成和持续测试的知识,设法自己搭建这样的持续集成环境。
+使用JUnit 工具,针对 Spring Unit Testing 控制器代码中 ItemController 类进行测
+试,编写对应的测试类以完成单元测试,最终提交测试代码。
+com. Sprint. unittesting. unittesting. controller;
+import java. util.List;
+import org. Springframework. beans. factorV. annotation. Rutowired;
+import org. Springframework. web. bind. annotation. GetMapping;
+import org. Springframework. web.bind. annotation. RestController;
+import com. sprint. unittesting. unittesting. business. ItemBusinessService'
+import com. Sprint. unittesting. unittesting. mode1. Item;
+@@RestController
+public class ItemController {
+(WRutowired
+Private ItemBusinessService businessService'
+@GetMapping("/dummy - item" )
+Public Item dummyItem( ) {
+return new Item(1，"Bal1l"，10，100) ;
+}
+人@@gGetMapping("/item - from - business - service" )
+public Item itemFromBusinessService() {
+Item item = businessService. retreiveHardcodedItem( ) ;
+Teturn 1item;
+}
+@@GetMapping("/all- items - from- database" )
+public List < Item > retrieveRallItems() {
+Teturn businessService. retrieveRl1Items( );
+}
+}

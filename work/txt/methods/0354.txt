@@ -1,0 +1,38 @@
+第12章“部署测试基础设施
+Jnner loop      I
+[Rbpemetes)                                                    、
+1 _IDE           devcluster |                                                                      3
+1 1 Test [1 |
+11      1       1      11
+1  |  qq  | TDebug 2 | |   3                         Kubernetes              Monitor &
+1 1           Container Registy   Scanning        Production Shuster              logging
+    可                           1                    |               1         ，      Ts 1
+Source code control      广-|   《洽    |    | 他 |
+OO  Container     |   (mm           |       !       1 1
+人 qq | image ，         二:
+1           1 1    站    1
+二                                                          Policies
+Build/release Pipelines               Helm chart         Terraform                          | 忆， |
+1四)          Te 1    Ta                 |
+上           1                       |  1         1 肌       1   了 一一一 |
+1   时   1                    ，  四  1   号 1
+L一一-)    个      L一一)    上---:
+
+在测试环境中需要安装配置各种软件应用以满足测试的需要,例如,数据库软件.Web 服
+务器等,也包括被测试软件系统本身。这就需要一些专门的配置管理工具,如 Ansible 和
+Chef 等。
+
+Ansible 是一个基于 Python 开发的自动化运维的开源工具,提供远程系统安装.启动/
+停止 .配置管理等服务,并且可以对服务器集群进行批量系统配置.批量部署和批量运行命
+令。Ansible 使用 SSH 协议与目标机器进行通信。Ansible 还可以实现对 Docker 集群的自
+动化管理工作,比如安装部署、管理 Docker 容器和 Docker 镜像。Ansible 架构如图 12-15
+所示 。
+
+2                   CMDB
+Users                    Ansible's Automated Engine            ~
+I| </     ee
+</>
+JInventory        API                    HOSTS
+Modules     Jnventory                 (丰
+Playbook                                                           NETWORKING
+-个 Ansible 项目的目录结构如图 12-16 所示。

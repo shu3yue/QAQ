@@ -1,0 +1,42 @@
+第6章。 系统测试
+
+Selenium 根据页面元素的属性来定位,提供了 8 种不同的定位方法,开发脚本时需要综
+合运用这些定位方法。表 6-1 列举了不同的定位方法和对应的 Python 方法。
+
+UI元素定位方法                                       Python 方法
+id 定位                                  driver. find_element(By. ID, "xx"”)
+name 定位                              driver. find_element(By. NAME)， xx")
+tag_name 定位                         driver. find_element(By. TAG_NAME. "xx"”)
+class 定位                                   driver. find_element(By. CLASS_ NAME,， xx")
+link_text 定位                        driver. find_element(By. LINK_TEXT,， "xx"”)
+partial link text 定位                 driver. find_element(By. PARITIAL_LINK_TEXT,"xx")
+XPath 定位                             driver. find_element(By. XPATH.,"xx"”)
+css_selector 定位                      driver. find_element(By. CSS_SELECTOR ，xx”")
+
+WebDriver 提供的对 UI 元素的常用操作和对应的 Python 方法如表 6-2 所示。
+
+UI元素操作方法                                             Python 方法
+清除文本                                                              clear( )
+模拟按键输入文本                                                                                  send_keys (value)
+模拟鼠标单击元素                                           click( )
+获取元素的文本 .当前页面的 URL 和当前页面的标题,用于信息验证             text,current_url,title
+返回一个元素是否用户可见,True 或 False                                          is_displayed( )
+模拟鼠标各种操作,可以用来操作悬停菜单                                                ActionsChains( )
+关闭浏览吉                                                                                       quit()
+
+例如 ,查找并单击图 6-7 中 Q 按钮(CUI 元素)的 Python 代码如下。
+
+driver.find element(BY.ID，”               "”).click()
+
+在自己动手编写测试脚本之前,初学者可以通过 Selenium IDE 录制一个简单的测试过程
+来理解自动化功能测试的过程及其特点。在 Chrome 中打开 Selenium IDE ,会弹出一个窗口 ，
+如图 6-8 所示。
+
+Welcome to Selenium IDEI
+Se version3172
+What would you like to do?
+Record a newtiestin a new project
+Open an existing project
+Create a new project
+Close Selenium IDE
+Toleamn more on Selenium IDE and how to use it visit the the Selenium IDE project page

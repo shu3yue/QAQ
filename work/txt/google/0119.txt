@@ -1,0 +1,29 @@
+第3章 测KT和ij
+
+Stream:
+Social: 将社交网络的更新通知到用户。
+Relevant: 可以过滤掉用户不感兴趣的更新。
+Extensible: 将信息流更新传给其他服务和应用。
+Circles:
+Social: 根据社交背景将联系人分组到不同的圈子。
+Expressive: 可以基于用户背景创建新的圈子。
+Easy: 方便联系人的添加、更新和删除。
+Easy: 方便创建和修改圈子。
+Extensible: 将圈子数据传递给有关服务和应用。
+Notifications:
+Easy: 简洁的显示通知。
+Extensible: 将通知传递给其他服务和应用。
+Hangouts:
+Social: 用户可以对圈子中的好友发送群聊邀约。
+Social:， 用户可以将群聊公开。
+Social: 其他人可以在他们的信息流中得到和群聊通知。
+Easy: 几次简单的单击就可以创建和参与一个群聊。
+Easy: 一次点击就可以关闭视频和音频输入。
+Easy: 额外的用户可以被加入进行中的群聊。
+Expressive: 在加入群聊之前，用户可以预览自己的形象。
+Extensible: 用户在视频群聊中可以通过文本交流。
+Extensible: YouTube 中的视频可以放到群聊中。
+Extensible: 可以在 Settings 中配置和调整有关设备。
+Extensible: 没有摄像头的用户可以仅通过音频参与。
+
+92

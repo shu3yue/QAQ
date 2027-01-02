@@ -1,0 +1,58 @@
+第9章，测试自动化及其框架
+
+(9) assertEditable(inputLocator) 检查指定的输入域是否可以编辑 。
+
+(10) assertAlert(messagePattern) 检查 JavaScript 是否产生指定信息(Message)的警告
+对话框。
+
+(11) assertPrompt(messagePattern) 检查 JavaScript 是否产生指定 Message 的提示对
+话框。
+
+(12) verifyTitle 检查预期的页面标题。
+
+(13) verifyTextPresent 验证预期的文本是否在页面上的某个位置。
+
+(14) verifyElementPresent 验证预期的 UI 元素,它的 HTML 标签的定义,是否在当前网
+页上。
+
+(15) verifyText 核实预期的文本和相应的 HTML 标签是否都存在于页面上 。
+
+(16) verifyTable 验证表的预期内容。
+
+(17) waitForPageToLoad 暂停执行,直到预期的新的页面加载。
+
+(18) waitForElementPresent 等待检验某元素的存在。检验为真时,则执行。
+
+另一款 Web UI 自动化测试工具 Cypress 的断言基于目前流行的 Chai 断言库,并且增加
+了对 Sinon-Chai 和 Chai-jQuery 断言库的支持。Cypress 支持多种断言格式,包括 BDD 和
+TDD 格式的断言。TDD 格式的断言和 Selenium 的 assert()断言类似,BDD 格式的断言为
+should() ,and() .expect() 。
+
+cy. get( 'form'). should( 'be.visible').and('have.class'，'open')
+
+expect( 'test') .to.be.al('string')
+
+Cypress 命令通常具有内置的断言 ,这些断言将导致命令自动重试,以确保命令成功或者
+超时后失败。常见的内置断言操作的命令如下所示。
+
+(1) cy.visit() 期望访问的 URL 返回的状态码是 200。
+
+(2) cy. reqduest() 期望远程 Server 存在并且能访问。
+
+(3) cy. contains() 期望包含某些字符的页面元素能在 DOM 里找到。
+
+(4) cy. get() 期望页面元素能在 DOM 里找到 。
+
+(5) cy. type() 期望页面元素处于可单击的状态。
+
+在进行自动化测试时,最简单的情况就是在单台测试机器上运行测试工具,由这人台机器执
+行存储在本机上的测试用例,即向被测试的软件系统发送请求或操作命令,并显示测试过程，
+记录测试结果。但在大规模的自动化测试过程中,靠一台测试机不能完全解决问题,需要多台
+机器协助工作,而且还需要调度 .控制这些测试机器,以及需要特定的服务器用于存储和管理
+测试任务 .测试脚本和测试结果。这时,需要系统地解决自动化测试框架及其环境问题。
+
+自动化脚本的开发可以看作类似于软件开发的工作 ,它需要相应的集成开发环境。所以，
+在讨论自动化测试系统 ,着重考虑自动化测试执行的环境,也就是构成月动化系统的基本框
+架。作为测试自动化的基本结构,可以看作由下面 6 部分组成,如图 9-2 所示 。
+
+(1) 构建.存放程序软件包和测试软件包的文件服务器,在这个服务器上进行软件包的构

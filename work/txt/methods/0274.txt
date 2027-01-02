@@ -1,0 +1,42 @@
+第9章，测试自动化及其框架
+7Incluade 藻且
+给PClade <EUIConstants.au3>
+“7雪喉花公局丈量
+Global SCUTVWidth
+Global $GUTHeight
+$cuUrWidth =- 300
+$cUTHeight = 250
+“人总栈品
+GUICreate('New GUI' ，$6UTWidth，9$5UIHeight)
+口 mm让e
+?稳配万户贞直本口内是个东信
+Smsg = GUITGetlsg()
+日    Select
+日     Case Smsg = SCUT EVENT CLOSE
+GUIDelete()
+日     cue es = SOK Btn
+Ms9Box(64，"Hew GUIT' ，"You clicked on the OK buttonl')
+日     Case Smsg =- Scancel Btn
+sgBox(64，'Hev GUIT' ，"You clicked on the Cancel buttonl'")
+Enaselect
+数据驱动脚本将测试脚本和数据分离开来,测试输入数据存储在独立的(数据)文件中,而
+不是存储在脚本中。针对某些功能测试时 ,操作步骤是一样的,而输入数据是不一样的,相当
+于一个测试用例对应一种输入组合。这样 ,同一个脚本可以针对不同的数据输入而实现多个
+测试用例的自动执行,提高了脚本的使用效率和可维护性。在实现上 ,一般都在脚本中引入变
+量,通过变量来引用数据,脚本本身描述测试的具体执行过程。
+在实际测试当中 ,这种情况很多,例如,用户登录的功能测试中用户名、`口令?”是输入数
+据,测试时需要对不同的情形分别测试,如用户名为空 .口令为空\大小写是否区分.是否允许
+特殊字符等。更理想的数据驱动脚本可以控制测试的工作量 ,即控制业务操作过程,真正地由
+数据来驱动测试,使自动化测试具有一定的智能性。关键字驱动脚本是控制单个具体的*动
+作”,而数据驱动是控制“过程”,即业务层次上的操作 。
+序号 ”用户名        口令
+1          Test         Passl
+2         test sp     passl
+3        test       pass 1
+4         test        PQ@ss!
+For 1 = 1 to Datatable. GetRowCount
+Dialog("Login" ) .WinEdit("RMgentName:"). SetDataTable("username"，dtGlobalSheet)
+Dialog("Login").WinEgdit("Password:"). SetDataTable("passwd"，dtGlobalSheet)
+Dialog("Login" ) .WinButton("OK" ). Click
+datatable. GlobalSheet. SetNextRow
+Next

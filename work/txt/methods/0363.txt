@@ -1,0 +1,45 @@
+软件测试方法和技术(第4版)
+Y Mypipeline < 117                                  沪k线 xx Ma DO 冰晶[9 x 是
+9支                   @ 40s                  修改人 dancy
+提交 -              Q@ 2minutesago          由用户 admin 启动
+sr。 pep pade Sb uness       ad
+0一一0一一0一一人一一0一一0一一0一一0一一
+IN  ，
+UnitTest - 26s                                                                      图uneres 加 二
+园 ，4 netes -Pivessee                                                     <
+mvn -8 orgjacocojjacoco-maven-plugin:prepare-agent test -Shell Scnpt                                                            26s
+E Record JaCoCo coverage report                                                  <1s
+ 》 targetsurefire-reports/ "xml 一 Archive JUnitformatted test results                                               1s
+stages {
+//从代码仓库拉取代码和用于流水线任务的 Jenkinsfile 和 Dockerfile
+stage( "Pull code'){
+agent any
+steps{
+echo "1， fetch code from git"
+Checkout scm
+}
+}
+//执行单元测试及代码覆盖率分析,单元覆盖率要求为 70s ,如果低于 70#%则构建失败
+stage('Unit Test'){
+agent {
+docker {
+image 'maven:3 - alpine'                   //在流水线中启动 Maven
+args "一V /root/.m2:/root/.m2
+}
+}
+steps {
+echo '2. run unit test"
+sh 'mvn - B org. jacoco: jacoco - maven - plugin:prepare - agent test'
+jacocochangeBuildStatus :true, maximumLineCoverage:"70”
+}
+post {
+always {
+junit ' *#x target/surefire - reports/ #* .xml'
+}
+}
+}
+stage('Code analysis with SonarOube'){
+steps{
+echo '3. code analysis with Sonaroube'"
+withSonarOubeFnv( 'sonar'){
+sh 'mvn clean verify sonar: sonar - Dsonar. projectKey = MYproject - Dsonar. host. url = http://

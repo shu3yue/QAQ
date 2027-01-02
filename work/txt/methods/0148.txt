@@ -1,0 +1,44 @@
+第5章 “单元测试与集成测试
+
+JUnit 是一个开放源代码的 Java 测试框架,用在编写和和运行可重复的测试脚本之上。它
+是单元测试框架体系 xUnit 的一个实例。JUnit 框架功能强大,目前已成为 Java 单元测试杠
+架的业界标准。JUnit 的主要特性如下 。
+
+(1) 可以使测试代码与产品代码分开,这更有利于代码的打包发布和测试代码的管理。
+
+(2) 针对某一个类的测试代码,以较少的改动便可以应用另一个类的测试,JUnit 提供了
+一个编写测试类的框架,使测试代码的编写更加方便。
+
+(3) 易于集成到程序中的构建过程中,JUnit 和 Gradle`.Maven、Ant 的结合还可以实施增
+量开发。
+
+(4) JUnit 的源代码是公开的,故而可以进行二次开发。
+
+(5) JUnit 具有很强的扩展性 ,可以方便地对 JUnit 进行扩展。
+
+JUnit 的最新版本是 JUnit 5,支持 Java 8 及以上版本,并且由JUnit platform 、JUnit
+Jupiter JUnit Vintage 等组成,如图 5-8 所示。
+
+Written
+against
+< >
+Discovers 久 runs                                         Totally
+matching tests                                                   made-up
+example
+Implements
+Discovers implementations Orchestrates
+via ServiceLoader           execution
+Use
+exclusively
+
+(1) JUnit platform ,其主要作用是在 JVYM 上局动测试框架,包含一个内部的 JUnit 公共
+库以及用于测试引擎 .配置和局动测试计划 ,配置测试套件的注释等公共 API,同时还支持通
+过控制 台(Console Launcher ) 命令.IDE 、构建工具 Gradle 或 Maven (即借助 surefire-
+provider gradle-plugin)等来启动测试。
+
+(2) JUnit Jupiter,包含了 JUnit 5 最新的编程模型(注释类、\方法)扩展机制的组合
+(Jupiter APIT) 和一个测试引擎(Test Engine) ,用于编写和执行 JUnit 5 的新测试,其中 junit-
+jupiter-params 为参数化测试提供支持 。
+
+(3) JUnit Vintage,一个测试引擎 ,允许在平台上运行老的JUnit 3 和 JUnit 4 测试用例，
+从而确保必要的向下兼容性。

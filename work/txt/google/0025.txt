@@ -1,0 +1,23 @@
+PS 的招聘 下2
+2.4 与工具开发工程师 Ted Mao 的访谈8
+2.5 与 Web Driver 的创建者 Simon Stewart 的对话怕0
+
+3.2.6 _ Google 的测试领导和管理工作pe 28
+
+32.7   维护模式的测试  ( Maintenance Mode Testing )  31
+
+3.2.8 质量机器人 ( Quality Bot )  交和人 134
+
+3.2.10 Google Test AnalytigS 154
+3.3 与 Google Docs 测试工程师林赛。 韦伯斯特〈Lindsay Webster) 的访谈 ………:165
+3.4 与 YouTube 测试工程师安善。周〈Apple Chow) 的访谈 pp 170
+4.1   测试工程经理的工作和es177
+3二二间区RwaaeRpoPREE 全汪汪 180
+4.4 Gmail 测试工程经理 Ankit Mehta 的访谈1 82
+4.5 Android 测试工程经理 Hung Dang 的访谈 eesrnnnnsnnnnsnnnnnsnnsnensessssss 188
+4.6 Chrome 测试工程经理 Joel Hynoski 的访谈 092
+4.8 搜索和地理信息测试总监 Shelton Mar 的访谈 198
+4.9 工程工具总监 Ashish Kumar 的访谈和201
+4.10 印度 Google 测试总监 SujaySahni 访谈 105
+
+2

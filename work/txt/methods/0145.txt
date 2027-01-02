@@ -1,0 +1,38 @@
+软件测试方法和技术(第4版)
+其中，
+(1) 第2行,声明一个 FlatXmlDataSet 对象用来装载测试数据。
+(2) 第4行,读取 path 指定的文件来初始化 dataSet 对象。
+(3) 第 8行,返回载有数据的对象。
+最后就是连接数据库,对数据库进行读写操作 。
+DbUnit(String driver，String ur1l，String user，String password) {
+{
+Class driverClass = Class. forName(driver);
+jdbcConnection = DriverManager. getConnection(ur1l，user，Ppassword) ;
+}       (Exception e) {
+e.printStackTrace( ) ;
+}
+}
+insertData(IDataSet dataSet) {
+{
+//Database0peration. DELETE. execute(connection，dataSet) ;
+Database0peration. INSERT. execute( connection，dataSet) ;
+}       (Exception e) {
+e. printStackTracel( ) ;
+}
+】}
+说明: 一般添加之前先删除数据库原有的数据,再把XML 文件中的数据保存进去,以达
+到每次测试数据都相同的目的。本例中注释的一行删除就是为了这个目的。
+deleteData( IDataSet dataSet) {
+{
+Database0peration.DELETE. execute(connection，dataSet) ;
+}       (Exception e) {
+e.printStackTrace( ) ;
+}
+}
+updateData( IDataSet dataSet) {
+{
+Database0peration. UPDRATE. execute( connection，dataSet) ;
+}       (Exception e) {
+e.printStackTrace( ) ;
+}
+}

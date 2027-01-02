@@ -1,0 +1,45 @@
+第6章 “系统测试
+入 cmd,运行命令*“npminit”, 如果没有特殊需要,一直回车即可。接下来使用命令“npm
+install cypress -save-dev”安装 Cypress。然后下载安装 Visual Studio Code, 通过 File ->
+Open Folder 打开建立的 Cypress 工作目录 IDE。
+Cypress 测试脚本示例如下 。
+describe('MVY First Test'，() =>{
+it( "Gets，types and asserts'，() =>{
+//访问网页
+cy.visit('https://example. cypress. io')
+//单击页面上包含字符串"type" 的元素
+cy. contains( 'type').click()
+//验证得到的页面 URL 中包含 '/commands/actions'
+cy.url(). should( 'include'，'/commands/Vactions ')
+//在新的页面上定位邮箱地址的输入框,输入一个邮箱地址,并验证输入框的值为输入的邮箱地址
+cy. get('.action - email')
+.type( 'fake(Oemail. com'). should('have. value'，'fake(Oemail. com')
+//在页面上定位到"Coupon Code"输入框,输入一个文本信息
+cyYy. get('.action- form')
+.find('[type = "text"]').type('HRLFOFF ')
+//单击"submit",并验证页面信息包含"Your form has been submitted!"
+cy. get('.action - form'). submit()
+.next( ) . should( 'contain'，"Your form has been submitted! ')
+})
+上述测试脚本中采用了 BDD 格式的断言 should() 。
+单击 F12 打开浏览器的“开发者工具”,可以看到邮箱输入框的类型为“input”,class 属性
+为“form-control action-email”,如图 6-12 所示 。
+Actions
+Examples of actions being performed on DOM elements in Cypress, for a full reference
+of commands, go to docs.cypress.io
+-type()
+Totype into a DOM element, use the .type() command.
+RE
+.type('fakegemail.com') .should('have.value'
+"fake@email.com')                                                                                fake@emaiLcom
+/1 .type() with special character sequences            Disabled Textarea
+.type('{leftarrowj{frightarrowj{fuparrow}
+{downarrow]} )
+.type('{delj{selectall){backspace))
+/1 .type() with key modifiers
+.type('{falt}{option}') //these are equivalent
+.type( "fctrlifcontrol}'") //these are _ equivalent
+民明 坊，拉制台 源K码网阁 性能内存 应用 安全 。 Lighthouse 。 Recorder天           e1
+Ya au wen
+《label for=remaill" Email addressc/1abel7
+</div>

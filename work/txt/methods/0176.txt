@@ -1,0 +1,42 @@
+第6章 “系统测试
+pm. expect(jsonData. data. customers[0]. id).to.eql(1);
+} )，
+单击 Send 按钮 ,在下方的 Test Results 界面可以看到测试结果,三个验证点的验证结果
+均为“Pass”,表示测试用例执行成功,如图 6-3 所示。
+ET https://api-1019glik-，@    十 oo。                                      No Environment              Yv
+https://api-101.glitch.me/customers    wb 国
+GET        Y ”htetps://api-101.9glitch.me/customers                                     | sm
+params ”Auth Headers (7) ”Body ”pre-req.  Settings                               Cookies
+1 pm.test("Status code is 209"，function () 工          Test scripts are written in JavaScript and
+2        pm.response .to.have.status(266);                       are run after the response is received       >
+3   3;                                                           Learn more about tests Scripts
+4 “pm.test("Body matches string"，function ()
+5            pm .expect(pm.response.text()) .to.include                    CORRORLVODe
+(welcome");                                                                           |
+6 3);                                                                                                  Get a global variable
+7 “pm.test("Your test name"，function () 并
+8      var jsonData = pm.response.json();                Se
+9             pm .expect(jsonData.data.customers[9].id) .to.eql          Get a collection variable
+(1;                                         本|
+16   3;                                                           Sel an environment variable
+Body                                               人劲 2000K 1977ms 103KB Save Response ~
+pretty Raw Preview Visualize JsoN v 亏                               口 Q
+1 日                                                                                      本
+2      “welcome": “You 'ITe learning API 191! Check out the “data” object below to see the
+Values Teturned by the API。. Click Visualize for a more readable view of the
+，| ae，
+4           ”customers": [
+5               和
+6             "id": 1
+7              name" : “Blanche Devereux"，
+8                   "type": “Individual”                                                   ，
+Postman 中的 Collection 类似于测试套件,可以将多个测试用例分组保存并执行。例如，
+单击图 6-3 的界面右上角的 Save 按钮 ,将上面的测试用例保存到 Collection 中 ,在保存测试用
+例时会提示创建一个 Collection。随后在这个 Collection 中可以生成并保存多个接口测试用
+例,单击 Run collection 按钮,Postman 会批量运行该 Collection 中的所有测试用例并将测试
+结果显示在界面上,如图 6-4 所示。
+在 Collection Runner 中可以定义执行测试用例的顺序,测试用例之间可以传递数据,以
+及更改请求工作流 ,这样就实现了接口自动化测试。
+最后,如果将 Collection 导出为一个JSON 文件,可以用命令行工具 Newman 通过执行下
+列命令执行测试集合。
+$ newman run sample - collection. json';

@@ -1,0 +1,56 @@
+第9章，“测试自动化及其框架
+
+自动化的代码分析由代码静态检测工具完成,通过工具自带的规则和用户自定义的规则
+
+对代码进行扫摘、逐行检查 ,直接对代码进行语法分析、代码风格检查等,以发现不符合代码规
+范等问题。
+
+最早进行代码分析的工具是编译器。为了顺利地编译代码,编译器首先要检查程序是否
+符合编程语言的语法,能够发现代码中的语法错误,然后将源代码转换成可执行的二进制代
+码。但是,早期的编译器对那些语法上正确但是非常可疑的代码结构置之不理。1979 年,贝
+尔实验室的 Steve Johnson 在 PCC(Portable C Compiler,轻量型 C 编译器)基础上开发出代码
+分析工具 Lint ,能检查出更多不符合规范的错误(如将*王=写成了一”)以及函数接口参数
+不一致性问题等 ,完成代码健壮性检查。Lint 后来形成一系列工具,包括 PC-Lint/FlexeLint
+(CGimpel)和 Lint PlusCCleanscape)等。
+
+代码分析工具还体现在集成开发环境(Integrated Development Environment,IDE)中，
+多数 IDE 的代码编辑器都可以实时进行代码检查 ,直接定位和高亮显示警告信息和可能
+的错误。除了基本的分析、内建的静态分析外,大部分 IDE 都有可选的插件来执行更全
+面的代码分析 ,例如,Eclipse在*源代码分析器”的分类列表中有多达几十种捅件,这些搬
+件包括 :
+
+01) 代码规则或者是代码风格的检查工具,例如,Checkstyle\FindBugs、JUint\PMD 等，
+如图 9-1 所示 。
+
+人 首先项                                                                                                             加四
+陋入过源可文本              FindBugs                                                    G@-      ~
+时 负             久，。slysis sttert meteat 国                                         和
+由-Checkstyle              Detecter configoration [Reporter confimurationj Filter filesl
+由 ee            Disabled detectors will not participate in PindBugs analysis
+由.Install/Update             Grayed out detectors Wil1 run，howeyer they will not report any results to the 1
+白.Java                    口sheow hidden detectors
+Fa                      Detector id 二                             Pattern(s) | Speed        Category
+呈 BooleanReturnjful1                       亚              East         Bad pra-
+四 编辑器 CallToUnsupporteallethod               Jm            East        Doagy
+四 编译器 CheckTnmatablehnnotation              了          fast        Bad pra
+由 代码样式 CheckTypeguali fiers                   TQ            Slow        Correet
+由 调试 ConeTdiom                            CI            fast        Bad pra
+由-构建路径 ComparatorIdi om                       Se            East        Bad pra
+外 Eastsiaiualanuai 站              at      |
+JP DontCatchT11egalllonitorStategxception INSE          fast        Bad pra-
+由 Jtest DontVseEnam            fast        Bad pra
+JUnitDoclet JroppedRxception                       IP             fast        Bad pra
+由 Ranmote Systens JunmbllethodTnvocations                DTn |DMT        fast       Securit:
+ TDanbllethods                              BC|ETT[Dm      fast         Bad pra-
+申 Server Dupli cateBranches                      DB             fast        Todgy
+Service Policies mptyZipFileEntry                    刘            moderate Bad Pra
+由 soaptT Fanals0perandShenl haveclassCompat Pa           fast       Tad pra
+由Tesks 了FinalirerlallsFields                  开            East        Bad pra
+Test                         后 amaesan eta                             ri本          <         ae
+由-Usage Data Collector         Detector details
+yali dati on                 adu_ umd es, findbugs, detect. CrossSiteScripting
+由-Yeb                      This detector loojks for obviousfblatant cases of cross site scripting wulnerabilit:
+四-Yab Services         于| ,wen
+外-Doclet                  ] REOuE8T_PARNIETER_TO_CooKTE  0RS，SECURITY) :JITTE cookie formed 和rom untrust，
+四 XHL                       inptt                                                                忌
+“。    加 昌                  一

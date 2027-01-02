@@ -1,0 +1,37 @@
+Private: 未经邀请，不能参与群聊。
+
+Private: 未经邀请，不会收到群聊通知。
+
+Posts:
+
+Expressive: 通过 Buzz 表达用户的想法。
+
+Private: 帖子限制在希望的范围内。
+
+Comments:
+
+Expressive: 通过评论表达用户的想法。
+
+Extensible: 将评论数据公布给其他服务和应用。
+
+Private: 评论限制在希望的范围内。
+
+Photos:
+
+Social: 用户可以与联系人和好友分享照片。
+
+Easy: 用户可以轻松的完成照片上传。
+
+Easy: 用户可以轻松的从其他来源导入照片。
+
+Extensible: 与其他照片服务集成。
+
+Private: 对照片的查看限制在希望的范围内。
+
+图 3.6 所示为电子表格形式的 ACC 结果。
+SR SEE Se Ranxga
+一        |
+2         RE
+
+7             4图 3.6 ”Google+的 ACC 电子表格
+93

@@ -1,0 +1,55 @@
+软件测试方法和技术(第4版)
+
+(1) 适合各种操作系统: C Unit Test System,CppTest,CppUnit,CxxTest。
+
+(2) Win32/7Linux/Mac OS X: UnitTest++ 。
+
+(3) Win32/Solaris/Linux: Splint 。
+
+(4) Mac OS X: ObjcUnit,OCUnit ,TestKit 。
+
+(5) UNIX: cutee。
+
+(6) Linux: GUnit。
+
+(7) Windows: simplectest。
+
+(8) 骨人式系统: Embedded Unit 。
+
+(9) 其他: Cgreen 、POSIX Check 。
+
+(1) TestNG 的灵感来自 JUnit ,消除了老框架的大多数限制,使开发人员可以编写更加
+灵活的测试代码 ,处理更复杂、量更大的测试。
+
+(2) Surrogate Test framework 基于 AspectJ 技术 ,它是适合于大型复杂 Java 系统的单
+元测试框架 ,并与 JUnit\MockEJB 和各种支持 Mock 对象的测试工具无颖结合 。
+
+(3) Mock Object 类工具: MockObjects、Xdoclet、 EasyMock、MockCreator、MockEJB、
+ObjcUnit jMock 、JMockit 等。例如,EasyMock 通过简单的方法对于指定的接口或类生成
+Mock 对象的类库 ,把测试与测试边界以外的对象隔离开,利用对接口或类的模拟来辅助单元
+测试。
+
+(4) Assertj 提供了丰富的断言方法帮助开发人员对复杂元素进行测试, 相比
+assertEquals() assertTrue()等JUnit、TestNG 自带的断言方法,AssertJ 提供的流式断言具
+有直观、易懂的特点,能够显著提高测试代码的可读性。
+
+(5) Mockrunner 是 J2EE 环境中的单元测试工具,包括 JDBC 、JMS 测试框架,支持
+Struts \Servlet、EJB、过滤器和标签类 。
+
+(6) Dojo Objective Harness 是 Web 2.0(Ajax)UI 开发人员用于 JUnit 的工具。与已有
+的 JavaScript 单元测试框架(如 JSUnitb)不同,DOH 不仅能够自动处理 JavaScript 函数,还可
+以通过命令行界面和基于浏览器的界面完成 UI 的单元测试。
+
+(7) jWebUnit(Chttp://jwebunit. sourceforge. net/)是基于 Java 的测试网络程序的框架，
+提供了一套测试见证和程序导航标准。以 HttpUnit 和JUnit 单元测试框架为基础,提供了导
+航 Web 应用程序的高级 API,并通过一系列断言的组合来验证链接导航、表单输入项和提交、
+表格内容以及其他典型商务 Web 应用程序特性的正确性。jWebUnit 以JAR 文件形式存在，
+很容易和大多数 IDE 集成起来 。
+
+(8) JSFUnit 测试框架构建在 HttpUnit 和 Apache Cactus 之上,对 JSF (Java Server
+Faces)应用和JSF AJAX 组件实施单元测试,在同一个测试类里测试 JSF 产品的客户端和服
+务器端。它支持 RichFaces 和 Ajax4jsf 组件,还提供了 JSFTimer 组件来执行 JSF 生命周期
+的性能分析。通过JSFUnit API,测试类方法可以提交表单数据,并且验证管理的 bean 是否
+被正确更新。借助 Shale 测试框架(Apache 项目) ,可以对 Servlet 和JSF 组件的 Mock 对象实
+现,也可以借助 Eclipse Web Tools Platform (WTP)和JXInsight 协助对JSF 应用进行更有效
+的测试。

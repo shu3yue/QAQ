@@ -1,0 +1,31 @@
+C.4 _ Google 测试分析系统 ( Google Test Analytics ) 一一现在开源了                   有
+ESGSTERS                                                   jim@amusive com ! Seod Feedback | Sion ou
+ED
+Si
+FT           Test Details
+Plan                                       ER
+Compenerts
+Capabilties          natrn4早passed6娩faled4
+|Risk
+Le                 Recent Test Activity
+mported Data
+Tesis
+Bugs              Y Search for yogtood' -no result
+Checkinis
+|pata Settings                7 PosLan iem4to yourfayorite speialpehwek xia sharing functions - no resukt
+Data Sour
+人            各 Some Random Automatad Testg - passed 7 days ago
+全 Some Random Manual Testg -failed 7 days ago
+7 Test We Naver Run 0 -no resulf
+侈 Some Random Automated Test 1 - passed 8B days ago
+多 some Random Manual Test1 -falled 8 days ago
+Y Test We Never Run 1 - no result
+Bug Details
+Bugs {3total)
+械 SSLcerifcale errin some browsers、 - fled 11 days ago
+@@ -filed 17 days ago
+本 :1Lbuton ia cot shonicg on pmpducis Mith primne pumberjDs， -filed 9 days ago
+Recent Code Changes
+Recent Code Changes (2 total)
+图 C.8 在Test Analytics 中关联 bug 和测试用例数据
+255

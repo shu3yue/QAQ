@@ -1,0 +1,59 @@
+第12章“部署测试基础设施
+}
+Tesource "google_compute_subnetwork"”"example"”{
+count = 4
+name                = "test - subnetwork”
+ip_cidr_range = "5$ {cidrsubnet(var.base_network_cidr，4，count. index)}”
+region               = "us - central1"”
+metwork            = "5$ {google_compute_network. custom - test. self_ link}"
+】}
+
+Docker 容器能做到进程级别的隔离,而且占用资源很少,启动速度快。这些特点刚好满
+足软件应用快速部署 .独立运行的需要。采用 Docker 模式需要将每个应用打包成 Docker 镜
+像(Image) ,而一个 Docker 镜像就是一个包含软件应用和依赖资源的文件系统。容器是
+Docker 镜像的运行实例,Docker 是容器引擎.相当于系统平台。目前测试环境中所需要的各
+种测试工具及其依赖作为 Docker 容器来安装启动已经越来越普遍。例如,搭建一个
+Selenium 的测试环境,不再需要下载 Selenium Server 以及支持特定浏览器的 Web Driver，
+Selenium 官方提供了相应的 Docker 镜像 ,只需要在安装好 Docker 之后执行 docker 命令拉取
+Selenium 镜像,然后创建并启动 Selenium 容器即可。以下是对应的容器命令。
+
+docker pull selenium/standalone - chrome
+
+docker run -d -P4444:4444 - v /dev/shm:/dev/shm selenium/standalone - chrome
+
+将一个软件应用和和运行所依赖的环境打包在一起,制作成 Docker 镜像,然后通过 Docker
+在任意一台机器上拉取并和运行。下面是一个将 Java 应用制作 Docker 镜像并运行的简单
+示例。
+
+在安装了 Docker 的前提下,需要创建一个文本格式的配置文件 Dockerfile, 用来定义
+Docker 在创建镜像时需要执行的命令,示例如下 。
+
+#指定以 openjdk:8- jre- alpine 为基础镜像,来构建此镜像
+
+FROM openjdk:8 - jdk - alpine
+
+# RUN 用于容器内部执行命令
+
+RUN mkdir - p /usr/local/project
+
+# 指定容器的目录,容器启动时执行的命令会在该目录下执行
+
+WORKDIR /usr/local/project
+
+间 将项目 jar 包复制到/usr/local/project 目录下
+
+COPY target/my - application. jar ./
+
+# 暴露容器端口为 9001 Docker 镜像告知 Docker 宿主机应用监听了 9001 端口
+
+EXPOSE 9001
+
+#容器启动时执行的命令
+
+ENTRYPOINT ["java","- jar","- Dserver.port = 9001", "my- application. jar"]
+
+在这个 Dockerfile 中,指定了 JDK 作为基础镜像(FROM)及容器运行时的目录
+(WORKDIR) ,把应用jar 包通过 copy 命令复制到镜像中根目录下。ENTRYPOINT 用来指
+定容器中启动程序的命令及参数。
+
+接下来 ,执行下列 docker 命令来创建 Docker 镜像 ,并启动容器实例。

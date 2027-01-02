@@ -1,0 +1,41 @@
+，          第2章 软件测试开发工程师
+，  // RMddqUr1lService dependqency.
+| explicit addUrlFrontend(RddUrlServicex add _ url_service) ;
+，   ~RddUrlLEFrontend () 7
+，  // Method invoked by our HTTP serVver when a request arrives
+，  // for the /addur1l resource，
+，  void HandleRAddqaUr1lFrontendRequest (const HTTPRequest* httP_reguest，
+HTTPRep1LY* http_repLY) 7
+| private:
+addUrlServicex add url _ service :
+  // Declare copYy constructor and operator= private to Prohibit
+1 // unintentional copying of instances of this class.
+人  RddUr1lFrontend(const AddUrlLFrontendg&) 7
+  RAdqdUr1LErontend&g operator= (const AddUIIEFrontenadg&g rhs)
+1
+|， #endif // RDDURL ADDURL_ FRONTEND H_
+继续 AddUrlFrontend 类的实现部分，开发人员创建“addurl _ frontend.cc”文件。这是
+AddUrlFrontend 类的主要逻辑实现部分，为了简短说明，省略了部分文件内容。
+| File: depot/addurl/addur1l_ frontendq.cc
+|， #include "addur1l/addurl_frontend.h“
+| #includqe vadqdqur1lV/addur1.pb.h“
+， #include "path/to/httpPpdqueryPararms .h”
+|  // Functions used by HandleaAddUrlErontendRequest () below，pbut
+|， V// whose qdqefinitions are omitted for brevity，
+，  Voliqd ExtractHttpPoOueryParams (Const HTTPRequest* httpP_ request，
+，  HTTPQueryParams* quezy Params) ;
+1 void WriteHttp200RepLy(HTTPRepLYy* replYy) ，
+| void WriteHttpReplLYWithErrorDetails(
+，  HTTPReplYy* http_replYyY，const AdqdUr1Reply& aqddq_url_reply)
+|  // RddUrlFrontend constructor that injects the RddUr1lService
+， // adqependency .
+，  RaAddUrlFrontend: :AddUr1IFrontend (AddUr1Servicex adqd_url_service)
+1   : aqdd_url_service_(add_ur1l_service) {
+.  】}
+)  // AddUrlFrontend destructor - there"s nothing to do here，
+，  RAddqUrlIEFrontena: :~AdqadUrILEFrontenaQ () 1{
+| )
+  // HandleaddUr1FrontendReduest :
+// Handles requests to /addurl by parsing the request，
+，  // dispatching a backend reauest to an addUrlService backend，
+34

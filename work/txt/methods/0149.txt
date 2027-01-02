@@ -1,0 +1,63 @@
+软件测试方法和技术(第4版)
+
+JUnit 提供了丰富的 Assert(断言)语句,用来对测试执行结果进行验证。在JUnit 4中，
+Assert 类提供了下列断言方法。
+
+(1) assertEquals() ,查看对象中存的值是否与期望的值相等,与字符串比较方法 equals()
+类似。
+
+(2) assertFalse() ,查看变量是否为 false 或 true,如果 assertFalse()查看的变量的值是
+false,则测试成功,如果是 true 则失败,assertTrue()与之相反 。
+
+(3) assertSame()和 assertNotSame() ,比较两个对象的引用是否相等和不相等,类似于
+通过“三王”和”1!一”比较两个对象 。
+
+(4) assertNull()和 assertNotNull() ,查看对象是否为空和不为空 。
+
+(5) fail() ,意为失败 ,执行它会直接抛出错误。
+
+(6) assertThat(),JUnit4.4引入了 Hamcrest 框架,能提供一套匹配符 Matcher 使得
+assertThat 断言的使用更接近自然语言。assertThat 可以用来代替 Assert 类中的各种方法，
+如 assertEquals \assertFalse 等。
+
+JUnit 5 中的所有断言是 org. junit. jupiter. api. Assertions 类中的静态方法,保留了JUnit
+4的许多断言方法,同时添加了以下新的断言方法。
+
+(1) assertArrayEquals() ,用来判断两个对象或原始类型的数组是否相等。
+
+(2) assertAll() ,用来创建分组断言 ,执行其中所有断言并一起报告失败。如果不采用
+assertAll 断言方法 ,测试将会在第一次断言失败时就停止。assertAll 断言方法示例如下 。
+
+@Test
+
+void groupedRssertions() {
+// In a grouped assertion all assertions are executed，and al1
+// failures will be reported together.
+assertRl1("person”"，
+() -> aseertEquals(sJanen，Deroon_OetEICSERase())
+() -> assertEquals("Doe"，person. getLastName() )
+)
+】}
+
+JUnit 5 提供了丰富的注解,在编写测试用例的时候对方法进行注解,常用的注解如下 。
+
+(1) @Test: 表示被注解的方法是一个基本的测试方法。与JUnit 4 的@Test 注解不同
+的是,它没有声明任何属性。
+
+(2) @ParameterizedTest: 表示参数化测试方法。
+
+(3) @RepeatedTest: 表示重复测试的模板/方法。
+
+(4) @TestFactory: 用于动态测试的测试工厂类方法。
+
+(5) @ BeforeEach: 表示被注解的方法在当前类中的每一个测试方法(被@ Test、
+@RepeatedTest\@ParameterizedTest 或者@TestFactory 注解的方法)之前都执行一次。
+
+(6) @AfterEach: 表示被注解的方法在每一个测试方法执行之后都执行一次,一般用于
+释放参数、释放空间等操作。
+
+(7) @BeforeAll: 表示被注解的方法在当前测试类中所有测试方法执行之前执行,每个
+测试类运行时只会执行一次。
+
+(8) @AfterAll: 表示被注解的方法在当前测试类中所有测试方法执行完毕后执行,每个
+测试类运行时只会执行一次。

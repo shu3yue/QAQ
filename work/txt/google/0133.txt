@@ -1,0 +1,64 @@
+第3章 测试工程师
+Te7
+eineeawaermenemme pa
+Google 一”
+Ia     aeeeen aern -tomapt leead
+      了有光    下         可      六
+Ce        Tanwaee             -         -                       -                                世
+eeeon
+3
+《aa
+Pavorte Poleets     司机                  全
+全So        aoetreauts | 20
+人
+00tpoom -Leadespene
+\旦
+4图 3.10 GTCM 主页关注的核心是搜索体验
+Create Project                                                                                                                              思
+本
+Bug tracker
+ER
+Componentid fBuganizerj. ProjectName lssue Trackenorul
+| Deprecation Service 5ettings
+| The daprecayon service pppiprs yobf ests and auipraycay halfBs yqu 才井548 hay6 DacOre 08Cty9 Si 00Uid be oonsidered for arohiving or deleson
+和Terra marked actVe cp bg revlewed within 了he faprebaton SO Ypu chn 8l6n LS6 68内 吉 和ds tat hiFVv8 been mprked 5S PafantSHy
+actva, We record 可chiving lese Inacttve gsts tn make 让546T 的 PrHtgin yOUT Project5. Arohiyad tp CS be 和arrd In sgafch USingy sh
+| Sechved seerchoperator nutars hillden by Gefaut                                                                                                                                           ]
+| ”Number of days hat must pass of no activity before we consider he testinactive .When we consider atestasinactive itwil be added b me deprecation   ]
+   Sarvice fr review So hatyou can sasily decide whnether 中 Brchive, delete. orleave 从35 iS.
+| 口Dlsable Deprecation Service
+Numberofdays- [30days
+Permissions
+| Polectievel permissions Impactwho can editand see your project These do notoveride lestlevel permlssions This means you may grant someone
+access directy to a testwho may nothave acress to the engfe project
+PETER     ER本汪二2|
+| -   google com          | as  googlecom          |
+| ”~ 台 Peoplemgocgscomcanview        | 淹 People atgoogie concan edit       |
+人阅EasapSERERgegig ENSO
+| Tmese users may view,                | | These users may edl                 ]
+   | CLatid email addreasestequired Corma        | vaid emaii address63 reqiired. Com      |
+| Separated_NMaxirnuntof25.              | separated_ Maxtimam cf26             |
+旺则| [9@dapoooolecon                | eng@ldapgoogie com             让 |
+|                                    |                                   |
+有   | |                              |                           才|                        |
+|                                                                              j
+ED                                                                                             |
+4图3.11 在GTCM里创建一个项目
+EPE
+revmeoeaosree smeepa
+Gosgle 一一
+和        samyeraes am Canod                                      本本二
+er                                                                  2 sen nnea rmann
+      ee veapame cwi                                           0
+reg              9
+区二                 TS
+et                                                                                    Yo0 ypd pm er aasnaa
+vd Shehoy    Y      让     四
+2     1 2
+ee      as                                                  aero epcoa
+So               Re                      辣                 人
+Ce
+aaaaaen
+as
+ova oncgw -LeahaeagadJIOle -aa wareers
+4图 3.12 在GTCM 里创建一个测试用例

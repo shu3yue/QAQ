@@ -1,0 +1,62 @@
+1 书=部分 认朋ilX上水
+整个互联网的搜索引苞混为一谈) 等特性。在计划网站测试时，要仔细验明每个网页上的所
+有特性。把每一个特性按照常规程序的功能对待，并利用所学的标准测试技术分别进行测试。
+它有自己的状态吗? 处理数据吗? 有范围或者边界吗? 运用什么测试用例，怎样进行等价划
+分? 网页与其他任何软件是一样的。
+
+14.3 灰合测试
+
+我们已经熟悉了黑盒和白盒测试，而另外一种测试友金测试 (gray-box testing) 是两者的
+结合一一因此而得名。灰盒测试把黑盒测试和白盒测试的界限打乱了。仍然把软件当做黑盒
+来测试，但是通过简单查看 (不是像白盒测试那样完整地查看) 软件内部工作机制作为补充。
+
+网页特点使其非常适合进行灰盒届试。大多数网页由HTML (超文本标记语言) 创建。
+清单14-1给出了用于创建如图14-6所示的网站的一些HTML代码行。
+
+清单14-1 HTML示例显示在网页后台的一些内容
+<htm1>
+
+<head>
+
+<meta http-equiv="Content -Type” Content= "tBXt1htmI， Charset=i1S0O-8859-1">
+
+<meta name="GENERATOR" Content=*MiCrosoft FrontPage 4.0">
+
+<title>Superior Packing Systems</tit1e>                   .                   _
+
+         <meta name=*Microsoft Theme" content="Sandston 111，default">             .
+
+<meta name="Microsoft Border” content="t，default ">
+
+</head>                 ，
+
+<body background=*_thnemesj1sandston/Stonbk .jpg”bgcolor= "#FFFFCC
+
+text="#333333" Link=*#993360" v1ink="#666633”alink="#CC6633 ">                       -
+<1--msnavigation- -><tab1e border="0" celIlpadding="g@" Ce@1L15pacing="0"
+width=*190%"><tr><td><1l- -mstheme--><font face="Arial，He61VetiCa">
+
+<h1 align=*centert><!--mstheme--><font COLIOr= "#6609008 ">
+
+<ing Src=" derived/index.htm_Ccmp_sandston116_bnr,gif"” width="600”
+height="60" border="g@”alt="Superior Packing Systems "><br>
+&nbsp; <br>                                               .
+<a href="./"><img src=" derived/honme_cnmp_sandston119_gbtn.gif”width="95”
+height="20"” border="0” alt=*Home”align="midd1e"></1a> <a href="Services .htm">
+<inmg SrC=* derived1services .htm_Cnmp_sandston110_gbtn ,gif” width="95”
+height="20"。 border="@" alt="Services" align=*"midd16"></13a>
+<a href=*contact .htm"><inmg src="_derived/contact.htm_cmp_sandston119 _gbtn.gif*
+width="95" height="20"”border="@"” alt="Contact US” altzgn= "midd1e">
+</a><1.- -mstheme-.></font></h1>
+注意 ”如果不炽悉建立网站的技术，应该阅读一点相关主题的资料。诸如《Sams
+-        Teach Yourself to Create Web Pages 记 24 Hours》 之类的入门书是学习建网基本技术的
+
+好途径，同时还有助于找到一些运用友金测试技术的方法。
+
+HTML和网页可以视为永盒子进行测试，因为HTML不是编译过且测试员又不知道内容的
+编程语言-一它是标记语言。在早期的文字处理程序中,不能仅仅选中文本就能使其加粗或
+者倾针，必须要在程序中媒人标记，有时称为域标答。例如，要创建加粗的语句:
+
+This is bold text.
+
+就要在文字处理程序中输入以下命令:

@@ -1,0 +1,8 @@
+源代码;
+11check4prime.java
+/1Imports
+import java.1ang.*;
+public class check4Prime |{
+static final int max = 1000;  // Set upper bounds ，
+Static final int min = 0;      1// Set 1o0wer bounds .
+static int input =0;           /Initialize input variable，

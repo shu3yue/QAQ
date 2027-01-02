@@ -1,0 +1,16 @@
+/1/Test case 8
+public void testCheck4Prime_checkArgs_0_inputs() {
+try 1
+String [] args= new String[0];
+check4prime.checkArgs(args);
+fail("Should raise an Exception，");
+| catch (ExcCeption Success) {
+//SUCcceSSfU] test
+}
+上 /1 end testCheck4prime_checkArgs_0_inputs
+7/uUnit required method .
+public static Test Suite() {
+TestSuite Suite = new Test9Suite(Ccheck4pPrimeTest .cl1ass);
+return SuUitei;
+|/end Suite( )
+上 yend check4pPrimeTest

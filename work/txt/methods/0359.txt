@@ -1,0 +1,31 @@
+软件测试方法和技术(第4版)
+test001 ,勾选“固定节点”,单击“确定”按钮。随后在新的界面上填写远程工作目录,如/home/
+jenkins,标签用来为多个节点分组,这里可以填写为 test。
+GitHub
+Github 服务器                                                                     e@
+GitHub server                                                                 @@
+名称 @
+github
+APIURL @@
+httpsW/apigithub.com
+攒所 @
+githubtoken v | ev |
+口 管理 Hook
+乙二
+添加 Github 服务器 ~ ]
+给所有任务重新注册hook |
+履善 Hook URL
+  为 Github 指定另外一个 Hook URL
+http:W192.168.10.112:8080/github-webhooky
+(2) 启动节点的方式可以选择“Launch agents via SSH?或者“通过 Java Web 启动代理”。
+这里采用相对简单的第二种方式,然后单击“保存”按钮。节点列表界面如图 12-20 所示。
+ renkims  ESEZ
+Dashboard 。 ， 节点列表 ，
+全                  昌 we wo ms aa ve aaa on 草
+是 ina点                    一           E
+sa                四 ov              NA       NA       NA       NA     w 吕
+                       歌取到的数据 7分22秒 7分22秒    7分22秒    了7分22秒    7分22秒 7分22秒
+_                                                                           性23
+(3) 单击"test001?进入该节点的页面,如图 12-21 所示 。
+(4) 通过 jnlp 方式配置的节点有两种启动方式,在运行流水线任务之前启动执行任务的
+节点。

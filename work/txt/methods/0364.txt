@@ -1,0 +1,52 @@
+第12章“部署测试基础设施
+localhost:9000 - Dsonar. login = dc255142fef90d37fe732f411cd5ae5702f2e3ff'
+】}
+}
+}
+//构建代码
+stage("Build'){
+agent {
+docker {
+image 'maven:3 - alpine'
+args '-V /root/.m2:/root/.m2'
+}
+}
+steps {
+echo "4. make build package”
+sh "mvn -B -DskipTests clean package'"
+archiveRhrtifacts artifacts: 'target/* . jar'，fingerprint: true
+}
+}
+//创建 Docker 镜像并推送到 Docker 服务器
+stage( "Build Docker Image') {
+agent any
+steps {
+echo '5，Build Docker Image and then push to docker server
+sh '
+docker build - 上f Dockerfile -七 ${DOCKER ID}/S {IMRGE_NRME} :latest .
+docker login -u 5$ {DOCKER ID} -PP $ {DOCKER PRSSWORD}
+docker push $ {DOCKER_ID}/ $S {IMRGE_NRME} :latest
+Ti
+}
+}
+//在测试服务器的节点拉取应用的镜像,创建并启动容器
+stage('Deploy') {
+agent {label 'test001'}
+steps {
+echo "6. pull docker image and run container in test environment"
+sh '
+docker login -u 5$ {DOCKER_ID} -Pp 5${DOCKER_PRASSNWORD}
+docker pul1 $ {DOCKER_ID}/ S$ {IMRGE_NRME}: latest
+docker run -name $ {IMRGE_NRME} - p9001:9001 -d S$S{DOCKER_ID}V S {IMRAGE_NRME]} :
+latest
+}
+】}
+//在测试服务器节点启动 Newman 容器并执行 BvT 测试
+stage('Build Verification Test') {
+agent {label "test001"}
+steps {
+echo "7. Run Build Verification Test in test environment"
+Sh
+docker pul1l postman/newman
+docker run -- rm -- name newman -- Volumes - from $S {CONTRINER_NRME} - d postman/
+newman run $S {POSTMRN_COLLECTION} - e $ {POSTMRN_ENVIRONMENT} - r cli

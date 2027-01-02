@@ -1,0 +1,47 @@
+第9章，”测试自动化及其框架
+
+Selenium 是 Web UI 的自动化测试工具,采用的也是控件识别方法。Selenium 4. 0 的核
+心组件是 WebDriver,是一套 API 和协议 ,它定义了与语言无关的接口来控制浏览器的行为。
+Selenium WebDriver 通过调用浏览回原生的 WebDriver API来定位并操作页面上的对象。
+每个浏览器厂商提供各自的遵守 WebDriver 协议的驱动程序,比如 FirfoxDriver、
+ChromDriver 等,负责处理 Selenium 和浏览器之间的通信。
+
+Selenium WebDriver 提供了 8 种不同的元素定位方法,如表 9-2 所示。
+
+UI元素定位                                   描 述
+
+id                定位 id 属性与搜索值匹配的元素
+name                定位 name 属性与搜索值匹配的元素
+tag                定位标签名称与搜索值匹配的元素
+class                  定位 class 属性与搜索值匹配的元素
+link text             定位 link text 可视文本与搜索值完全匹配的锚点元素
+| 1.             定位 link text 可视文本部分与搜索值部分匹配的锚点元素。如果匹配多个元素，
+partial link text     则只选择第一个元素
+xpath             定位与 XPath 表达式匹配的元素
+css_selector        定位 CSS 选择器匹配的元素
+
+移动应用主流的 UI 自动化测试框架 Appium 采用的也是控件识别技术。在 Android 系
+统上,通过调用 Android 系统自带的 UIAutomator2 或者 Espresso 工具实现对控件信息
+xpath CssSelector class id\name 等的识别。而 UiAutomator2 通过调用 Android 系统提供
+的辅助功能 Accessibilityservice ,获取当前窗口的控件层次关系及属性信息,并查找到目标控
+件。在iOS 系统上,调用iOS 系统自带的 XCUITest 工具对 iOS 模拟器或真机上的控件信息
+进行抓取,从而完成自动化操作 。
+
+UI 自动化测试中用到的图像识别技术分为图像匹配和基于光学字符识别(Optical
+Character Recognition ,OCR )的文字识别。
+
+Airtest 是网易公司开源的一款基于图像识别的 UI 自动化测试框架,采用的是图像匹配
+技术。它通过 adb 连接手机,截取一张目标对象的图片 ,通过 OpenCV 库中的图像识别算法
+模板匹配(cv2. mathTemplate) 和特征匹配(cv2. FlannBasedMatcher) ,得出所截图片在原图
+中的位置坐标。随后发送操作命令 ,比如单击所截取的图片的位置。
+
+OCR 技术用来识别并提取图片上的文字,转换成可编辑的文本。在自动化测试中,用于
+读取图片中文字进行进一步输入操作,如图片上的验证码 ,或者用于测试中输出的图片上的文
+字比对。自动化测试工具需要结合开源或商用的 OCR 软件来实现文字识别。
+
+API测试是用来验证 API 的软件测试类型,通过调用各种形式的软件 API,按照一定格
+式输入请求,验证返回的响应结果是否正确。目的是检查 API 的功能.性能.可靠性和安全
+性,用于验证软件系统的业务迎辑的处理。
+
+API 自动化测试的原理是通过测试工具发起对被测接口的请求,然后验证返回的响应是
+否正确。API测试的步又一般分为以下三步。

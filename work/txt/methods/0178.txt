@@ -1,0 +1,44 @@
+第6章“ 系统测试
+HTTP over HTTP Server
+Firefox Driver              全          人
+       WebDriver Protocol       Sa Drver               罗        本
+                              Edge Driver                 】          他
+                              Opera Driver               Safari          Edge
+:                                    IE Driver                   OO         已
+Opera            IE
+HTTP over HTTP Server
+
+Selenium IDE 是浏览器中的搬件,相当于 Selenium 的集成开发环境,目前支持的浏览器
+包括 Chrome、Firefox\Edge。Selenium IDE 可以实现浏览吉界面上操作的录制与回放,并把
+测试步骤导出为多种语言且能引入单元测试框架的测试脚本 。
+
+Selenium Grid 是一个提供对浏览器实例(WebDriver 节点)访问的服务器列表,管理各个
+代理节点的注册和状态信息,允许测试使用远程机器上运行的 Web 浏览器实例,接收远程客
+户端代码的请求调用,然后把请求的命令转发给代理节点来执行。在 Selenium Grid 构筑的
+分布式测试环境,UTI 自动化测试可以并行执行,大大缩短了测试时间 。
+
+Selenium 的主要特性如下 。
+
+(1) 支持多种操作系统和训览需,包括 Windows、MAC 0OS、Linux 等操作系统,以及 I正、
+Edge Chrome 、Firefox、Safari 等浏览吉。
+
+(2) 用户可以选择多种编程语言开发测试脚本,包括 Python .Java、JavaScript 、Perl、
+PHP、Ruby、C# 等。
+
+(3) Selenium 与其他工具可以轻松集成,包括 unittest\pytestJUnit TestNG 、Maven Jenkins
+等。通过与这些开源框架/工具的集成,可以更好地管理测试脚本 ,实现持续集成和交付。
+
+(4) 支持在多台机器上并发执行测试,集中管理不同的浏览器版本和配置,可以有效提升
+自动化测试的执行效率。
+
+针对不同的开发语言 Selenium 提供不同的安装方式,下面以 Python 语言和Chrome 浏
+览器为例讲解 Selenium 测试环境的安装及配置 。
+
+(1) 安装最新版本的 Python,目前最新版本是 Python 3. 10. 2。
+
+(2) 安装 Selenium: 执行 pip 命令“pip install selenium”安装 Selenium ,通过执行“pip
+show selenium”查看 Selenium 是否安装成功。
+
+(3) 安装 Chrome 的 Webdriver(Chttps://chromedriver. chromium. org/downloads) 。
+
+(4) 打开 Python 自带的集成开发环境 IDEL,即可开发并运行测试用例。也可以下载安装

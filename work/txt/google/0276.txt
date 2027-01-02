@@ -1,0 +1,40 @@
+于                                。 C.3 RPF: Google 的录制回放框架
+
+我们希望对此感兴趣的网站开发人员可以详细研究甚至加入 Qualitybot 项目。项目页面
+地址是 http:Wcode.google.com/p/qualitybots/。非常欢迎提交反馈信息到 qualitybots-discuss@
+googlegroups.com。
+
+本文由 Web 测试技术团队的 Ibrahim El Far 撰写，团队成员还有 Eriel Thomas、Jason
+Stredwick、Richard Bustamante 和 Tejas Shah，他们共同打造了这个产品。
+
+iD npF， 6oogle 的录制回放框架
+
+2011年11 月17 日星期四上午 5:26
+
+http:/googletesting.blogspot.com/2011/11/rpf-googles-record-playbackframework.html
+
+作者: Jason Arbon
+
+在 GTAC(http:/www.gtac.biz/)大会上，很多人问到录制/回放框架在浏览器集成测试环
+境CBITE ) (http:/Wgoogletesting.blogspot.com/2011/10/Htakebite-out-ofbugs-and-redundant.html)
+中运行的怎么样。我们开始对自己还有所怀疑，但最后还是决定试一试。下面就是一些我
+们在评估 RPF 效果的背景，以及在这个过程中发生的故事。
+
+我们的想法就是让用户在浏览器中使用应用程序，记录他们的动作，保存成 JavaScript
+代码，以后回放这些动作的执行，用作回归测试或重现问题。大部分测试工具，特别是代
+码生成工具，在大部分情况都能运行的不错，RPF 也不例外，在大部分时间里都运行得都
+挺好，但这还远远不够。Po Hu 完成了一个可用的实验性版本，然后决定在一个真实产品
+上试验一下。Po 是RPF 的作者，他和 Chrome 网上商店团队想一起看看这个实验版本能帮
+他们做些什么。为什么选择 Chrome 网上商店 Chttps:Wchrome.google.com/webstore/) 呢? 因
+为它含有大量数据驱动的用户交界面、身份认证、文件上传等功能，并且它不断地变化，
+已有的 Selenium (http://seleniumhq.org/) 脚本经常失效: 这可是 Web 测试上的一个大难题。
+
+在把这个工具分享给 Chrome 网上商店团队的测试开发人员 Wensi Liu 之前, 我们还花
+费了不少时间做了些我们自认为很高明的事: 模糊匹配和联机修改测试脚本。Selenium 很
+有用, 但很多团队后来都花费了大量的时间来维护他们最初建立的 Selenium 回归测试用例
+集，原因是要适应被测产品持续不断的变化。除了像现有的 Selenium 自动化测试那样，当
+某个元素找不到的时候直接失败以外，也除了手工 DOM 检测〈更新 Java 代码然后重新部
+署、重新运行、重新修改测试代码) 以外，能和否让测试脚本一直保持运行，使得更新代码
+像移动和点击鼠标那样简单呢? 我们将跟踪所有被记录元素的属性，当脚本执行的时候，
+
+249

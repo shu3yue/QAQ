@@ -1,0 +1,35 @@
+司辣 第3章 测试I程果
+脚本，将来可以回放以重现 bug。脚本链接会附加到 bug 上，开发人员可以在自己的浏览
+器里观看回放，如图 3.38 所示。
+Liile _EqL_ View _History iookmaks window Hep 百可可两 到4 Ecou 5
+|鳃一em rs       于 ]          了                      下
+日 In           _     证           RE
+EEC Na                亲
+一    系  5 YE     za
+人         SO in 古    瑟洒
+1              se  人   “   0         |
+|       ix          人          |
+                        和
+二 洒         人             疝
+ER     人       了
+Egg      加
+是 syapuancernnncanr ，  人   ，    ，       。    Cs 呈 和
+和图 3.37 BITE: 页面内典的 bug 表单    和
+(4) Map 特定的调试 URL 被自动地附加到 bug 上，因为网页本身的 URL 没有足够的
+信息用于完整的重现。
+(5) 所有浏览器和 OS 信息被附加到 bug。
+这一切成就了 bug 的快速提交，并且提交到数据库中的 bug 有足够多的信息用于安
+排优先级。
+要wevam | SEO 二，
+Oyerview U下2
+Eapascerpawaiarseenesreoeyaaeesosaaml    区四 地
+WA二ER
+"The generated commands are mm the 和rmat of
+“ACTIONIELEMENT. OPT_TEXT;
+村 phu@gocgle com
+1 Searches "gongle ofices" on Google map，
+type(getElemi'type-input-291 ,ContentMap[ INPUT5-603]):
+clicktgetElemf"click-button-710小
+clicktgetElamclick-div-7247了3
+^图 3.38 BITE，测试过程中 录制的 JavaScript
+148

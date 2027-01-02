@@ -1,0 +1,55 @@
+软件测试方法和技术(第4版)
+[本本
+|          数据服务  |    展示服务
+一-一-一一 |       一上
+|    |可 |          而基础 |      被测
+服务    蝇   服务       系统
+霜  5叮二
+名请     国有ER
+[RS |
+
+自动化测试对测试环境的稳定性和完备性的要求更高,如果自动化测试的运行环境不稳
+定或者不完整,自动化测试就不能正常运行或者经常会得到不稳定的测试结果。通过服务虚
+拟化技术,可以快速准确、稳定地模拟外部依赖系统,对于实现持续.高效的自动化测试会起
+到非常重要的作用。
+
+总之,服务虚拟化技术可以让软件测试在一个稳定可靠的测试环境中尽早运行系统端到
+端的测试,提高了测试覆盖率 ,缩短了测试时间 ,更早发现了软件缺陷,从而有助于降低软件研
+发的成本 ,提高软件的交付速度,降低业务风险。
+
+当前比较流行的服务虚拟化工具包括开源的 WireMock、Hoverfly 等,以及 Parasoft
+Virtualize Tricentis Tosca\、IBM Rational Test Virtualization Server 等商业软件 。
+
+WireMock 是一个基于 HTTP 的 API 模拟工具,当被测应用或模块所依赖的 API 不存在
+或不稳定时,可以通过创建并启动 Mock Service 来模拟 API返回响应信息,支持 XML 和
+JSON 格式。例如,当收到一个返回用户名信息的 JSON 格式的请求时, WireMock 创建的
+Mock Server 可以模拟真实的 API返回响应信息 ,其请求-响应信息如下所示。
+
+{
+
+"scenarioName" : "getUser"，
+
+"request": {
+"url": "Vuser/get"，
+"method" : "GET"
+
+}，
+
+"response" : {
+"status" : 200，
+"body": "Lisa"，
+"headers": {
+
+"Content - TYpe" : "application/json"
+
+}
+
+}
+
+}
+
+WireMock 支持边界测试和失效模式的验证,而这些是真正的 API 无法可靠地产生的。
+WireMock 还提供对于服务请求和响应的记录和回放,通过捕获现有 API 的流量实现模拟环
+境的快速搭建。
+
+Hoverfly 是一个开源服务虚拟化工具,提供的功能包括以下几方面。

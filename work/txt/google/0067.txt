@@ -1,0 +1,39 @@
+和0胃 。 第2章 软件测试开发IE亢
+// Send the request to AddUrlFrontend，which should dispatch
+// a request to the FakeaddUr1Service。
+add_url_frontend_->HandleAddqUr1IFrontendReaquest (
+&httpP_request， &httP_replLY) 7
+/7// Validate that the response contained a 400 client error-
+EXPECT STREO(\400\rNnErrOr Details: Client ErOF“，
+httP_rep1Yy.text() ) ;
+】}
+通常情况下开发人员会写更多的测试用例，但这里只是通过上面的示例来演示通用模
+式，即如何定义 Fake 对象、如何注入这个 Fake 对象、在测试中如何调用这个 Fake 对象来
+引入期待的错误并验证程序逻辑，上面的例子就已经足够了。有一个需要注意的地方，那
+就是此例中我们缺少了模拟 AddUrlFrontend 和 FakeAddUrlService 之间的网络超时。这说
+明我们的开发人员忘记了去处理在超时条件下的检查验证逻辑。
+有经验的敏捷测试高手会指出所有测试使用 FakeAddUrlService 有点单一, 也可以使用
+mock 来替换。这个高手的建议是对的。我们使用一个 @ke 只是为了纯粹的演示目的。
+现在我们的开发人员想去运行这些测试，他必须先要修改构建定义文件，把新测试代
+码 addurl_ frontend test 添加到构建规则中去。
+Eile: depot/addur1/BUILD
+#井 From before:
+Poto_l1ibrary (name="addur1”，
+srcs= [vaddur1.proto”])
+# RAR1Lso from before:
+ccC_1Library (name=”addur1_frontend“，
+srcs= [vaddur1l_frontend.cc”] ，
+deps=[
+APath/to/httpqueryparams”，
+”other_httP_serVer_stuff”，
+”":addur1”"，# Depends on the Proto 1Library above.
+] )
+# New:
+cc_test (name= "addur1l_frontend_test”，
+size=”smal1”，# See section on Test Sizes-.
+SrCcs=["“addur1l_frontend test.cc”]，
+deps=[
+”":addur1l_frontend"，# Depends on library above-.
+”Path/to/googletest _ main”]
+开发人员再一次使用构建工具编译运行 addurl frontend test 程序，修复构建中可能出
+40

@@ -1,0 +1,37 @@
+软件测试方法和技术(第4版)
+各国时间的习惯表达方式总是不一样的,美国习惯上使用 12 小时来表达时间 ,而欧洲国
+家使用 24 小时模式来表达时间。如晚上 10:45 ,在不同的国家有不同的表示。
+(1) 美国: 10:45PM。
+(2) 德国: 22.45。
+(3) 加拿大法裔: 22 h 45。
+而且美国是 12:00am一11:59am,，12:00pm一11:59pm,没有0:10am 或0:30pm,相当于
+12.1,2.…,10,.11 这样的顺序。
+同样,不同国家的日期显示格式也是不一致的。美国的标准是 MM/DD/YY 来显示月、
+日.年,也有很多不同的分割符号(如/和”-”); 欧洲(除少数例外) 的标准是日.月.年(CDD/
+MM/YY); 中国的标准则是年月日。下面以 2003 年 2月 14 日为例来说明。
+(1) 美国: 2/14/2003 。
+(2) 英国: 14.2.2003。
+(3) 中国: 2003/2/14。
+即使是一个星期的起始天,各国也不相同,如美国,一个星期的第一天是星期天; 然而,法
+国的日历第一天都以星期一开头。
+再看一个具体的例子 ,一个英文日期,如*7/22,， 003?或“7-22-2003”,本地化为中文版本
+后,日期显示变为"7 月. 22，2003”, 显然不正确,其正确的中文显示应该是“2003 年 7 月
+22 日”。
+现在来了解一下正确的编码。从编码中可以看到在本地化的时候,有时必须应用自定义
+函数 LocLongDate()来解决日期显示的问题。这就要求本地化测试人员不只是发现问题,还
+要站在更高的层次来分析问题,并提出解决问题的建议。在 Java 里比较简单,有 java. util.
+Locale 类 ,日期格式化可以表示为:
+SimpleDateFormat("" ,Locale.SIMPLIFIED_CHINESE) ;
+根据语言版本取完整日期格式的处理函数〈 以下程序设计语言为PHP 语言) :
+function LocLongDate( $ UnixTime，$ RegionID，$ DisplayWeek = "Yes")
+Da $ glbRegion';
+InternationInit() 7
+if (!IsExistRegionID( $ RegionID) )
+$ RegionID = 5$glbDefaultRegionID;           //取得本地区域代码
+if("". $ glbRegion[ $ RegionID][LONGDRTEFORMRAT] == "")     //如果是长日期型
+$ glbRegion[ $ RegionID][LONGDRATEFORMRT] = "WNNW，MMM d，yYVYYY";
+$ strFormat = FormatLocToFormatPhp( $ glbRegion[ $ RegionID][LONGDRTEFORMRT] ) ;
+if( $ DisplayWeek == "NoWeek" )                                   //处理日期格式
+1           $ strFormat = eregi replace("1"，""，5$ strFormat) ;
+$ strFormat = ereg_replace("^，"，""，5$ strFormat)
+}

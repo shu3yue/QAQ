@@ -1,0 +1,44 @@
+第6章 “系统测试
+driver. Switch _ to. window(homepage_handle)
+
+并 退出登录
+
+driver.find_ element(BY.CSS_SELECTOR, "span[class = 'username triangle']").click()
+
+driver.find element(BY.LINK_TEXT，"退出登录").click()
+
+并 关闭网页
+
+driver.quit()
+
+在上述代码中,由于在网站首页上单击一个课程会打开一个新的页面,上面的测试脚本中
+还采用 driver. window_handles .driver. switch. to. windows 等方法实现页面之间的跳转 。
+
+长期以来,Selenium 在 Web 端测试中占据主导地位。但是,随着近年来前端技术的迅猛
+发展,尤其是前端页面开发演化成了基于前端框架(React\Vue\Angular 等)开发的应用开发，
+针对前端的测试也不仅局限于 UI 层的测试,还包含针对前端应用的单元测试和接口测试。
+因此 ,很多新的前端测试框架应运而生,Cypress 就是其中之一,由于独特的框架设计和和运行
+机制 ,受到了越来越多的认可。
+
+Cypress 是面向 Web 的、基于 JavaScript 的开源自动化测试工具,其工作原理如图 6-11
+所示 。Cypress 的底层协议没有采用 WebDriver,它能够与应用程序在相同的生命周期(Run
+Loop)里执行,具体实现方式如下 。
+
+(1) 每当测试首次加载 Cypress 时,内部 CypressWeb 应用程序把自己托管在本地的一个
+随机端口上(如 http://localhost:65874) 。
+
+(2) 当测试开始运行时,Cypress 使用 webpack(JavaScript 应用程序的静态模块打包器，
+根据模块之间的依赖关系生成新的静态文件资源)将测试代码中的所有模块绑定到一个
+JavaSceript 文件中。
+
+(3) 启动指定的浏览器,将上述 JavaScript 文件注入一个空白页中,同时在浏览器中运行
+测试代码。
+
+(4) 在识别出测试脚本中发出的第一个 cy. visit() 命令后,Cypress 会更改本地 URL 以
+匹配远程应用程序的地址,这就使得测试代码和应用程序可以在同一个生命周期中运行。
+
+Node.js进程                                    浏览器
+四                         HTTP请求
+e                Prox                               =
+[了
+ [5

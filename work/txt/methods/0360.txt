@@ -1,0 +1,61 @@
+第12章“部署测试基础设施
+旱 代理 testoo1
+节点连接Jenkins的方式如下:
+。Java Web startis not available for the JVM version running Jenkins
+。 在命令行中启动节点
+java -jar agent. jar -jnlpUrl http://127.0.0. 1:8080/computerVtest001/jenkins-agent. jnlp -Secret
+fe4a02eed64dTeee1368fe5adb0be761867c63adlde16f5b817cb3535e85eca5 -workDir“/home/jenkins”
+Run from agent command line with the secret stored ina file
+echo fe4a02eed64dTeee1368fe5adb0be761867c63adldel6f5b817cb3535e85eca5 》 secret-file
+java -jar agent. jar -jnlpUrl http://127. 0.0. 1:8080/computer/Vtest001/ jenkins-agent. jnlp -secret @secret-file -workDir
+/home/jenkins”
+=标签
+test
+关联到test001的项目
+无
+
+@ 通过浏览器启动: 在节点机器上登录 Jenkins 管理页面,进入上面这个节点状态页面，
+单击 Launch 按钮启动节点。
+
+@) 通过命令行启动: 将页面中的 agent, jar 文件单击下载,将文件复制到节点机器上 ,在
+其目录下执行页面给出的命令。
+
+5) 在本地计算机上创建 Dockerfile Jenkinsfile 并提交到代码仓库
+
+(1) 安装 Git。
+
+(2) 把被测试应用的代码仓库(Repository)克隆到本地 。
+
+(3) 在本地项目根目录下创建一个目录,如 pipeline,然后打开文本编辑器或者集成开发
+环境(CIDE)编写用于创建被测试应用镜像的 Dockerfile。在这个 Dockerfile 中,需要从
+Postman 中导出 collection 文件和环境变量文件(两个都是. json 格式的文件),并存放到
+pipeline 目录中,将其一起打包制作成镜像,用于在测试机上调用 Newman 执行 BVT 测试。
+Dockerfile 文本示例如下 。
+
+井指定以 openjdk:8 - jre- alpine 为基础镜像,来构建此镜像
+
+FROM openjdk:8 - jdk - alpine
+
+并 RUN 用于容器内部执行命令
+
+RUN mkdir - P /usr/local/project
+
+并 指定容器的目录,容器启动时执行的命令会在该目录下执行
+
+WORKDIR /usr/local/project
+
+间 将项目 jar 包复制到/usr/local/project 目录下
+
+COPY target/unit - testing- 0.0.1- SNAPSHOT. jar ./
+
+ 将接口测试脚本文件复制到/usr/loca/project/pipeline 目录下
+
+COPY pipeline/ * . json . /pipeline/
+
+# 暴露容器端口为 9001 Docker 镜像告知 Docker 宿主机应用监听了 9001 端口
+
+EXPOSE 9001
+
+并容器启动时执行的命令
+
+ENTRYPOINT ["java","- jar","- Dserver.port = 9001", "unit- testing- 0.0.1- SNAPSHOT. jar"]

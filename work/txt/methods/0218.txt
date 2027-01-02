@@ -1,0 +1,66 @@
+第7章 “专项测试
+
+。 Energy Usage: 即为 Xcode Energy Impact ,监控应用使用的能耗情况 .Overhead;
+
+。 Log 日志采集: WIFI 模式下 ,不支持 Log 收集。
+
+。 ScreenShot: 只支持 USB 模式 ,部分机型截图影响性能，
+
+。 FEPS: 每秒帧数或每秒平均刷新次数,即帧率,还包括平均帧率 Avg(FPS) 、帧率方差
+Var(FPS) 、降帧次数 Drop(FPS)等数据;
+
+。 InterFrame: 部分机型具有动态补帧/插帧技术;
+
+。 Screen Resolution: 屏幕分辩率;
+
+。 Jank: 每秒卡顿次数,基于 iOS 的平滑度统计原理计算;
+
+。， Stutter: 测试过程中 ,卡顿时长的占比;
+
+"FTime: 上下帧画面显示时间间隔,即帧耗时,还包括平均帧耗时 Avg(FTime)、增量
+耗时 Delta(FTime)等数据;
+
+。 CPU Usage: 传统/未规范化 CPU 利用率, TotalCPU、AppCPU 分别表示整机、应用
+进程未规范化 CPU 使用率;
+
+。 CPU Usage (Normalized) : 规范化 CPU 利用率;
+
+。 CPU Clock: 各个 CPU 核心的未规范化频率和未规范化使用率;
+
+*。 Memory: PSS Memory;
+
+。 Swap Memory: 在启用 Swap 功能后,系统会对 PSS 内存进行压缩;
+
+*。， Virtual Memory(VSS) ;
+
+。 Available Memory: 整机可用剩余内存;
+
+。 GPU Usage: 目前仅支持部分手机，
+
+。 GPU Frequency: 目前仅支持部分手机;
+
+。，GPU Counter 按不同架构支持 MaliGPU .QComGPU 和 PVR GPU;
+
+。 Network: Recv/Send,测试目标进程流量;
+
+*。， CTemp: CPU 温度;
+
+。 Battery Power: 仅 WIFI 模式 ,整机实时 Current 电流、Voltage 电压.Power 功耗;
+
+。 Log 日志采集: WIFI 模式下 ,不支持 Log 收集。
+
+(1) 账户信息管理，
+
+(2) 性能数据管理,图表展示、编辑,大版本对比;
+
+(3) 性能数据统计、分析及多维度对比等;
+
+(4) 性能测试任务管理。
+
+(1) 性能参数控制 Page: 单击“十”按钮,选择需要收集性能参数,控制性能参数显示
+
+page。
+(2) 保存测试结果: 测试结束时,可自主选择两种方式保存处理(Upload/Save)性能数
+据,将性能数据同步上传 PerfDog 云端 Web 看板 ,或本地导出 Excel 文件。
+(3) 记录回放 ,方便回看分析。
+(4) 批注及标定: 鼠标左键双击 ,则批注。左键双击已生成的批注,则取消。鼠标左键单

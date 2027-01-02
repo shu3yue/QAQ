@@ -1,0 +1,47 @@
+第12章“部署测试基础设施
+
+(1) 在 GitHub 上创建 personal access key。打开 https://github. comysettings/tokens/ ,单击
+Personal access tokens一Generate new token ,界面如图 12-18 所示,勾选 repo 选项。创建成
+功后,界面上会返回一个 token。
+
+所         G@ 和 httpsWgithubcom/settings/tokens/new                                  2 证站四二 …  |
+EEC
+Settings / Developer settings
+GitHub Apps             New personal access token
+OAuth Apps
+| wsoracesoens          二DeeA Antaton
+Note
+Jenkins Blue Ocean
+whatsthistokenfor
+Expiration *
+30 days | Thetoken will epire on Sat Mar 12 2022
+Select scopes
+Scopes define the access for personal tokens. Read more about OAuth scopes
+  repo                            Full control of private repositories
+|                                                       repostatus                     Access commitstatus
+repo_deployment         Access deployment status
+public_repo                Access public repositories
+repoinvite                          Access repositoy invitations
+security_ events                  Read and write security events
+口 workflow                Update GitHub Action workflows                              本
+
+(2) 在 Jenkins 中使用刚才获得的 token 创建一个凭据。回到 Jenkins 管理界面,选择系
+统管理> manage credentials ,添加一个凭据,类型为 Secret text, Secret 填写在 GitHub 创建
+的 personal access token。
+
+(3) 回到 Jenkins 管理界面,选择系统管理>系统配置,在界面上找到 GitHub, 添加
+GitHub Server,如图 12-19 所示。为 GitHub Server 添加一个凭据,类型为 Secret text,Secret
+填写在 GitHub 创建的 personal access token。同时,需要勾选“为 Github 指定另外一个
+Hook URL”:http://< jenkins-server-ip >:8080/github-webhook/ ,这是为了在开发人员提交
+代码时自动触发构建。
+
+(4) 登录 GitHub,进入被测试应用的代码仓库,单击 Settings,在出现的界面左边选择
+Webhooks ,添加一个 Webhook，Payload URL 位置为 Jenkins 的 Hook URL，Content type
+选择 application/json。
+
+4) 在 Jenkins 中添加执行 BVT 测试的节点
+
+(1) 进入 Jenkins 界面中的系统管理->节点管理,选择新建节点 ,把执行 BVT 测试的服务
+器添加成 Jenkins 管理的一个节点。如果 BVT 测试需要并行在多台机器上执行,或者在不同
+的测试环境(如 Windows、\Linux 系统)中,则需要把每台测试机添加成一个 Jenkins 的节点。
+而 Jenkins Server 所在的机器作为 master 节点默认已经创建好。填写一个节点名称, 如

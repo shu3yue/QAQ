@@ -1,0 +1,16 @@
+}
+上 /end testCheck4pPrime_checkArgs_char_input()
+/1/Test case 5
+pubiic void testCheck4pPrime_checkArgs_above_upper_bound() |
+北 人
+String [] args= new String[1];
+args[0]="10001";
+check4prime.checkArgsfargs);
+fail("Should raise an Exception.");
+| catch (Exception Success) |
+1/Successfu] test
+|
+}】 // end testCheck4prime_checkArgs_upper_bound()
+/11Test Case 4
+public void testCheck4prime_checkArgs_neg_input() 1
+try {

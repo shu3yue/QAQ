@@ -1,0 +1,43 @@
+         第2章 软件测试开发工程师
+// TEST _F test definitions below. For every test using this
+// fixture，the fixture will create a FakeaddqUr1lService，an
+// RddUrlFrontend，and inject the FakeaddUr1LService into that
+// RddUrlFrontend.Tests will have access to both of these
+// objects at runtime.
+class AddurlFrontendTest : public ::testing::Test {
+Protected:
+// Runs before every test method is executed .
+Virtual void SetUp() {
+// Create a FakeRdqdUr1lService for injection.
+fake_add_url_service .reset (new FEakeRddqUr1Service);
+// Create an RddUrlFrontend and inject our FakeaddUr1Service
+LA nEO 让。
+add_url_frontend_.reset(
+new AddqUr1LEFrontend (fake_adqd_url_service_.get())):
+}
+Scoped_ Ptr<EFakeRAddUr1lService> fake_add_ ur1l_service :，
+scoped_ptr<RAddUrlIFrontend> add_ur1l_frontend_ ，
+} 7
+// Test that RMddurlFrontendTest: :SetUP works .
+TEST FE(RddurlLFrontendTest，EFixtureTest) {
+// RMddurlFrontendTest: :SetUP was invoked by this Point .
+】}
+// Test that RMddUrlFrontend parses URLS correct1y from its
+// query Parameters .
+TEST_F(Addur1lLFrontenqdTest， ParsesUr1Correctly) {
+HTTPRequest httP_request:;
+HTTPReplLY httP_replLyY7
+// Configure the request to go to the /addur1l resource and
+// to contain a ur1″′ query parameter .
+httP_regquest.set_text(
+GET /addur1?ur1l=http://www.foo.com HTTP/1.1N\rNnNrNn”)
+// Tell the FakeRhddUr1Service to expect to receive a URL
+// of \http:/V/www.foo.com' .
+fake_ add_ url_service_->set_expected_url("*http://www.foo.com”) 7
+// Send the request to RddUrlFrontend，which should dispatch
+// a request to the FakeaAddUrlService.
+addq_url_frontend_->HandleaddUr1IEFrontendRequest 人
+&httpP_request，&httP_reply) ;
+// Validate the response.
+
+38

@@ -1,0 +1,46 @@
+软件测试方法和技术(第4版)
+首先,使用 Postman 发起一个 HTTP 请求 ,请求包括 API 端点的 URL 和请求方法。在
+Postman 界面上单击 New 按钮 ,选择 HTTP Request,输入 HTTP 请求的 URL 为 https://
+api-101. glitch. me/customers, 请求方法为 GET,单击 Send 按钮,返回的响应信息默认以
+JSON 文件格式显示在界面下方的 Body 中,如图 6-2 所示。
+T https:/lapi-1019glit -和@   十 ee。                                    No Environment          v
+https://api-101.glitch.me/customers                                           回save ~     UP 呈
+GET       Y   https://api-101.9glitch.me/customers                                         | sa |
+Params Auth Headers (7) ”Body ”Pre-req， Tests ”Settings                                      Cookies
+Query Params
+KEY                                                              VALUE                                                          DESCRIPTION                   ooe      Bulk Edit
+Key                          Value                        Description
+Body ”Cookies ”Headers (6) Test Results                          仿 200ok 368s 103KB6 Save Response ~
+Pretty    Raw    Preview    Visualize    JSON ~    马                                    口 Q
+1 用
+2      “welcome": “You' ITe learning API 191! Check out the “'data” object belowm to see the values
+retuzned by the API， Click Visualize for a more readable view of the response."，
+3     "data":
+全       "customers": [
+5             开
+6              "id": 1
+7              "name": “Blanche Devereux"，
+8             "type": "ITndividual”
+9             3
+19             扣
+11             "id": 2，
+12              name": "Rose Nylund"，
+13             “type": “Individual"
+34             3
+接着为上述请求加入结果验证的测试代码,假设验证以下三点。
+(1) 请求的返回状态码为"200”，
+(2) 响应消息正文 response body 中包含welcome”字符串;
+(3) 响应消息 response body 中第一个用户的id 值为 1。
+进入 Tests 界面,在界面中的 SNIPPETS 下方依次选择以下代码。
+(1) Status code: Code is 200;
+(2) Response body: Contains String;
+(3) Response body: JSON value check 。
+在 Tests 界面中会自动显示测试代码,以下为简单修改后的代码。
+pm. test("Status code is 200"，function () {
+pm. response. to. have. status(200) ;
+}) 7
+pm. test("Body matches string"，function () {
+pm. expect(pm. response.text( ) ) .to. include("welcome") ;
+}) 7
+pm. test("Your test name"，function () {
+var jsonData = pm.response. json( );

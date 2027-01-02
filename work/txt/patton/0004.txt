@@ -1,0 +1,43 @@
+                     本书涵盖了软件测试的方方面面: 软件测试如何适应软件开发过程，基本的和高级
+的软件测试技术，在常见的测试任务中运用测试技能，使用自动化提高测试的效率，测
+试工作的计划和文档化，有效地报告发现的问题，衡量测试工作的成效和产品的改进，
+测试和质量保证的区别，寻求软件测试员的工作。
+
+本书适合软件测试人员及希望未来从事软件测试的其他专业人员阅读，也适合高等
+院校相关专业的学生及教师参考。
+
+Authorized translation from the English language edition entitled Software Testing，
+Second Edition (ISBN:0-672-32798-8) by Ron Patton, published by Pearson Education，
+inc.,publishing as Sams, Copyright @ 2006 by Ron Patton .
+
+All rights reserved. No part of this book may be reproduced or transmitted in any form
+or by any means,， electronic or mechanic, including photocopying, recording， Or by any
+information storage retrieval system, without permission of Pearson Education, Inc，
+
+Chinese Simplifiei language edition published by China Machine Press.
+
+Copyright @ 2006 by China Machine Press，
+
+本书中文简体字版由美国Pearson Education培生教育出版集团授权机械工业出版社
+独家出版。未经出版者书面许可，不得以任何方式复制或抄袭本书内容。
+
+   版权所有，禄权必究。
+本书法律顾问”北京市展达律师事务所
+本书版权登记号: 图字: 01-2005-4687
+图书在版编目 (CIP) 数据
+软件测试 (原书第2版) / (美) 保腾 (Patton, R.) 著; 张小松等译. - 北京: 机械
+工业出版社，2006. 4
+(计算机科学丛书)
+书名原文: Software Testing, Second Edition
+ISBN 7-111-18526-9
+LI .软… 0.@佩… @张…亚.软件-测试 Y.TP311.5
+中国版本图书馆CIP数据核字〈2006) 第012884号
+机械工业出版社 (北京市西城区百万庄大街2号 邮政编码 100037)
+责任编辑: 华 章
+北京瑞德印刷有限公司印刷 新华书店北京发行所发行
+2006年4月第1版第1次印刷
+787mm x 1092mm 1/16 .17印张
+定价: 30.00元                    、
+凡购本书，如有倒页、脱页、缺页，由本社发行部调换
+本社购书热线 (010) 68320294
+|

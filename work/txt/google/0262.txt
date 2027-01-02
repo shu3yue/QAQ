@@ -1,0 +1,23 @@
+e 决定实现团队使用的测试框架。
+e 推动 GoogleFeedback 与 Chrome OS 的集成。
+e 构建核心测试团队、人员和流程。
+e 自动化语音/视频测试。
+e 完成基于风险的测试计划。
+e 界面手工测试计划。
+2010 年 Qi
+e 质量计分板。
+e 自动化更新测试。
+e 在实验室环境支持自动性能测试。
+e 在HYD、KIR 和MTV 都建立实验室环境并开始执行测试。
+e Linux 和 Chrome OS 版本的 Chromebot。
+e 主要 Chrome OS 功能和界面的可测试性支持。
+e _ Chrome OS 功能回归自动化测试集。
+e 将 Chrome OS 加入 Web 应用的 Selenium 测试机群。
+e 支持浏览器和用户界面测试的录制回放的原型。
+e ChromeSynec 的端到端测试用例的自动化
+e 稳定性和故障注入测试。
+e 特定网络测试。
+e 能令 James 满意的日常的探索式手工测试和漫游。
+2010 年 Q2
+e 通过测试和自动化降低风险。
+235

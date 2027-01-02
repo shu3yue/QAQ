@@ -1,0 +1,17 @@
+致谢
+
+我们想感谢那些不知疲倦地、致力于质量改进的 Google 工程师们。同样，也非常感谢
+Google 开放的工程和管理文化,在对符测试方法与实践方面与 Google 打造其他产品如出一
+轩，人允许不断创新以及天马行空般自由思维的存在。
+
+在这里要特别内那些投入巨大精力并勇于承担风险将测试推向云端的人们致敬，他们是
+Alexis O. Torres, Joe Muharksy, Danielle Drew, Richard Bustamante, Po Hu, Jim Reardon, Tejas
+Shah，Julie Ralph，Eriel Thomas,， Joe Mikhail，Ibrahim El Far。还要感谢我们的编辑，Chris
+Guzikowski 和 Chris Zahn，他们一直非常有礼钥地在容忍我们这些工程师的路归。感谢那
+些受访者在书中分享他们的观点与经验, 他们是 Ankit Mehta, Joel Hynoski, Lindsay Webster，
+Apple Chow, Mark Striebeck, Neal Norwitz, Tracy Bialik, Russ Rufer, Ted Mao, Shelton Mar，
+Ashish Kumar, Sujay Sahni, Brad Green, Simon Stewart, Hung Dang。特别要感谢一下 Alberto
+Savoia，他在原型及快速欠代方面的灵感成就了今日 Google 快速发布的文化。感谢 Google
+餐厅的工作人员, 他们提供了美味的餐饮。感谢 Phil Waligora, Alan Page, Michael Bachman，
+他们为本书提供了率直坦诚的反馈。最后，要特别感谢 Pat Copeland，是他将来自五湖四海
+且充满激情的各路精英汇集于此，并投身于质量方面的不断改进工作。

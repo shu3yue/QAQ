@@ -1,0 +1,18 @@
+果“或"表达式中有个条件为*真”，那么后续条件也无须计算。因此，
+条件覆盖或判定/条件覆盖准则不一定会发现罗辑表达式中的错误。
+所谓的多重条件覆盖准则能够部分解决这个问题。该准则要求编
+写足够多的测试用例，将每个判定中的所有可能的条件结果的组合，
+以及所有的入口点都至少执行一次。举例来说，考虑下面的伪代码程
+序:
+NOTFOUND=TRUE ，
+D0 I=l to TABSIZE WHILE (NOTFOUND) ，7*SEARCH TABLEx/
+,,.Searching 10gic...，
+FEND
+要测试四种情况:
+1.I<=TABSIZE，并且NOTFOUND为真 ;
+2.I<=TABSIZE，并且NOTEFOUND为假 (在到达表格尾部前查询
+指定条目)
+3.I>TABSIZE，并且NOTFEOUND为真 (查询了整个表格，未找
+到指定条目) ;
+4.I>TABSIZE，并且NOTEFOUND为假 (指定条目位于表格的最
+后位置) 。

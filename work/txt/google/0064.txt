@@ -1,0 +1,79 @@
+2.1 SET 的工作       2
+void set_expected_comment (const String& Comment) {
+expected_comment_ = Comment7
+has_request_expectations_ = true'
+
+)                                                                    和
+
+// ALlIows for injection of errors by tests，
+
+void set_error_code (int error_code) 1{
+
+erOr_code = erIor_code:;
+
+】}
+
+void set_error_details (const string& error_details) {
+
+error_dqetails_ = error_details7
+
+}
+
+// Overrides of the RddUrlService: :AddUrl method generated from
+
+// service definition in addur1l.pProto by the Protocol Buffer
+
+// compiler.
+
+Virtual void AddUr1 (RPC* rpcv
+
+const AddUrl1Redquest* request，
+
+AddUrl1ReplLYyx* replYy) 1{
+
+// Enforce expectations on request (if present) .
+
+if (has_request_expectations_) {
+
+EXPECT_EQO (expected_url_，request->url())，
+
+EXPECT_EO (expected_comment_，Iequest->comment ())
+
+】
+
+// Inject errors specified in the set_* methods above if Present-.
+
+if (eztzor_ code != 0 11 !error detail1s -empty()) {
+
+ep1LY->Set_error_code (error_code )
+
+replYy->set_error_dqetails (error_details_)，
+
+】}
+
+】}
+
+Private:
+
+// Expected request information-。
+
+// Clients set using set_expecteqd_* methods .
+
+String expected _ url ;
+
+String expected_comment :;
+
+bool has_request_expectations_，
+
+// Injected error information.
+
+// Clients set using set_*x methods above.
+
+int error code ;
+
+string error_details_ ，
+
+] 7
+
+// The test fixture for RddUrlFrontend.。 It is code shared by the
+37

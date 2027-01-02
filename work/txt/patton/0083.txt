@@ -1,0 +1,43 @@
+种6烛 难查代码 6
+一 一-  _ 了-全一
+ToPlc: 3.05          Control-Restriction on control structures
+STANDARD
+The go to statement (and hence labeis as well) should not be used.
+The while loop should be used instead of the do-while
+loop, except where the logic of the problem explicit requires
+doing the body at least once regardiess of the loop condition .
+ia single lf-else can replace a continue, an If-else
+Should be used.
+JUSTIFICATION
+The goto statement is prohibited for the empirical reason that
+让 use is highiy correlated with errors and hare-to-read code,
+and for the abstract reason that algorithms should be
+expressed in structures that facilitate checking the program
+againstthe structure of the underlying process.
+The do-while is discouraged because loops should be coded
+in such a form as to "do nothing gracefully", ie. they should
+test their looping condition before executing the body.
+图6-2 编码标准示例解释说明了一些语言控制结构的用法〈取材于Thomas Plum和Dan Saks著，
+Plum Hall公司1991年出版的《C++Programaming Guidelines)
+TOPIC: 7.02        C_problems - Problem areas from C
+GUIDELINE
+Try to avoid Clanguage features if a conflict with                                                                        ，
+programming in C++
+1.， Do not use setjimp and longjmp if there are any
+objects with destructors which could be created]
+between the execution of the setjmp and the
+longjmp.
+2， Do not use the offsetof macro except when
+applied to members of just-a-struct.          .
+3 Do not mix C-style FILE VO (using stdio.h) with
+               C++ style IO (using lostream.h or stream-h) on
+the same file.
+.                                      4，Avoid using C functions like memcpy or memcap for                                                   、
+                           copying or comparing objects of a type other than
+array-Of-char or just-a-struct.
+5，Avoid the C macrco NULL; use 0 instead-
+JUSTIFICATION
+Each of these features concerms an area of traditional C usage                                                               、
+which creates some problem in C++.
+图6-3 说明在C++中如何使用某些C语言特性的编程规范示例。(取材于Thomas Plum和Dan Saks著，
+Plum Hall公司1991年出版的《C++Programzaizzg GouideiineS》)

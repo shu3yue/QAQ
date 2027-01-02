@@ -1,0 +1,52 @@
+第5章 “单元测试与集成测试
+class StringUtilTest {
+@@BeforeEach
+void setUp() {
+】}
+人四AfterEach
+void tearDowmn() {
+】
+(@Test
+void addString() {
+StringUtil a = new StringUtil();
+assertEquals("aabb",a.addString("aa"，"bb" ) );
+】
+}
+单击 StringUtilTest 左边的运行按钮,开始运行单元测试,界面下方会出现测试通过的提
+示,如图 5-10 所示。
+夯 project v                    田反 闪一 固StringUtijava   感 StringUtiTestjava
+Y 蚀 Yourproject CNDemo\Yourproject                      -      ，           四       。
+》 吧 oradle                              import org.junit.jupiter.api.AfterEach7
+》 [下本                                    6     import org.junit.jupiter.api.BeforeEach;
+y 面训亲                                 5     import org.junit.jupiter-api-Test;
+Y 须 grade                                           “
+v 四 wapper                              7     import static org.junit.jupiter.api.Assertions .*7
+目 gradle-wrapperjar                              8
+前gradle-wrapperproperties                 仿  ctLass StringUtitTest {
+》 关 out                                       19
+Y 兽 src                                           11          @BeforeEach
+Y 及 main                            12       void setup() {
+Y 天java                                      13          )
+Y 加utis                               14
+网 StringUtil                               1           @AfterEach
+天 resources                          16        void tearDown()
+Y 也 test                              1        }
+Y 关java                                        18
+Y 四utks                               19         eTest
+硬SuingUtrest                    26 @      void addstring() {
+噶 resources                         21          StringuUtitL a = new StringuUtitL(O);
+0                                  22             assertEquatLs( sxpecte中 "aabb",a.addString("aa","bb"));
+国 gradlew.bat          )
+导 cotHinnec orarilo                                      ”      ]
+Run: 4 StringUtiTest
+ 光四上县片三广 人QQ区，YTestspassed1ofltest-1lms
+亲 YY Test Results             Tims [5C:\Users\user\.jdks\Vopenjdk-14.9.1\bin\java.exe ..-
+有 Y Y StringUtiTest              11ms
+二         ~ addstring0                 11ms
+本
+向                               Process finished with exit code 9
+如果失败会出现错误的原因和数目。例如,将 assertEquals("aabb"，a. addString("aa"，
+"bb")); 语句改为: assertEquals("cc"，a. addString("aa"，"bb")) ;语句。两个字符串 aa 与
+bb 的连接不可能等于cc,修改后再运行一下 ,会出现测试失败的提示 ,如图 5-11 所示。
+从上面可以看出一个失效(Tests failed: 1) ,测试人员还能进一步查看出错的具体结果，
+单击“Click to see difference”,会出现结果比较(Comparison Failure)的对话框.说明期望值 cc

@@ -1,0 +1,50 @@
+第5章 “单元测试与集成测试
+108     /ee
+11      * 假设电话号码字串设计的标准格式为:国家编码，区位号码， 电话号码，分机号
+12        * 举例如86,0551,2313222,8093
+1        * 8Bparam strPhoneNumber String
+15        二
+16     * Breturn Srring 电话号码 (如:例子中的2313222)
+17        w/
+18   poblic static Sring gecbhoneNumber (String 3ScrEhoneNumber) 1{
+19         ifE ((3trPEhoneNumber ==- nal1l) 1|1 "" .equals (StIEhoneNumber)) {
+20           retaurn ""
+21            】}
+22        String[] arrpPhone = 3tTPhoneNumber.split("，"”) 7
+23            retaurn arzphone[2] |
+24       }
+需要做好字符串或数组越界错误保护,才能供调用。建议代码如下 :
+18司    public static String gephoneNumber (Sring SrPhoneNumber) 1{
+9            ifE ((3strEhoneNumber ==- nol1L) 11 "".equals (SrEhoneNumbez)) T
+2            ，    Fetarn    下
+22        String[] arrphone = 3SLzPhoneNumber.3split(n，") 7
+23        ifE (arzphone.length > 2) {
+24             retaurn arrPEhone[2]7
+25            }
+26        Tetaurn " "7
+27       】}
+
+在遇到截取字符串或取数组指定下标值前一定要进行异常保护。另外, Java 的数组下标
+是从 0 开始的。在测试时,如果有分机号 ,可以保留其为空白,因为现实中就有电话号码不设
+分机号的; 其他内容也可置为空白,以测试程序的健壮性。类似这样的测试案例有许多 ,值得
+关注。
+
+上传/下载文件.向文件中写人内容,将文件中的内容读出等功能,如果在操作结束时忘记
+关闭流文件,则当频繁使用时会导致 Web 服务器的性能下降,甚至导致服务器骨溃。程序代
+码如下 :
+
+writeStringFile(File file，String writeContent，
+String encoding)         FileOperatorException {
+FileOutputStream fos =        上
+{
+(!file.exists()) {
+file. createNewFile( ) ;
+}
+fos =       FileOutputStream(file);
+fos. write(writeContent. getBytes(encoding) ) ;
+}       (Exception ex) {
+File0OperatorException (ex);
+}       { //如果没有 finally下面的段
+(fos !=        ) {
+{
+fos. closel( ) ;

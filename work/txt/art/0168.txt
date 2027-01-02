@@ -1,0 +1,24 @@
+ESIZE = 3 DSIZE =2                     ERRCODE =0
+EMPTAB                  DEPTTAB        ESIZE 、DSIZE 和 DEPTTAB 保持不变
+本日四号瑟
+ED喇区站和ED
+E9辐区了
+CT
+有本有ED
+| cgro | E | os istoool
+ESIZE =1 DSIZE =1                                         ERRCODE =0
+EMPTAB                         DEPTTAB            ESIZE、DSIZE 和 DEPTTAB 保持不变
+[ee Tao
+EMPTAB
+or To
+ESIZE=2 DSIZE =2                     ERRCODE = 2
+EMPTAB                         DEPTTAB            ESIZE 、.DSIZE 和 DEPTTAB 保持不变
+E30DI痢EEC
+[eeleelsaal [加jms
+ooeT Ta
+| Fopo | E | oz |sassaaa
+ 5-6。 BONUS模块补充的边界值分析测试用例
+在这里我们有理由相信，逻辑履盖准则或白盒测试用例、图5-6所
+示的测试用例已实现对模块BONUS适度的模块测试。
+[这三个数据与图5-2源程序中的数据不一致，图是$200、$100。一-一
+译者注

@@ -1,0 +1,25 @@
+14                       THEN 00，
+15                          FOUND='1'8;
+16                        IF(SALARY(K)>=LSALARY) |CODE(K)=MGR)
+17                           THEN SALARY(K)=SALARY(K)+LINC;
+18                           ELSE SALARY(K)=SALARY(K)+SINC ;
+19                      END
+20               END
+21                IF(-FOUND) THEN ERRCODE=2;
+22            END ，,
+23       END
+24    END
+25 END，
+  5-2 ”BONUS模块
+2 IF (5E9IZE《=0) | (09IZE《=0)
+6 IF (SALES(I) >= MAXSALE9 )
+9 IF (SALE9(J) = MAXSALE9)
+13 IF (EMPTAB.DEPT(K) = DEPTTAB.DEPT(J) )
+16 IF (SALARY(K) >= LSALARY) | (CODE(K) =MGR)
+21 IF(-FOUND) THEN ERRCODE=2
+得到了数量较少的判断后，我们可能会选择多重条件覆盖，但应
+该检查所有的远辑必盖准则 (语句履盖准则除外，其限制太多以至于
+不易于使用) ，看看它们的效果如何。
+为了满足判定覆盖准则，我们需要设计充足的测试用例，来触发
+上述6个判断中每一个判断的全部输出结果。触发所有判定输出所需的
+输入状态列举在表5-1中。由于有两个输出结果总会发生，故需要测试

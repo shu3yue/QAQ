@@ -1,0 +1,52 @@
+软件测试方法和技术(第4版)
+
+(3) Destination package: 类文件所在的包,本例为 utils 。
+
+(4) 勾选 setUp/@Before 和 tearDown/@After。
+
+(5) 选择要生成测试的方法: addString(Cstrl: String，str2: String) : String。
+
+加 create Test                                    义
+Testing library:                人钊 JUnit5                          下
+Class name':                   StringUtilTest
+Superclass:                                             畔出-~
+Destination package:         utils                        下    罗
+Generate: setUp/@Before
+ tearDowm/@After
+Generate test methods for:       Show inherited methods
+Member
+
+ m =    addString(str1:String, str2:String)j:String
+
+单击 OK 按钮 ,就会自动生成如下的代码。
+
+Package utils;
+
+import org. junit. jupiter.api.RAfterEach:;
+
+import org. junit. jupiter. api. BeforeEach:;
+
+import static org. junit. jupiter.api.RAssertions. 关 了
+
+class StringUtilTest {
+
+人BeforeEach
+
+void setUp() {
+
+}
+(四AfterEach
+void tearDowm() {
+}
+
+】}
+
+package utils;
+
+import org. junit. jupiter.api.RAfterEach;
+
+import org. junit. jupiter.api. BeforeEach;
+
+import org. junit. jupiter.api.Test;
+
+import static org. junit. jupiter.api.Rssertions. 关了

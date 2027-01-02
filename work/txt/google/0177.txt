@@ -1,0 +1,51 @@
+第3章 测试工程师
+人
+| GO: 巡Le miBDPS Yankee Stadium, Bronx, New York 10452                              De
+| om pocuone 机                                                                                  四 Rn
+|      Eee    MA       0
+| 9有 人    和  交 入 省-于捕|/
+    进，   3    ee       2
+1。 wctors Seanhresty morer  /有 WA/ Er  全往 六   本
+| sxpemwe am 。             车 起  7 到  7     ea   2 ES 7/
+
+区                   但-一         /人                lo
+|                ER       [作坊               AT
+本                     SN     2                      ce            折
+|   Yanicae Shaduur                   本 和2 NS                     43of 3     zaBua pz Cocpict 的   ]
+| 地 Yankee Stadium Bronx           NS                    SS     玖1
+
+ev       2和AASSSSR                  0
+
+用       5  [TO                 多
+，    7故人、           加7
+。 AT ， oo   ia。 Donspan on rapsoooseconmeana enin
+90     -    四
+|                       Ah”           7 4  eva
+                       <人5         as一
+|                                |
+4图 3.39 BITE: maps.google.com 相关 bug 的到加显示
+人  Tihe  3     7     二browse Movies    :      ERERSEER sonn
+vsongd  是   va      ，  本                 ISTIMETO    天
+     ss
+S      sa
+ss     SS         ，sansung CALAXY Tab
+NA         人          再NE 本店WWSE
+SS                 |
+                                   ，- -。 wu
+总 New Bug |[量Owenlay
+Join the largest worldwide video-sharing community!
+RS                            中Bugsreiated :mww youtube com                  四
+ Aireacy have an accounrt7 Sign in                加 。 Te
+蕉 65234 IFrame rendenng wrong content
+从 ts035 pasn pluon gcswaa al wii notioad on paoes
+                                                                                                                  和 Ha25 chrome movesmwardin nistony -automascaly
+站
+|      |   YY   ty   玫 Reiom aod te Nm
+II   AR   Da   IE
+4图 3.40 BITE; YouTube 主页上的 bug 到加显示
+测试代码存在于浏览器之外，因此需要进行编译和二进制代码的部署。Matrix 测试自
+
+动化平台可以集中管理这些事情，但并不能完全的解决问题。
+
+你需要在浏览器和本地应用之外，另行安装一套 IDE 并为要测试的项目做好配置。
+150

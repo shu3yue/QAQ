@@ -1,0 +1,40 @@
+第14章“软件测试展望
+所示 ,实时捕捉界面上的操作在左边生成和调整测试步骤。基于 AI 的自愈功能让测试脚本
+能够连续运行并月我完善。另外,它还提供基于 AI 技术的测试分析和缺陷分类,帮助快速定
+位缺陷。
+Terfecte。 中 cocee                                   四  =” 人
+冯                  facebook                 [di
+Sign Up
+ea            Connect with friends and the           is free and aays will be
+world around you on Facebook.                    4                [一
+-一-一     一                                二
+na       ee     一一
+                园 seeweromsrvwanrrrrnr         Tt
+All Selenium commands are supported
+
+TestingWhiz 可以支持 Web 及移动端的 UI 自动化测试,以及 Web Service 的 API 测试。
+它基于关键字和数据驱动测试用例。它提供的 Visual Recorder 可以支持桌面应用.Flash 应
+用的元素识别和 Web UI测试。TestingWhiz 提供 recorder 功能.可以录制和存储 Web 应用
+控件.桌面应用控件,以及移动应用的控件。
+
+除上述工具之外.还有 CloudQA TestProject\Mabl 等其他的 Codeless 测试工具。基于
+录制-回放技术的 UI 自动化测试工具很早就有,当时主要针对桌面应用,也可以认为它们是
+“无代码化?测试工具的前身。在国际敏捷联盟网站整理的 Agile Practices Tizzelize(敏捷实
+践编年史)中有这类工具的相关记载。
+
+(1) 1990 年: 黑盒(Black Box)测试技术在测试学科中占据了主导地位,尤其是“捕获与
+回放”类型的测试工具。
+
+(2) 1988一1990 年: 事件驱动的GUI 软件的兴起及其特定的测试方面的挑战为“捕获和
+回放?类测试自动化工具创造了机会。这类工具由 Segue、Mercury 等公司开发,并在之后 10
+年间占据了市场主导地位。
+
+(3) 1997 年: Beck 和 Gamma 合作开发了测试工具 JUnit ,灵感来自 Beck 早期开发的工
+具 SUnit。JUnit 在之后几年日益流行,标志着测试工具”捕获和回放”时代的落幕。
+
+这样看起来 ,无代码化也不是一个新生事物,让人不得不感慨软件测试也经历了一次轮
+回。以前使用 Silk Test 做桌面应用的 UI 自动化测试时,几乎每个操作系统上的测试脚本都
+需要重新适配.有了新的软件版本也经常不得不重新调试测试脚本。传统的录制-回放测试工
+具代码结构化差,不支持数据驱动,对测试用例组织和维护方面做得差。现在的无代码化测试
+工具能够提供的功能远不止 Web UI 的录制-回放这人么简单。目前整个测试生态也远比那时
+候要成熟很多,很多工具都支持和其他工具的集成,自己不具备的功能可以通过 Plug-in 和其

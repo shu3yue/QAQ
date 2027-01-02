@@ -1,0 +1,29 @@
+IE                                                  Te |
+[am 风nrinmonecny 司加        二        本本区            -
+|   |               划        =            到
+hpeyldcomalLus .ref     赋        和让人    ，
+加| hip:/jrwm mapquest com/      写
+yoaprrrooaieg -证-2   0
+有 hp:iew deareports_cpr                         Aero SR
+1
+Haka Gooola YoucHamaoaoal
+硬本 ET ER             2
+图13-3 访问过的站点清单可能是个安全漏洞
+书   人               EC            xx
+上 EEC
+旧 Eee |
+ | 本久           人 |
+证 |               训  |
+有 |
+Wi
+T reneeamnoraeasm |
+|
+人
+本 2 |
+图13-4 _ Google工具条的自动填充功能存储的信息用于快速填写web表单。是个安全问题吗
+图13-5显示了当一个文本文件readme.doc被写和人到磁盘的两个徐上时的结构情况。文件
+大小为2200个字节，由从第1扇区到第5扇区中点的白色区域表示出来。所以，如果文件是
+2200个字节大，从第5遍区到第8扇区的灰色区域的内容是什么呢? 这些信息就是潜在数据
+(latent data ) 。
+如果文件有2200个字节大，会占用4.3个512字节的扇区 (2200/512=4.3 )。在第5扇区，后半
+部分空间的数据叫做RAM损耗 (RAM slack)，因为这些区域的数据信息是在文件被创建时曾驻

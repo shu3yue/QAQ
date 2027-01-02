@@ -1,0 +1,35 @@
+3.2 测试工程师的工作
+Geegle suite Tue2tvun2011042155PM                                                                           中
+ie
+Ta     村                                                                   |
+Compa      aaa                                                                     sorc uastiscom Heh >uej
+co Sa                                                                                 品
+aleet Sale    表征           Rssr  二         re 9     人   renened     sa |
+咒       Crema ltg Ta leted lggi ret 。 Chronn 44和7294 haittmoeahcnm     和7 Ti让-0 091 UTC 全部站机             |
+Game 140.7980iatidhod aasrims eerve Chrome 140.798有0 htgilfwww bosbucom   和42 Te 2 Ja011 050647 了IC Da ac tp re  |二本下me  |
+da Omega cam 0 Te人Ta人 [5         下        ‖
+Ra起E二二二|
+日 Ce ta798D ieihod tasterne Chrome 14.0.7989 hipijiertrrureadLcem   本1753 Toe Mt ma2o11 05532217 RUTC ES 让一一  |
+于      FT
+吕 Ghamel4g7oE0 taictrd_fsgir ee  Gasttaaa aasaaaa    介.8929 Tue 21 42001 03323了UTC 屋光你 下Ts二直疆|
+[Re Nana    人 全 ”|    一
+本 和   和   本
+站Gametaayaaghdded_fgn nerors 。 Cone aa.7988 ballsoordimeanunm 36.1918 Tue Jan20110523320 UTC FE    站    er     ]
+避 Cane aolahadiea failpereoare Chroeme 14.0.7989 HilJaniubcom    ET TTT 和
+本      aaa HI Ti 也      村让
+^图 3.29 按照差异递减顺序排列的机器人表格
+code 国王全国本二
+Rethurmio Rssujss
+Google Google
+站                              5                               3 2
+ET           |           sd Eestiy|
+Adrmaag Prugama 。 Buameii Solutons 。 Abou Goagk           |          dvedimg Piograns 。 Euunest Scan 。 staru Cocgke
+aaee                                        Jamomn                                        |
+io | 0 ， 0 |
+Cs 1977
+4图 3.30 机器人的页面差异可视化
+bots 的首次正式运行发现了 Chrome 的两个金丝伏版本之间引入的一个问题。bots 自动
+运行，TE 检查结果表格时看到一个 URL 的百分比相似性降低了。进一步查看差异点的高
+亮对比视图，如图 3.31 所示，工程师快速定位到了问题。因为这些 bot 可以测试 Chrome
+的所有版本〈Chrome 每日构建多次)，工程师可以快速发现任何回归 bug，而每个版本包
+137

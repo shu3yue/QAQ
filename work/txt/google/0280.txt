@@ -1,0 +1,47 @@
+C.4 _ Google 测试分析系统 ( Google Test Analytics ) 一一现在开源了
+坟
+单的电子表格很难或不可能做到的，如图 C.7 所示。
+(SaTRROS                                                          jim@amusive com | Send Fesdback | Sion o
+[nesweei司 SimplewWebsto
+Project Spec                                                                                                                                  f
+妆bout Project            Attributes                                                                                                      |
+Adbutes                Attributes are ways a marketer would describe Your applicaticon, such as "Fastr or "Secure"                 |
+Components                Attributes in the ACC model allow you to map Capabiliies to business requirements、Leam mo
+Capabllities         1
+Risk                                                                                                                           |
+Overview
+Impored Data                    Secure                                                                                                  |
+Tests                           cr       有      T                                                                      |
+Sugs                                                                                                                          习
+Checkins
+Data Settings                 owner margoGexample tester quentinG@example                                       日
+0                     The tests performad for this attribute are sufficlent to venfy ita operation                        |
+Data Fitters          和
+Simple                                                                                      |
+|
+The tests periommed for this altribute are sutficient lo verfy ka operatier                         ，
+|
+Fast                                                                                         |
+^图 C.5 在Test Analytics 中定义一个项目的特质
+testailalyti6S|                                                 jim@amusive comi Send Feedback | Sion out
+Project Spec
+About Prolect            Capabilities
+站宝生和                  Capabilities are what your application actually does; they are just like features, except they are tied to
+Comporents              aspecific 上Attribute and Component pair， LSam mr
+Capabilities
+Risk                         Capabilities by Attribute and Component
+Overview
+im      4 Data                                  Secure     Simple     Fast
+Ra                                search 1           1          1
+Bugs                                                 和LEECai =
+Checkins                 Social al ai 1 | 1 |
+Data Settings    |              和       |
+Data Sources                   Saies Channel        1             1           2
+Data Fiters                                                     f
+Shopping Cart       本             1           1
+Social is Secure
+User purchases not revealed outside granted
+permission.
+” User social graph not disclosed without permission.
+A图 C.6 在Test Analytics 中显示项目的能力
+253

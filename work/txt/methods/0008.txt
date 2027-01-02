@@ -1,0 +1,13 @@
+目录
+
+小结 1
+思考题
+4.1 传统的软件测试过程:7
+4.2.1 敏捷测试的价值观和原则ppp 8
+4.2.2 传统测试和敏捷测试的区别 pp 8
+
+4. 4. 1  工MMIi ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo oo 87
+小缚 99
+思考题 09
+5.2.1 空指针保护错误 10
+5.2.2 数据类型转换错误pp 1

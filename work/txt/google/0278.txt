@@ -1,0 +1,40 @@
+          。。C.4 Google 测试分析系统 ( Google Test Analytics ) 一 现在开源了
+
+我们觉得这很有意思，并且继续开发。但是在短期内，Chrome 网上商店的测试还是恢
+复使用 Selenium，因为剩下的 23%的功能需要一些本地 Java 代码来处理文件上传和安全检
+出等场景。事后看来，在服务器端增加一些可测试性的工作，就可以通过一些客户端的
+AJAX 调用来解决这些问题。
+
+我们在一些大网站上检验了 RPF 的工作情况。测试结果可以在 BITE 项目的网页上找
+到 〈https://docs.google.com/spreadsheetccc?key=0AsbIZrIYVyF0dEJGQV91WW9McW1IfMjI
+RmhzcWkyancf#gid=6) 。这个结果现在有些过时了，在那之后已经有了很多改动，但是你
+可以感觉一下哪些东西工作的不好。现在可以把它当做 Alpha 版本来看。在大多数网站上
+它工作的很好，但是还有一些严重的边缘情况处理的不够好。              :
+
+Joe Allan Muharsky 在 BITE 的用户体验设计方面做了很多工作，把我们原来笨拙的以
+开发人员和功能为中心的用户体验转变成直观的设计。Joe 的重点是保持用户界面精简, 直
+到必要的时候才显示出来，而且让各种东西都尽可能是自发现和易获取的。我们还没有进
+行正式的可用性研究，但我们做了多次实验，提供最精简的使用说明，让外部众包测试人
+员能使用这个工具，也包括让内部试用用户使用这个工具为 Google 地图产品报告缺陷,这
+些用户都没有对工具产生什么困惑。一些RPF 的高级功能隐藏得有点儿深，可能有一些复
+活节彩蛋的感觉，但其基本的录制和回放模式对人们来说还是很直观的。
+
+RPF 已经从中心测试团队的实验性项目正式发展成为 Chrome 团队的一部分，它被党
+规地用来进行回归测试的执行。他们也密切关注使用这个工具的非代码编写人群，那些使
+用BITE/RPF 生成回归脚本的外包测试人员。
+
+请加入我们并共同维护 BITE /RPF (http:Wcode.google.comy/pybite-projecV) ，请善待 Po
+Hu 和 Joel Hynoski，他们在 Google 负责把这个项目向前推进。
+
+1 6oogle 测试分析系统 ( Google Testhnalytics ) 一一现
+1 在开源了
+
+2011 年 10 月 19 日星期三下午 1:03
+
+http:/googletesting.blogspot.com/2011/10/google-test-analytics-now-inopen.html
+
+作者: Jim Reardon
+
+测试计划已死!
+
+251

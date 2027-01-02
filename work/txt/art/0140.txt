@@ -1,0 +1,15 @@
+jhexiloc2 三 jexloc1
+确定成一个“因”，而将其确定成两个*因”:
+pexloc2 = hexloc1
+jexloc2 > jexloc1i
+然而，这样做所带来的问题是使因果图急剧复杂化，导致生成的
+测试用例的数量非常让大。鉴于此，最好是单独考虑边界值分析。举
+例来说，可以从DISPLAY命令规格说明中确定出下面的边界条件:
+1. hexloc1为一位数字。
+2. hexloc1为六位数字。
+3. hexloc1为七位数字。
+4. hexloc1l =0。
+5. hexloc1l =7FFF。
+6. hexlocl =8000。
+7. hexloc2为一位数字。
+8. hexloc2为六位数字。

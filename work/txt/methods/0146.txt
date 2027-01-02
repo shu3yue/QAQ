@@ -1,0 +1,52 @@
+第5章 “单元测试与集成测试
+
+在开发复杂的 Servlet 时,需要对 Servlet 本身的代码块进行测试,可以选择 HttpUnit
+Chttp://httpunit. sourceforge. net/) ,它提供了一个模拟的 Servlet 容器,让 Servlet 代码不需
+要发布到 Servlet 容器(如 Tomcat)就可以直接测试。
+
+使用 HttpUnit 测试 Servlet 时,需要创建一个 ServletRunner 的实例,负责模拟 Servlet
+容器环境。如果只是测试一个 Servlet ,可直接使用 registerServlet 方法注册这个 Servlet。如
+果需要配置多个 Servlet ,可以编写自己的 web. xml,然后在初始化 ServletRunner 的时候将它
+的位置作为参数传给 ServletRunner 的构造器。
+
+在测试 Servlet 时 ,应该记得使用 ServletUnitClient 类作为客户端,它继承自 WebClient 。
+要注意的差别是,在使用 ServletUnitClient 时,它会忽略 URL 中的主机地址信息,并直接指
+向它的 ServletRunner 实现的模拟环境 。
+
+通过对 HelloWorld 代码的测试展示 HttpUnit 来测试 Servlet 的方法。
+
+import java.io.IOEXCeption7
+2 import javax.3serVIet.http.HEPSezVIec7
+3 import javax.serVlet.http.HttpServletReqnest7
+4 import javax.3erVlIec.http.BctpSezVIeLRe3sponse7
+5
+5 paoblic Class HelIlIoWorld extends HELPSerVlIet {
+了日    poblic void saveToSesasion (HttpSerVletRequest request) 1{
+8                 edquest .GetSession() .setaAttzibuce (me3StaAEErIbuten，
+9                 FeqDnest .GeLParamecer(nce3stparamn)) 7
+10       }
+11
+12日    poblic void doGet (HPpSerVIeLReqDue3c reque3st，HLtPSerVIeResponse re3spon3se)
+13            throws IOEXCeption {
+14         String username = redquest.GetParameter(nuasernamen):
+15           response,.gGeLWritez() .Write(Dsername + ":;Hel1lo Worldinm):
+16       }》
+jh7e    pablic boolean authenticate() {
+he        Fetaurn trae:
+j9       }
+20 }
+com. meterware. httpunit. GetMethodWebRequest;
+com. meterware. httpunit. WebRequest;
+com. meterware. httpunit. WebResponse'
+com. meterware. SerVvletunit. InvocationContext;
+com. meterware. servletunit. ServletRunner;
+com. meterware. SerVvletunit. ServletUnitClient;
+Junit. framework. Rssert:;
+Junit. framework. TestCase'
+HttpUnitTestHelloWorld         TestCase {
+setUp()        Exception {
+.SetUp( ) ;
+}
+tearDown( )        Exception {
+.tearDown( ) ;
+}

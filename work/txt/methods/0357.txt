@@ -1,0 +1,43 @@
+软件测试方法和技术(第4版)
+一e POSTGRES_PRSSWORD = sonar \
+-dN\
+postgres
+(4) 通过命令“docker ps”确认容器 mydb 已经启动后,执行命令“docker exec -it mydb /
+bin/bash”进入容器 ,执行下列命令创建数据库 sonar 并修改用户 sonar 的权限。
+井 psql -Usonar
+Sonar = 井 create database sonar;
+sonar = 井 alter role sonar createdb;
+sonar = 井 alter role sonar superuser/
+sonar = 井 alter role sonar createrole;
+sonar = 井 alter database sonar owner to sonar;
+(5) 执行下面一行命令,创建并启动 SonarQube 容器。
+docker run -- name mysonarqubeN
+一 e sonar. jdbc.username = sonar \
+-ee sonar. jdbc. password = sonar \
+-ee sonar. jdbc.url = jdbc:postgresql://postgres/sonar \
+-=- link mydb:postgres -Pp 9000:9000\
+-d\
+Sonarqube
+2) 在一台服务器上安装 Jenkins
+(1) 通过以下命令拉取 Jenkins 镜像。
+docker pull jenkinsci/blueocean
+(2) Docker 创建并启动 Jenkins 容器(参考文档 https://www. jenkins. io/zh/doc/book/
+installing/) 。
+docker run - name myjenkins \
+-urootN\
+-p 8080:8080\
+- v jenkins - data:/var/jenkins_homeN
+-YY /usr/bin/docker:/usr/bin/docker \
+-YV/var/run/docker. sock:/var/run/docker. sock\
+-V"C:NUsers\DancyLi" :/home \
+Jjenkinsci/blueocean
+其中,…“-v /usr/bin/docker:yusr/bin/docker -v /var/runydocker. sock:yvar/run/ydocker.
+sock”是将 docker. sock 和 docker 的可执行文件挂载到 Jenkins 容器中,这样就可以在容器中
+执行 docker 命令 ,例如,在 CICD 流水线中创建被测试应用的 Docker 镜像 。
+(3) 登录 Jenkins 管理界面 http://localhost:8080/,选择安装默认推荐的插件,并随后在
+“捅件管理?安装插件 Docker plugin、Docker Pipeline、SonarQube Scanner、JaCoCo plugin、
+JUnit,Groovy Postbuild。Docker 的两个插件用来在流水线中安装启动 Jenkins 和 MVN 的
+Docker 镜像。SonarQube Scanner 用来在 Jenkins 流水线中对代码进行静态扫描并上传测试
+结果给 SonarQube 服务器。JaCoCo plugin 用来对单元测试代码覆盖率进行统计。
+3) 让 Jenkins 获得对 GitHub 代码仓库的读取权限 ,并且让 GitHub 在有代码提交事件时
+能够通知 Jenkins

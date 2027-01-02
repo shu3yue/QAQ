@@ -1,0 +1,57 @@
+软件测试方法和技术(第4版)
+
+圈orgjacoco examples 目               58%6                 64%      24 53      97 193      19       38       6     12
+
+圈orgjacococore      079，。 ER 93%     111 1384 116 3320      20      710       2 136
+
+四orgjacocoagentrt 。目               77% 日              84%      31 121      62 ”310      21       74       7     20
+
+四jacoco-maven-plugin 加              90% ”下              80%      37 “186      46 “412       8      111       0     19
+
+四orgjacococli       国              97% 日              100%       4 109      10 “275       4       74       0     20
+
+四orgjacocoureport    [          99% ”。EE           99%       4 572       2 1345       1      371       0     64
+
+圈orgjacocoant       己              98% 日              99%       4 163       8 429       3      11       0     19
+
+圈orgjacocoagent                    86%                 75%       2 10       3 27       0       6       0      1
+
+Total               1358 of27.250 95% 150 of 2.141       92% 217 2598 344 6311      76 1495      15 291
+
+支持 Java 的主要有 3 个开源的构建工具: Ant\Maven 和 Gradle。Ant 最早出现,但目前
+Gradle 和 Maven 已经超越 Ant 成为主流的 Java 构建工具。这 3 个构建工具都可以集成
+JUnit ,可以在软件版本构建过程中自动执行单元测试。下面以JUnit 5 结合 Gradle 为例来讲
+解如何构建自动的单元测试。
+
+Gradle 融合了 Ant 和 Maven 的功能,使用 Groovy 语言来声明项目设置,而不是 Maven
+采用的 xml,让配置更加简洁。Gradle 4.6 及以上版本对 JUnit 提供了原生支持,要在构建过
+程中启动 JUnit 执行测试任务,只需在 Gradle 的配置文件 build. gradle 中添加 JUnit Jupiter
+测试引擎的相关依赖,并在 test 任务声明中指定 useJunitPlatform。代码示例如下 :
+
+dependencies {
+
+testImplementation("org. junit. jupiter:junit - jupiter - api:5.7.0")
+
+testRuntimeOnly("org. junit. jupiter:junit- jupiter - engine:5.7.0")
+
+}
+
+test {
+
+useJUnitPlatform( )
+
+}
+
+然后运行 Gradle 进行构建任务 ,单元测试会在构建过程被执行,测试结果保存在工程项目目录
+下的 build-> reports-> tests->> test 中的 index. html 文件中,可以在浏览吉中查看,如图 5-13 所示。
+
+Test Summary
+1            0            0          0.018s            100%
+tests        failures       ignored       duration            successful
+Packages      Classes
+Package             Tests             Failures             lgnored             Duration             Success rate
+utils                1                0                  0                  0.018s              100%
+
+Gradle 还支持和测试覆盖率统计工具 JaCocCo 的集成,实现在构建过程中单元测试用例
+
+的自动执行和测试覆盖率的自动统计。

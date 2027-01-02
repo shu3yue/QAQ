@@ -1,0 +1,59 @@
+软件测试方法和技术(第4版)
+时        二                    每个必需                               步                           中
+经配置好了,否则,需要对照着检查结果安装配置好每个必需的依赖项。安装成功后打开
+Appium Server GUI.在界面上启动 Appium Server,启动成功的界面如图 6-26 所示 。
+有ppm                                                                                                                                                  - D x
+Re wen Hap                                                                             四
+eg- :=册< ceasox>
+[0         中       证
+ro          az        Soure 。 Actom
+此.一
+em           自App Source                                                                      O Selected Element
+eeoeoeoegegee
+9                       sanrneteeur                                                     ee2oga
+BR 自去本 扬 6             ， craeamdoetnentmout
+已本人                                                                                            oa        eeaor
+下拓李在、行下区划、门站.以及下再砚抽半地入                                                                  accesebiliy 这。 地点六过
+本                                                                                         则            com badu BarduMeprid/tvSearchBontnput
+ordroia wageataienigconentdesce 和本
+0          和家1
+ae waus
+enetd ooo00o000o0 Goe-HHAHD0000155
+saQaenmo vv                                                                          cr          9
+QwERTYUIOP                                aaage combaavbaauvtp
+au                naoidwaonaeaarin
+ASDFGHJKL
+罗           io
+开zxcveBNNM枯                             Contentrdeee 9家
+等 23 ，      26s 天中 四                                                                                       resource -这       com baxdu BeduMaprid/tvSearchBondnput
+回                               目                                                                          aas。 ta
+三 Settings for New projects                                                                                                                             X
+、                   Appearance & Behavior ，system Settings ，Android SDK
+Vi            Manager for the Android SDK and Tools used by theDE
+Appearance                      Android SDK Location。 CNTools                                                              Edi。 Optimize disk space
+Menus and Toolbars                 SDK platforms SDK Tools SDK Update Sites
+Y System Settings                  Ce                                                                         1
+Each Andrcid SDK Platform package includes the Android platform and sources pertaining to an Apl
+HTTP prow                           level by default Once installed the IDE willautomaticalyy check for updates. Check "show Package
+Data sharing                     details' to display individual SDK components.
+Date Formats                               Name                                                         Apl Level            Revision              Status
+Updates Android APl 32                                      32                     1                      natalled
+和         Elevaton Android 12.0 人                                    31                     1                      Installed
+ Android 11.0 (R)                                    30                    3                      Installed
+Passwerds Android 100 (Q)                        29             5               Installed
+Android SDK Android 90 (pie)                            28                6                 Installed
+Memory Settings                                 ] Android 81 (Oreao)                                 27                    3                      Not installed
+ifications                                    口 Android 8.0 (Oreo)                              26                  2                    Not installed
+交和和                                          ] Android 7.1.1 (Nougat)                         25                  3                    Not installed
+Quicke Usts                                                 ] Android 70 (Nougat)                                 24                      2                         Notinstalled
+path Variables                                         口 Andrcid 60 (Marshmallow)                         23                       3                         Not instaled
+reymap                                          ] Andrcid 5.1 (Lolipop)                         22                 2                   Net inatalled
+，                                                    ] Android 50 (Lolipop)                         23                 2                   Not instaled
+] Android 44W (KitKat Wean)                     20                   2                     Not installed
+》 Build, Execution Deployment                 口 Android 44 (KitKat)                            19                 人                   Net installed
+Kotlin                                                    ] Android 43 Uely Beam)                           18                    3                      Not instaled
+Tools                                              ] Android 42 Uely Beam)                        17                  3                   Not installed
+] Android 41 Uelly Bean)                         16                  5                    Not installed
+] Android 403 (lceCreamSandwich)              15                    5                      Not instaled
+ Hide Obsolete packages Show package Detaits
+?     Cancel         Appy

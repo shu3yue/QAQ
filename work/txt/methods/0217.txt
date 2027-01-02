@@ -1,0 +1,31 @@
+软件测试方法和技术(第4版)
+要 PC 和被测手机连接同一 WIFI, WIFI检测连接成功后,拔掉被测手机 USB 线。
+(4) 选择被测试的 App 应用开始测试,其 PC 界面如图 7-4 所示 。
+，                  teaaul    SEE
+2 ~
+       |
+Dewice 。 Setting 。 About                ，                                                                    国
+Info         Value                                              FPS
+an               Rod Ra Ia SP oz 2 2 2 ao aa 和
+ppenat       pe eaano                                         CPU Usage
+LI                                           em bao
+。 ScreenShot: 只支持 USB 模式 ,可能会影响性能，
+。FPS: 每秒帧数或每秒平均刷新次数,即帧率.还包括平均帧率 AvgC(FPS) 、帧率方差
+Var(CFPS) 、降帧次数 DropC(FPS)等数据;
+。 Jank: 每秒卡顿次数,基于 iOS 的平滑度统计原理计算，
+。 Stutter: 测试过程中,卡顿时长的占比，
+。 FTime: 上下帧画面显示时间间隔,即帧耗时,还包括平均帧耗时 Avg(FTime)、增量
+耗时 DeltaCFTime)等数据;
+。 CPU Usage: TotalCPU 表示整机 CPU 使用率,.AppCPU 表示进程 CPU 使用率，
+PerfDog 使用率=Xcode 使用率/核心数;
+。 Memory(统计 FootPrint,FootPrint 超过 650MB ,引发 OOM) 和 Xcode Memory;
+。 Real Memory : 实际占用物理内存;
+。 Virtual Memory: 虚拟内存;
+。 Available Memory: 整机可用剩余内存;
+。 Wakeups: 线程唤醒次数;
+。 CSwitch: 上下文切换测试;
+，GPU Utilization: 泻染器利用率 Render Tiler 利用率和设备(整体)利用率 Device;
+*。， GPU Genera Counter\GPU Memory Counter 和 GPU Shader Counter;
+。 Network: Recv/Send,测试目标进程流量
+。 BTemp: 电池温度;
+。 Battery Power: 仅 WIFI 模式 ,整机实时 Current 电流.Voltage 电压、 Power 功耗;

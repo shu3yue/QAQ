@@ -1,0 +1,18 @@
+/If 1eSss than zer0
+if (input《 0)          /1If 1ess than 10wer bounds
+throw new Exception( );
+else 计 (input 》max)  //If greater than Upper bounds
+throw new Exception( );
+|
+}
+177End check4prime
+2. check4PrimeTest.java
+需要 JUnit APl, junit.jar。
+编译:
+&> javac -Cl1asSspath .:junit,jar check4pPrimeTest.java
+运行:
+&> java -Cp .:junit.jar check4primeTest
+示例:
+测试开始……
+Time: 0.01
+K (7 tests )

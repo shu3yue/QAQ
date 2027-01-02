@@ -1,0 +1,44 @@
+3.2 测试工程师的工作
+二           一志
+密给黑客，除此之外的 bug 完全公开。外部用户也可以自由提交 bug，他们是非常有价值
+5                                           NE                               二
+的bug 来源。图 3.22 和图 3.23 演示了如何搜索和发现一个与 About 对话框里的 Chrome 图
+标有关的 bug。
+Frasereeraaeesess
+本 lssoex ccutt 畏 bsuee coerttAcouriutotod)
+AAA
+2       0
+2670.07  2910.09     2019.11     如11.01     2011.03     2011.65
+201008     2010-10     2010.12     201102     2011.04     2011.06
+Resofved During Menin
+4图 3.21 bug 修复趋势
+jarbon@gmailcom y | My fayories Y | Profle | SiGn ou 【
+全 chromium                                    |
+2 An open-6otuifce brewyser Proiecl iD hep miDve tfhe web forwsrd                                                                                    Search projects 引
+PrmiectHome 。 Dowrioads WwWH 。 lssues |
+Newissue Search [ DOpenRsues foriopo                    Search ”Advanced search Search ips
+1- 100 of 129 Next>   List Grid
+ID StarsY Priv AroaY     Feature Y     Type      Status v               Summary + Labels                          Wodified v Ownery
+了77354    711   册     Browser,    Regression Assigned        REGRESSION; NEW logo reverted back to   War25   一
+boUIBOX                                    ol过logo in 12.0.712.0 dev
+了77388     31    如      CioudPrint   Bug      Assigned         Mac Valgrind bol repofts multiple uninitiakzed “May 24    dmacl . @cl
+accesses in unit_iests (inciuding reads.jumps
+and syscalis)
+Za4604     1414 2    名       Browser      Regression Assigned           REGRESSION: Windows painting Issue whie Jun 24     ben@chron
+swiiching Chrome window with overlapped
+appP
+47299      22    Webkit ”一         Bug      Unconfimed       When using sh沐-dragto move around alarge Jun2     wjimaclL_Gc
+SVG image the verical scroEing ia reversed
+oemFaor
+79348         12  U          一              Bug          Assigned                Chrome DMG icon needs to be updated         Jun2         sail@chrom
+83181       52 ”Webkit DevTools     Bug        Assigned            Cannotinteract with images in the inspector ”May 19 plald,-@cht
+(DeveloperTools)
+84506      22    internals NewTabPage，Bug       Assigned           NTP apps promo logo should support https    Jun27     jstr@chro
+Apps                                      URLs
+678     195 2    WebKi   一          Polsh     Available           Should respect monitor DPI settings ww7     Mar23     一
+0
+1673        19 2      册           和               Bug          Available                Color profile is unioaded                           Jul2009     一
+5777     12   WebKil   一        Bug      ExtermalDependency ”Incorectrendering of FF12Maps.com      Apr15    一      |
+Eye s notrendered Sep209 一 .|
+4图 3.22 Issue Tracker 搜索
+113

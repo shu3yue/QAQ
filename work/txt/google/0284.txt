@@ -1,0 +1,26 @@
+附录 D 术语表
+英 文                                                                                       中 文
+                                                                  How Google Test Software 的简写，代表本书作者，在每个章节的访谈部
+分出现
+Bug                                                                      缺陷
+SWE                                                                                               软件开发工程师
+SET                                   软件测试开发工程师
+TE                                                                        测试工程师
+TEM                                                                    测试工程经理
+Test Engineering Director                              测试总监
+Tech Lead                                                                                    技术负责人
+Tech Lead Manager                                                技术主管
+Test Engineering Manager                                测试工程经理
+Senior Test Director                                            资深测试总监
+SVP                                                                     高级副总裁
+Focus Areas，FA                                                    专注领域
+Small Test                                                            小型测试
+Medium Test                                                            中型测试
+Large Test                                                                                    大型测试
+Test Size                                                              测试大小
+End-to-End Test                                                  端到端测试
+Canary Channel                         金丝省版本
+Dev Channel                                                        开发版本
+Test Channel                                                            测试版本
+Beta Channel or Release Channel Beta             版本或发布版本
+Test Harnesses                                                     测试框架

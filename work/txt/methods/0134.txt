@@ -1,0 +1,48 @@
+第5章 “单元测试与集成测试
+
+SonarQube(http://www. sonarqube. org )是一款基于 Web 的静态代码质量管理平台，
+支持 Java、CVC++、 Python JavaScript 等 27 种语言。SonarQube 通过可配置的代码规则,从
+代码的可靠性.安全性 .可维护性.重复率 .单元测试覆盖率 5 个方面分析项目的代码质量,将
+风险等级从 A 到下划分为 5 个等级。该系统支持的功能包括以下几个方面。
+
+(1) 检测文件.类方法中复杂度分布;
+
+(2) 检测源代码中重复的代码;
+
+(3) 检测代码中注释不足或过多的问题;
+
+(4) 检测糟糕的设计,找出循环`包与包以及类与类之间的相互依赖关系,检测代码耦合
+问题;
+
+(5) 检测单元测试的充分性,通过和 Jacoco 的集成可以方便地统计并展示单元测试覆
+盖率。
+
+SonarQube 由以下 4 部分组成。
+
+(1) SonarQube Server ,提供 Web UI 供用户进行管理配置 SonarQube 实例,安装管理多
+种 SonarQube 插件,并查看代码分析结果。SonarQube 的管理界面非常友好,可以实现插件
+安装、质量与靖值管理.规则配置.结果展示等功能。图 5-4 展示了一个项目代码质量检测后
+的结果。另外,通过安装中文语言包 Chinese Pack,SonarQube 可以提供中文的 UI 界面。
+
+(2) SonarQube 数据库,存储 SonarQube 实例的配置和代码分析结果等数据。
+SonarQube 自带 H2 数据库,但作为服务器在实际项目中使用,最好配置更强大稳定的数据
+库,目前支持 MS SQL Server Oracle、PostgreSQL 三种数据库类型 。
+
+(3) SonarScanner ,可在多台机器上安装 SonarScanner 并连接到 SonarQube Server 对本
+地项目进行静态代码分析,分析结果会展示到统一的 UI 界面。
+
+(4) SonarLint ,作为插件嵌入 Eclipse Intellij IDEA、Visual Studio 等开发环境中使用，
+可以实时检测代码 ,给开发人员快速的反馈 ,排除代码缺陷。以 Intellij IDEA 为例,SonarLint
+在代码下方显示检测结果,针对发现的问题,在右侧给出解释以及处理意见。
+
+SonarQnube 便于用户从整体上把握项目的代码质量,且无须耗费大量的人力和时间。区
+别于一般的代码静态测试工具,SonarQube 是一个代码质量的管理平台,可以集成不同的测试
+工具.代码分析工具,随时对整个项目进行代码质量分析,生成可视化的分析报告 ,也可以嵌入
+开发环境中,实时检测开发人员编写的代码。
+
+另外,SonarQube 还提供各类构建工具的 SonarScanner 插件。例如 ,在 Jenkins 中可以安
+装此插件,在代码构建时自动进行代码分析并上传结果到 SonarQube Server 进行处理并
+展示 。
+
+下面以 Gradle 项目为例,介绍如何集成 SonarQube 并自动运行代码分析。首先需要在一
+个 Gradle 项目中的 build. gradle 文件中添加插件信息。

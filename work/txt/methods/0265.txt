@@ -1,0 +1,49 @@
+软件测试方法和技术(第4版)
+符长度超出数据库字段宽度,这就是由数据库产生的问题。
+
+在本地化过程中,应视情况而定。比如可以在输入页面提交之前,检测输入字符的宽度是
+否超长或显示数据库操作错误。如:
+
+< fom name = RddVis >
+
+< input name = "V_Name" type = text value = "">
+
+< input type = submit value = "ok”onsubmit = "javascript:checkinput()">
+
+function getStrLength(StrTemp)                      //取字符长度
+{
+var strInput = "" + StrTemp/
+om 0
+//alert("string lengh= "+ strInput. length) ;
+for(i=0;i<strInput. length;i++)
+{
+证((strInput. charCodeat(i)> = 0)&&(strInput. charCodeat(i)< =
+255))
+Sum= Sum十17
+else
+sum= Sum+ 27
+】}
+//alert("actual lengh= "+ sum);
+ITeturn Sum7
+】}
+function checkinput()                              //检查输入字符的长度
+{
+if( getStrLength(document.RddVis.V_Name.value)> 64)
+{
+alert("The input string must be less than 64. "); //给出警告提示
+document. addVis.V_Name. focus();
+return false ;
+】}
+】}
+
+在做本地化测试的时候,还有一个不能忽略的问题一一热键问题。许多程序都为不同的
+命令设置了热键(键盘快捷方式)。比如,在微软的 Word 中,可以按 Ctrl十F 组合键打开*查
+找?对话框。热键 Ctrl二F 就是代替鼠标来选择 Word 编辑菜单中查找命令的简捷方式。通
+常 ,文字被翻译之后,原来的热键很可能不再适用,需要为翻译过的文本设定新的热键,比如，
+当*Close”被翻译成德语“Schliepgen”之后,原有的热键 Alt十C 也应该相应地变为 Alt十S。新
+的热键应该和本地操作系统环境相匹配 ,确保所有的热键都是唯一的。不过中国 .日本和韩国
+的版本 ,都沿用英文原有的热键,所以本地化之后不存在这个问题。
+
+此外,还有很多应该注意的技术问题,例如,对于欧洲语言的本地化,还有大小写字母转换
+的问题.连字符号连接规则、键盘的问题等。对于有些国家的本地化,如和希伯来文和阿拉伯文
+还要考虑文字显示方向的问题等。

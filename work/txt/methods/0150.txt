@@ -1,0 +1,62 @@
+第5章 ”单元测试与集成测试
+
+(9) @TestTemplate: 表示被注解的方法是被多次调用的测试用例的模板,这依赖于已
+注册的提供者返回的调用上下文的数量。
+
+(10) @TestMethodOrder: 用于定义被注解的测试类内部测试方法的执行顺序,类似于
+JUnit 4 的@FixMethodOrder。
+
+(11) @ParameterizedTest: 用于定义参数化测试方法 ,使用不同的数据重复运行测试脚
+本。而且还可以和其他注释组合使用,指定多个数据来源,包括@ValueSource、\@CsvSource、
+@@MethodSource\@ArgumentSource 等。代码示例如下 。
+
+人ParameterizedTest
+
+@NullandEmptySource
+
+@ValueSource(strings = {"" "Nt nn ) )
+
+Void nullEmptyandBlJankStrings(String text) {
+
+assertTrue(text == null | | text.trim().isEmpty())
+
+】}
+
+在 IntelliJ IDEA 中通常已经默认安装了JUnit,在 Settings-> Plugins-> Installed 界面可
+以找到JUnit 插件。这里以JUnit 5 为例讲解如何进行单元测试。
+
+为了便于讲解,这里以一个简单的 StringUtil. java 的工具类为被测试的类,它就是将两个
+传人的字符串连接在一起。Java 中工具类(Util) 的功能相对简单 ,一般不涉及复杂的业务逻
+辑,如求一个数的最大公约数 .数值转换.字符串简单操作 、拼 URL 等。程序代码如下:
+
+package utils;
+
+public class StringUtil {
+
+/关头
+
+* 功能: 对传人的两个字符串进行连接
+
+* 人@@param strl String 第一个传人的字符串
+x 人@param str2 String 第二个传人的字符串
+* 要求: 传人的两个字符串都不能为 nul1
+
+* @return String 经过连接后的字符串
+
+关/
+
+public String addString(String str1，String str2) {
+
+Teturn strl + str2;
+
+}
+
+】}
+
+选择要进行测试的类文件 ,在类文件中按下组合键 Ctrl十Shift十工弹出创建测试类的窗
+口 ,选择"Create New Test…?”,然后在弹出的如图 5-9 所示的对话框中进行如下设置。
+
+(1) Testing library: JUnit5 。
+
+(2) Class name: 用于设置新建的测试类名称,一般命名规则是: 测试的类名十Test,即
+StringUtilTest。

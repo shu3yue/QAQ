@@ -1,0 +1,37 @@
+       人     |   交和0  SET 的工作
+了实现这个，他们可以做如下变更。
+message AddUr1LRequest 1{
+required string Url = 1;       // The URL entered by the usezr.
+optional string Comment = 27   // Comments made by the user.
+optional string uri = 3;       // The URI entered by the user.
+}
+但这样做会有点作。一些人更希望直接把 url 字段修改为 uri。如果使用相同的数值，
+老版本和新版本之间就会保持兼容性。
+message RddUr1Redquest {
+Tequired string uUri = 1       // The URI entered by the user.
+optional string comment = 21;   // Comments made by the user.
+}
+在完成addurl.proto 以后,开发人员可以为 proto_library 创建构建规则, 根据 addurlproto
+中定义的字段自动产生 C++源文件并编译成一个 C++静态库〈增加额外的选项，也可以绑
+定到其他语言，如 Java 或 Ptyhon )。
+File: depot/addurl1/BUILD
+proto_1ibrary(name=“addur1”，
+Srcs=[vaddur1l1.proto”] )
+开发人员使用构建系统, 并修复在构建过程中可能出现的 addurl.proto 问题或构建定义
+文件中的问题。构建系统会调用 Protocol Buffer 编译器，产生源码文件 addurl.pb.h 和
+addurl.pb.cc，同时会产生一个可以被链接的静态库 adurl。
+现在可以新建文件 addurl_ frontend.h, 并在其中定义 AddUrlFrontend 类.代码大体如下。
+File: depot/addurlVaddur1_frontend.h
+#二Ende工 ADDURL_ADDURL_FRONTEND H_
+#define RDDURI_ RDDURL_FRONTEND _H_
+// Forward-declaration of dependencies .
+class RddUrlService”
+class HTTPRequest:
+Class HTTPRep1lLy:
+// Frontend for the AddUrl system-
+// RARccepts HTTP requests from web clients，
+// andq forwards wel1-formed requests to the backend .
+class AddUr1IEFrontend {
+public:
+// Constructor which enables injection of an
+33

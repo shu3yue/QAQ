@@ -1,0 +1,37 @@
+第2章 软件测试开发TB
+|  $ mkdqir depot/Vaddur17/
+他们使用 Google Protocol Buffer 描述性语言〈注: http:Wcode.google.comyapis/protocol
+buffers/ docs/overview.html) 定义AddUrlService 的协议。
+File: depot/addur1l/addur1.proto
+message RddqUr1lRedquest {
+required string url = 17       // The URL entered by the user。.
+optional string comment = 2;   // Comments made by the User-.
+}
+message AddUrlIReply {
+// Error code，if an erzor Ooccurred.
+OpPtional int32 error_ code = 1);
+// Error message，1if an ertor occurred.
+optional string error_details = 2;
+】}
+SerVice RMddUr1lService {
+// RARccepts a URL for submission to the inqex.
+rpc AddqUr1l (AdadUr1LReduest) zeturns (AMddUr1lReplY) {
+option deadline = 10.0;
+}
+)}
+上面的“addurlproto ”文件定义了三个重要部分: AddUrlRequest 的消息格式
+AddUrlReply 的消息格式、AddUrlService 远程方法调用服务 (RPC )。
+通过查看 AddUrlRequest 消息的定义，我们可以知道调用者必须提供一个 url 字段，而
+另外一个 comment 字段是可选的。
+类似地, 通过检查 AddUrlReply 消息的定义,我们可以知道 error_ code 和 error_details
+两个服务器提供的响应字段都是可选的。我们可以安全地假设: 当一个 URL 被成功接收以
+后这些字段一般情况下会返回为空，这样也可以最小化中间的数据传输量。这是 Google 的
+惯例，让常见的场景快速运行。
+通过查看 AddUrlService 服务的定义可以知道单一服务方法一-AddUrl，接受一个
+AddUrlRequest 并返回一个 AddUrlReply。默认情况下，如果 client 在调用 AddUrl 之后
+10 秒还没有收到任何回应就会超时。AddUrlService 在实现上会与后端持久数据存储层
+再做交互，但 client 并不需要关心这一部分细节，所以在“addurl.proto”文件中没有这
+部分接口的定义详情。
+在消息字段中出现的“=1”并不是指这个字段的值。这种使用方法是为了允许协议将
+来升级使用。例如，以后某人可能想增加一个额外的 uri 字段到AddUrlRequest 消息中。为
+32

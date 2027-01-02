@@ -1,0 +1,43 @@
+第8章，软件本地化测试
+(2) 针对不同的浏览器采取不同的解码方法。
+Function Preview( form ) {
+var NS4 = (document. layers && !dom )? 1:0;
+var NS6 = (navigator.vendor == ("Netscape6") | |navigator.product == ("Gecko" ));
+Var message'
+var re=八+/g;
+放E (NS4> 0)
+message = escape(form. welmsg. value) ;
+else if(NS6>0)
+message = form. welmsg. value'
+else
+message = form. welmsg. innerHTML;
+证(message. indexof("+")!= -1){
+Var wmessage = message. replace(re,"委2B");
+}
+else wmessage = message'
+form. AT. value = "Submit";
+form. preview. value = "true";
+var sTemp;
+if (NS4>0 || NS6>0)
+SsTemp = form. welmsg. value:
+else
+SsTemp = form. welmsg. innerHTML，
+if(getStrLength( sTemp)> 128)
+{
+alert("欢迎消息不能超过 128 个字符。"); //给出警告提示
+form. welmsg. focus() ;
+}
+else
+window. open("/<? = PersonalLobbyPath( )?> index. php?username = <? = rawurlencode( str_replace
+("&quot;"，"N\""，5$ repinfo[ "UserName" ] ) )?> &preview = true&welmsg = " + wmessage) 1
+}
+}
+由于源代码没有充分考虑到国际化(II18N)版本的要求,很多软件本地化之后在页面的外
+观上会出现一些不尽如人意的地方。例如,没有翻译的字段、对齐问题,大小写问题.文字遗朱
+图像问题 .乱码显示问题等。这些有表格设定所产生的问题:也有未考虑翻译后的文字扩展而
+产生的设计问题。测试人员应及时指出这些错误,让开发人员尽快修改。
+测试本地化软件的时候,其配置和兼容性也是必须考虑的问题。配置性包括键盘布局设
+计、打印机配置等。软件可能会用到的任何外设都要在平台配置和兼容性测试的等价区间中
+考虑。兼容性包括与硬件的兼容性.与上一版本的数据兼容及与其他本地化软件的兼容性等。
+软件本地化同时也涉及数据库的改动,比如由于文本的 maxlen 属性只限制输入字符而
+非字节长度或非 ASCII 码 ,特别是多字节字符解析成 NCR 形式(忆# dddd;) ,导致输入的字

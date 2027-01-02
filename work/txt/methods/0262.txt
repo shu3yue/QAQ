@@ -1,0 +1,45 @@
+第8章，软件本地化测试
+Program = Programma
+programs = Programma's
+file = bestand
+files = bestanden
+在做本地化测试的时候,特别要注意这些地方是否被充分地考虑并做了适当的修改。
+PHP 语言从PHP5 版本开始更好地支持国际化和本地化的需要。例如,定义了一个
+locale 类,覆盖了语言.区域\.姓名等; 定义了一个 DateTimeZone 类来处理全球主要国家
+的时区。可以在 hp. ini文件中设定区域和时区,即 date. timezone 设置为特定时区(如
+Etc/GMT-8 或 Asia/Beijing) ,也可以在PHP 程序里用 date_default_timezone_set()设置。
+使用 setlocale(string category ，string locale ) .locale_set_default(string $zazze)、
+date_default_timezone_set()设置本地化环境。然后使用如 money_format() number_
+format()和 strftime()以及localeconv()等函数,就能获得货币、数字、时间等格式化的数
+据。例如，
+<?php
+date_default_timezone_set('"Europe/Helsinki');
+Setlocale(LC_RLL，'nl_NL')
+echo strftime("先有 $%e 委B 和YY"，mktime(0，0，0，12，22，1978) )
+?>
+{
+V/x* Methods */
+static string acceptFromHttp ( string $ heaaer )
+static string composeLocale ( array $ subtags )
+static bool filterMatches ( string $ langtag ，string $ locale )
+static array gethllVariants ( string $ locale )
+static string getDefault ( void )
+static string getDisplaVyLanguage ( string 5$ locale [，string $ in_locale ] )
+static string getDisplayName ( string $ Jocale [，string $S inp_locale ] )
+static string getDisplayRegion ( string 5$ locale [，string $ in_locale ] )
+static string getDisplaVyScript ( string 5$ locale [，string Sin_locale ] )
+static string getDisplayVariant ( string $ Jocale [，string $in_ locale ] )
+static array getKeywords ( string $ locale )
+static string getPrimarVyLanguage ( string $ locale )
+static string getRegion ( string $ locale )
+static string getScript ( string $ Jocale )
+static string lookup ( array $ langtag ，string $ locale)
+static array parseLocale ( string $ locale )
+static bool setDefault ( string $ locale )
+】}
+/x Constants #* /
+const integer DateTimeZone: :AFRICAR = 1 ;
+const integer DateTimeZone: :RMERICR = 2 ;
+const integer DateTimeZone: :ANTRRCTICR = 4
+const integer DateTimeZone: :RARRCTIC = 8 ;
+const integer DateTimeZone: :RSIRA = 16 );

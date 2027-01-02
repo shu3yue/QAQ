@@ -1,0 +1,38 @@
+Google 的项目通常处于两种状态中的一种: 新的、处于快速开发中的项目和已经成型
+的、增量式发布中的项目。前者总是不断地有问题出现，后者则有大量的单元测试和容错
+性测试做保证，从而 bug 数量较少，也相对容易管理。
+
+与许多其他公司一样，统一的 dashboard 是 Googler 的一个蒙绕不去的楚想。大概每年
+都会有人尝试去实现一个可用于 Google 所有项目的、集中式的 bug 或项目 dashboard。这
+是有意义的, 哪怕是只局限于 Buganizer 数据。然而，由于每个团队对项目交付和日常健康
+状况的各种指标的重要性有不同的看法，这些努力都中途天折了。也许这个想法在那些更
+标准化的公司是可行的, 但在 Google, 那些出于善意的人们经常因为 Google 项目和工程的
+多样性而折载沉沙、倍感挫败。
+
+一个全公司范围的提交 bug 的方法是由 Google Feedback team (http:/www.google.
+cormmy/tools/feedbackyintyen/index.html，Brad Green 是 Google Feedback 的工程经理，第 4 章
+有对他的一次访谈) 启动的。终端用户能够使用 Google Feedback 提交针对某个产品的 bug。
+思路是这样的， 外部用户不必知道哪些 bug 已经被记录或是已经被修复了，我们希望更快
+更方便地从用户那里得到反馈。因此，Google 的测试人员和软件工程师们设计出了这种
+point-and-click 式的、非常简单的用户提交 bug 的方法。这个团队的工程师们尽其全力确保
+用户在提交bug 给 Google 时，可以很直观地把页面上可能包含隐私数据的部分去掉，如图
+3.25 所示。
+
+Google feedback
+Heip improve Google's products                                       0
+Er
+feedback straight to Google.                                                    5      ，
+Er  Wo
+om
+rr        人
+ww at           Highlight or black out parts ofthe page
+ Ta |                            Explainthe pmblem or make asuggestion
+人
+0 =          和
+|
+ee            Ti
+人2011 Google - Privacy Policy - Terms of Service
+
+图 3.25 ”Google Feedback 及其隐私过滤
+
+119

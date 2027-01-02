@@ -1,0 +1,49 @@
+软件测试方法和技术(第4版)
+}
+】}
+}
+environment {
+IMAGE_NRME = 'unit -testing'                  //Docker 镜像名称,一般和项目名相同
+CONTRINER_NRME = "unit- testing'
+DOCKER_ID = "your - docker -account '
+DOCKER_PRASSWORD = "Your - docker - password
+POSTMRAN_COLLECTION = '/home/local/project/pipeline/postman_collection. json'
+POSTMRAN_ENVIRONMENT = "/home/local/project/pipeline/postman_environment. json"
+}
+
+}
+
+Jenkinsfile 中的每个"stage相当于流水线任务中的一个步骤,分别完成了代码拉取.静态
+代码分析、单元测试,应用打包、创建 Docker 镜像并上传到镜像仓库.从测试服务器拉取镜像、
+启动应用的容器.执行 BVT 等一系列步骤。前 5 个步骤是在 Jenkins 的 master 节点,也就是
+Jenkins 服务器上执行的,之后的步骤是在 Jenkins 的节点“test001”上面执行的。
+
+由于 Jenkins 支持在流水线中使用 Docker 来构建环境(参考文档 https://www. jenkins.
+io/zh/doc/book/pipeline/docker/) ,因此在执行 BVT 测试的机器上,不需要提前安装
+Docker Newman 等软件工具 ,流水线在执行过程中会执行下列两个步骤的操作 。
+
+(1) 使用 Docker 拉取被测试应用的镜像并启动容器。
+
+(2) 使用 Docker 拉取 Postman/Newman 镜像 ,并启动一个容器运行 Newman,随后就可
+以通过 Newman 执行BVT 了。
+
+在这个持续集成流水线中 ,充分利用了 Docker 来安装需要的软件,被测试应用的部署和
+运行也通过 Docker来完成,实现了应用程序的容器化。同时,Jenkinsfile .Dockerfile 和被测
+试应用的代码一起提交到代码仓库进行管理,在运行流水线任务时,会检出(Checkout)代码
+仓库中的代码到本地,包括这两个文件,体现了前面所讲的基础设施即代码。
+
+在这个流水线任务中,任何一个步骤的失败都会导致整个流水线任务的停止并返回失败
+的结果。而整个流水线任务的成功执行,标志着这个版本的软件应用通过了持续集成,可以在
+测试环境中进一步通过 Jenkins 流水线发起系统级别的自动化测试,然后部署到生产环境中 ，
+形成一套完整的 CIVCD 流水线。测试环境和生产环境如果是一个由 Kubernetes 管理的集
+群,Jenkins 流水线也支持把软件应用及其依赖的运行环境部署到 Kubernetes 集群中。关于
+Jenkins 的使用可以参考其官方文档 https://www.jenkins. io/zh/doc/book/ 。
+
+本章提供了测试基础设施搭建的方法和技术 ,并论述了测试基础设施对于软件开发.测试
+和和运维的重要性 ,介绍了测试基础设施的各项要素,包括 IT 基础架构.软件资源和数据资源。
+
+基于云计算技术搭建 IT 基础架构可以极大地提高资源的利用率并降低各种软硬件资源
+获取的成本 ,提高了测试基础设施应对业务需求变化的能力和灵活性。
+
+虚拟化技术在测试基础设施的搭建中应用越来越广泛,包括虚拟机技术、容器技术以及服
+务虚拟化技术。

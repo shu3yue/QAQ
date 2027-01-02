@@ -1,0 +1,49 @@
+软件测试方法和技术(第4版)
+
+示例代码:
+
+device = UiDevice. getInstance(getInstrumentation( ) ) ;
+
+device. pressHome( ) ;
+
+// Bring up the default launcher by searching for a UI component
+
+// that matches the content description for the launcher button.
+
+UiobJjectal1AppsButton = device
+.findObject(newUiSelector().description("Rpps" ) ) ;
+
+// Perform a click on the button to load the launcher.
+
+al1aAppsButton. clickandWaitForNewWindow( )
+
+可以通过下列命令来执行 UIAutomator,更多内容可参考 https://developer. android.
+comytraining/testing/uirautomator。
+
+adb shell uiautomatorruntest < jar> -cc<test_class_or_method > [options ]
+
+MonkeyRunner 不同于 Monkey(基于 adb 命令实现的测试工具) ,而是基于 Python 脚本
+实现复杂测试用例的、跨多个设备或模拟器的 UI 测试工具包。它通过坐标.控件 ID 来操作
+应用的 UI 元素,可以模拟击键或轻触事件提供输入值 ,截取测试执行的 UI 界面,进行图像比
+较分析来发现问题。所以,MonkeyRunner 能对 Android 应用运行完全自动化的测试,并能基
+于 MonkeyRunner 工具包开发一整套自己的移动应用自动化系统。MonkeyRunner 采用客户
+端/服务器(C/S)架构 ,通过 Jython 来解释 Python 脚本 ,然后将解析后的命令发送到 Android
+设备上以执行测试,如图 6-16 所示。其中 :
+
+[ET [aa
+1                      1
+1                      |
+Application          ion TestR                 Test
+package            nstrumentation Jest Runner          package
+dad1oid Procesy                               一
+
+(1) Instrumentation Test Runner 是针对被测 App 而运行测试脚本的执行髓。
+
+(2) Test tools 是指与 EclipseIDE 集成的.构建测试的 SDK tools。
+
+(3) MonkeyRunner 提供 API开发测试脚本,以便能在 Android 代码之外控制设备。
+
+(4) Test package 被组织在测试项目中,遵守命名空间,如被测的 Java 包是 com.
+mydomain. myapp ,那么测试包就是 com. mydomain. myapp. test。
+
+Android Test Case(测试用例)类图如网 6-17 所示 。

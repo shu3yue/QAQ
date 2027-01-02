@@ -1,0 +1,58 @@
+软件测试方法和技术(第4版)
+
+CheckStyleChttps://checkstyle. sourceforge. io ) 是 Java 代码风格检查工具。CheckStyle
+能够根据代码规范自动地检查代码的风格 ,能够检查的主要内容包括以下几个方面。
+
+(1) 注解
+
+(2) 代码块;
+
+(3) 类设计，
+
+(4) 编码问题;
+
+(5) 文件头;
+
+(6) Import 语句;
+
+(7) Javadoc 注释;
+
+(8) 复杂度;
+
+(9) 混合检查;
+
+(10) 修饰符;
+
+(11) 命名约定;
+
+(12) 正则表达式;
+
+(13) 体积大小;
+
+(14) 空白字符。
+
+CheckStyle 也支持在开发环境中运行,可以在 IntelliJj IDEA 中选择安装 CheckStyle-
+IDEA 捅件并对其进行配置。CheckStyle 插件默认支持 Oracle 和 Google 等的代码规范 ,用户
+也可以添加自定义的代码规范。
+
+表 5-2 将三个静态分析工具 FindBugs、PMD .CheckStyle 进行了比较,以便进一步了解它
+们各自的特点。
+
+Eapaas            人   bytecode 中的 Bug Patterns， 如 code 性能 \NullPoint 空
+
+(检查.clasw)           bytecodeC class 文件)   指针检 查、没有 合理关闭 资源.字符串相同判断错
+
+中的济在 Bug        (一一 ,而不是 equals)等
+室 try/catchyfinally/switch 语句块;
+PMD                   检查 Java 源文件中的   人 人 ,大数和 Pet 方汪
+(和查六文作》 。。 | 和在四              过于复杂的表达式,如不必要的话语名等;
+复杂类
+
+CheckStyle                      命名规范;
+
+(检查源文件，       检查 Java 源文件是否   多余没用的 Jmports;
+
+主要关注格式)       与代码规范相符         Size 度量,如过长的方法;
+
+缺少必要的空格;
+重复代码

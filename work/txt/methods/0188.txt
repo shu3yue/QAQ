@@ -1,0 +1,49 @@
+第6章 ”系统测试
+获绝大部分的 Bug。Espresso 借助虚拟机(VM)加速机制,有助于更彻底地实现 Android App
+的测试。
+昌且@                                                                                              ULAutomator Viewer
+全里轿旦
+四 A           AAAw -= 10126974
+                                            Y(O) RelativeLayout [11,826]l529,925|
+(O) Imageview [36,854][77,896]
+、                    详情                 久地图                                           (1) TextView:行驶902米后左转,进入虎坊路 [89,859][417,892]
+人) Imageview [15,922]1525,923]
+189旬64人时              和                            (@) RelativeLayout [435,828]1525,923]
+本          人                    (8) RelativeLayout [0.925][540,1024]
+24时出行才               》                       (oO) Imageview [36,953][77,995]
+(ft) TextView:行驶658米后左转,进入北纬路 [89,958][417,991]
+Da                                             (Be) RelativeLayout [435,927][525,1022]
+闻市                                         (0) LinearLayout [0,119][540,12]
+(2) LinearLayout [0,891][540,960]
+人由本广和必                                          Y(O) LinearLayout [8,891][269,960|
+(OO) Imageview [97,910][127,940]
+名ekaasayrm             站                (1) Textview:收藏 [132,909][180,942]
+侧                                      etail
+index                        0
+7 行了815米后前方转守进入          text
+煤市街                            class                        android.widget.RelativeLayout
+r  行下公里后在转进和珠市口            rn                 com.baidu.BaiduMap
+本和                            checkable                    false
+checked                     false
+行台902米后左转进入虎坊路            clickable                     false
+RE
+了                                      focusable                    false
+|                                   | focused                      false
+-一一一scrolable       false
+Android SDK 提供了创建手机模拟器的工具AVD Manager,在 Android Studio 界面中单
+击“More Actions”进入 AVD Manager 界面,如图 6-15 所示,创建并启动一个 Android 模
+拟器。
+清楚了 Android UI 元素识别 ,就可以进一步讨论如何使用相应的测试工具进行 UI 的自
+动化测试。下面介绍常用的测试工具 Espresso、UI Automator、MonkeyRunner。
+Espresso(Chttps://developer. android. comytraining/testing/espresso) 是 Google 开源的
+一套面向 Android 移动应用的自动化测试框架,之前依赖 Android 的 Testing Support
+Library 支撑,现在迁移到 AndroidX 中,它属于 Android Jetpack 库 (https://developer.
+android. comyVjetpack) 。
+Espresso 可以写出更美观的自动化测试脚本 ,可充分利用被测 App 所实现的程序代码，
+而且能够实现 UI 线程同步,这是因为 Espresso 会等待当前进程的消息队列中的 UI事件 ,并
+量等待其中的 AsyncTask 结束才会执行下一个测试,这样就解决了过去使用 Instrumentation
+API 进行 UI 自动化测试所带来的并发问题,能够改进测试的可靠性。Espresso 的组件主要
+有以下 4 部分。
+(1) Espresso: 用于通过 onView() 和 onData()与视图交互的入口点。此外,还公开不一
+定与任何视图相关联的 API,如 pressBack() 。
+(2) ViewMatchers: 实现 Matcher <? super View >接口的对象的集合,可以将其中一个

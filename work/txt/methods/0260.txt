@@ -1,0 +1,43 @@
+第8章，软件本地化测试
+$ LongDateString = date( $ strFormat，$ UnixTime)
+if (strstr(strtolower( $ glbRegion[ $ RegionID][LONGDRTEFORMRAT] )，"www") )
+S$ LongDateString = str_replace(date("1"，$ UnixTime)，$S RRR_FULLWEEKDRAY [ date("w"，
+$ UnixTime) ] ，
+$ LongDateString)                                          //获得星期显示字符串
+ji (strstr(strtolower( $ glbRegion[ $ RegionID][LONGDRTEFORMRAT] ) ， "mmm" ) )
+S$ LongDateString = str replace (date( "FE"，$ UnixTime )，RRR_FEULLMONTH [ date("n"，
+$ UnixTime) - ] ，
+S$ LongDateString) ;                                        //获得日期显示字符串
+return $ LongDateString7
+】}
+美国以外的很多国家使用公制度量系统,因此,国际化的软件必须能够解决公制度量单位
+的问题。度量衡的单位在工程和科学软件中尤为敏感,如果在转换的过程中出现错误,后果将
+不堪设想。所以在转换英式度量单位制和公制度量单位时,要倍加小心。这更是本地化测试
+所不容忽略的问题。
+英文排序和索引习惯上按照字母的顺序来编排,但是对于一些非字母文字的国家,如亚洲
+很多国家来说,这种方法就不适用了,如汉字就有按拼音.部首和笔画等不同的索引方法; 即
+使是使用字母文字的国家,其排序方法和英文也是有很大出和的,比如瑞典语,它的字母比英
+文字母多 3 个,在索引排序时也应加以考虑。所以,在本地化软件时,应该根据不同国家和地
+区的语言习惯分别加以考虑,在进行本地化测试的时候更应该仔细核对这些问题,如把英文软
+件本地化为瑞典版本,用来排序的有 29 个字母,在字母 A, B， C, …, X, Y, 2Z 后会增加几个
+特殊的字母一一瑞典语中的 3 个字母,即 人A.O。从代码中可以看到,它分别用了($Index=一
+(CrawUrlDecode("%% C5"))、($Index王一 (rawurldecode ("%%C4")) 和($Index =一
+Crawurldecode ("上%D6")) 来表示这几个字母 。
+if (GetLanguageIDFromUr1l(BrandName()) == 13)
+{
+主 (5$Index== (rawurldecode("s$C5")) )
+echo "<b> &Rringi;</b > &nbsp;Snbsp;Snbsp;";
+else
+Print("<R HREF = \"javascript:GethddressBYIndex(document.FormDeleteahddress，"
+". $ strSortField."， "SRring; '."')N">". Saring; "</R> Snbspi\n" )
+诗 ($Index== (rawurldecode("$C4")) )
+echo "<b> &huml;</b> &nbsp;&nbsp;&nbsp;";
+else
+print("<A HREF = \"javascript:GethddressByIndex(document.FormDeletehddress，，
+". $ strSortField." "Shuml; ."')N">". Shuml; "</RA> Snbspi\n");
+诗 ($ Index== (rawurldecode("%D6")) )
+echo "<b> &Ouml;</b> Snbsp;&nbsp;&nbsp;";
+else
+print("<R HREEF = \"javascript:GethddressByIndex(document.FormDeletehddress，，
+". $ strSortFjield."， "8&Ouml; "7)N">". SOum1; "</R> Snbspi\n")
+}

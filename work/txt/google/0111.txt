@@ -1,0 +1,42 @@
+四 第3章 测试工程师
+CGQGSle weemoeooesm
+本        Googls aitos overmiom
+一
+=         Eeem       醒       到         Re
+CRmRRCYLcHraEet          TEL            二          arem             opt
+Quick fcta
+必 angledk pogs cnestion
+ratre aoww paon la roa Goodle Sie altakes de sich cf butlen
+RonearyaiawsaaaakwisaaaspaaiNagiea人ii司机丽
+Ce oemsauaaii
+首富
+nad 和ae ad achrreras
+is 上ER GooWe ApPFs mcoort mcehves 而ast 10GB cf sorage mn Googe Sxes Googie Appe Premer andEGcatior edtocns get ar 2dGtcral SOOMB Ion osch
+8和光2一vonaorraice wm ceasem im apeeeoeauirmveacepeuiauiirn acomevnsauaaetopenaonyosnmn ie
+ae
+仙站下 an下玖交合生wp和 aa几生村吉和人和让汪汪 下全7风SG
+4图 3.2 ”欢迎来到 6oogle Sites
+色注意 |    如果你不能在几分钟内列举出特质,说明你还没有足够的理解你的产品，
+9     ee                     hh
+; 还不能有效地测试它。
+在 Google，我们使用了不少工具来记录特质，从文档到电子表格再到定制工具，例如
+由几个勤揭的工程师开发出来的Google Test Analytics (GTA )。用什么工具并不重要，重要
+的是把这些特质都记录下来，如图 3.3 所示。
+TarponBeoogls com| SOn ou
+Google test anaiytics
+EeeE
+earen   Attrlbutes                                                                           |
+时 Atnbues are waysarnareelerwould desctbe yourappelicatanvauchas Fasr orvgecuror-                                        |
+Abules in Je ACC model allow you g map Capablie5 io business reGuiremerts ic人                                             |
+二
+这        LTPeas porned册区三护二各3 0 抱W[生起0peraEon                                                        |
+En                                                                             |
+Dats Fitem       站The dests prod 抽总灿仙ie et训vi生二teralth3l                                              |
+本                                          |
+| 和 必有bathoa     由                                         |
+| nonnmma
+[Eap
+|                                      了
+@2011 Google
+^图 3.3 GTA 中记录的 6oogle Sites 的特质
+84

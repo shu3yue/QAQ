@@ -1,0 +1,73 @@
+软件测试方法和技术(第4版)
+
+-A auth-username:password: 向服务器提供基本认证信息。用户名和密码之间由一
+个":?隔开,并将被以 Base64 编码形式发送。无论服务器是否需要(即是否发送了 401 认
+证需求代码) ,此字符串都会被发送。
+
+-c concurrency: 一次产生的请求个数。默认是一次一个。
+
+-C cookie-name一value
+
+-I :执行HEAD 请求,而不是GET 。
+
+-kk :启用 KeepAlive 功能,即在一个 HTTP 会话中执行多个请求。默认不启用
+KeepAlive 功能。
+
+-p POST-file: 包含7 POST 数据的文件。
+
+更多的参数见:
+
+http://httpd. apache. org/docs/2. 0/programsy/ab. html
+
+http://www. phpchina. com/manual/apache/programs/ab. html
+
+示例: ab-n 30-c 10 http://www. ussite. com/ ,即发送 30 个请求,每次发送 10 个并发
+请求,测试该国外 Web 站点 ussite. com 性能如何。
+
+This is ApacheBench，Version 2.3 <$ Revision: 655654 $>
+
+Copyright 1996 Rdam Twiss，Zeus Technology Ltd，http://www. zeustech. net/
+
+Licensed to The Mpache Software Foundation，http://www.apache. org/
+
+Benchmarking www.ussite. com (be patient)..…. .done
+
+Server Software:                                 gws
+
+Server Hostname:                           WwWW，USSsSite. com
+
+Server Port:                                      80
+
+Document Path:                                   1/
+
+Document Length:                                 5958 bytes
+
+Concurrency Level :                                         10                                       //并发水平
+
+Time taken for tests :                           2.672 seconds
+
+CompJlete requests :                                            30                                          //完成的请求数
+
+Failed requests :                              24                           //失败的请求数
+
+(Connect: 0，Receive: 0，Length: 24，Exceptions: 0)
+
+Write errors :                                     0
+
+Total transferred :                                    196080 bytes                     //数据传输量
+
+HTML transferred :                                179280 bytes
+
+Requests per second:                         11.23 [#/sec] (mean)       //RPS: 每秒的数据
+
+//传输量(乔吐量)
+
+Time per request:                        890.625 [ms] (mean)        //TPR: 响应时间
+
+Time per request:                                 89. 063 [ms] (mean， across all concurrent
+
+Tequests)
+
+Transfer rate:                                     71.67 [Kbytes/sec] received //传输速率
+
+Connection Times (ms)                                       //连接时间,分为最小值,.平均值.瞬时值.最大值

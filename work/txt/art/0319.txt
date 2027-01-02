@@ -1,0 +1,14 @@
+pubilic class check4Prime |
+
+public static void main (String [] args)
+
+public void checkArgs(String [] args) throws Exception
+
+pubiic booljean primeCheck (int num)
+
+简单地说，根据Java程序的定义，main 〈《) 过程提供了应用程序
+
+的入口点。checkArgs () 方法判断输入值np是个正数，0<n<1000。
+primeCheck () 过程对照一个已计算出的素数列表来检查输入值。我
+们采用Eratosthenes筛选法来快速计算素数。由于涉及的素数数量比较
+小，此方法是可以接受的。

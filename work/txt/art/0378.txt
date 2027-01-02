@@ -1,0 +1,16 @@
+”源代码
+1/check4primeTest .java
+/1/Imports
+import junit.framework.*;
+public c1asS Check4pPrimeTest extends TestCasel
+/1/Initialize a class to work with .
+private check4prime check4prime = new Check4Primet );
+/71constructor
+pub1ic check4PrimeTest (String name) {
+Super(name ) ;
+}
+/1/Main entry point
+public static void main(String[] args) {
+System.out .println("Starting test.,,，);
+junit.textui.TestRunner.run(Ssuite());
+System.out .println("Test finished..);

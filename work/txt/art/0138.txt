@@ -1,0 +1,61 @@
+1之    DISPLRAY FF-8000                         {(92)
+
+13    DISPLRAY FFPE.7001                        32)
+
+14    DISPLRAY 8000-END                        (32)
+
+15    DISPLRAY 8000-8001                       (932)
+
+16    DISBPLAY ARA-A9                            (93)
+
+于    DISPLRAY 7000.0                           人全六
+
+18    DISBLRAY 7PFF9-END                        (94，97)}
+
+19    DISPLRAY 工                                (9&7 3了)
+
+20    DISPLRAY 21-29                           (94， 97)
+
+21    DISPLRAY 4021 .六                          (94，37}
+
+22    DISPLRAY -END                            {(94，96)
+
+23    DISBPLRAY                                 (94，96)
+
+24    DISPLRAY -了                              (94，96)
+
+信人    DISPLRAY  .卫                              {(94，96)
+
+26    DISBPLAY 7FEF8-END                        (94，96)
+
+27    DISPLRAY 6000                            (94，96)
+
+28    DISPLRAY 有OO-RA4                           (94，96)
+
+29    DISPLRAY 20.8                            (94，96)
+
+30    DISPLRAY 7001-~-END                        《95， 37+
+
+31    DISPLRAY 5-15                             (395，7]
+
+32W   DISPLRAY 4FEF.100                        从 人-二
+
+33    DISPLRAY -END                            《SS 翅6j
+
+34    DISPLRAY -20                             (95，96)}
+
+35S    DISBPLRAY ,1                             (95，96)
+
+36    DISPLRAY 7000-END                        (95，96)
+
+37    DISPLRY 4-I4                            (95，96)
+
+38    DISPLRAY 500.11                          (957 936)
+
+十竹         主           一|人料_    丹  Z一
+
+注意，在大多数情况下，如果对同样一组原因执行两个或更多的
+sm中、上       、    sdHH、中上、上       六万   AN                一       N    <
+测试用例，为改进测试用例的效率，这些原因应取不同的值。还应注
+把一           一 一  人 |            呈> AN    一]  人已
+意到，由于受到实际存储空间的限制，第22号测试用例是不能实现的

@@ -1,0 +1,39 @@
+软件测试方法和技术(第4版)
+
+具体内容可以参考 https://docs. opencv. org/3. 4/d9V/df8/tutorial_root. html。
+
+基于图像识别的自动化测试工具比较多,有开源的,也有商用的,还有许多公司自研的,比
+较著名的开源工具有 SikuliX、Airtest(人参见 9. 5. 3 节)以及商用工具 Applitool`Eggplant 等。
+这里以 Sikulix 为例介绍这类开源工具。
+
+SikuliX 始于 2009 年,属于麻省理工学院用户界面设计小组的一个开源研究项目,直到
+2012 年由 RaiMan 接管开发和支持并将其命名为 SikuliX。SikuliX 使用 OpenCYV 提供的图像
+识别功能来识别 GUI组件 ,实现屏幕上定位图像元素,基于鼠标和键盘来与标识的 GUI 元素
+进行交互 ,并带有基本文本识别(OCR) ,可用于在图像中搜索文本,从而帮助开发人员较好地
+完成基于 UI 交互的测试工作。由于采用 Java 开发,它可以运行于 Windows、MacOS 或 Linux
+等平台上 ,并支持多种脚本语言,如 Python 2.7(由 Jython 支持)、Ruby 1.9 和 2.0(由JRuby 支
+持) JavaScript(由 Java 脚本引擎支持)等。SikuliX IDE 及其脚本运行示例如图 14-9 所示 。
+
+本|    NE         多
+屏幕截图 。 插入图片 ”Region 。 Location ”Offset 。 Show 。 Showin        运行 。。 逐步运行
+7 f.findALL(img) # find alLtL matches
+9 # these return an Iterator of matches
+10 resutt = findALL( 国 )
+11| resutt.hasNext() # True or Faltse
+12 | resutt.next() # the next match or nuLUVNone if no more match
+1
+四 # these return a List of matches
+15 | resutt = findALLList( ) # equivatent to findALL()
+16 resutt = getALL( ) # shortcut for findALLList()
+@17 resutt = findALLBYyRow() # sorted atong rows _
+[error] TypeError ( findALUByRow(): expected 1 args; got 9 )
+[error] 一 Traceback -一 error Source first
+Line: modute ( function ) statement
+17: main ( <modute> )    resultt = findALUByRow() # sorted atLong rows
+[error] 一 Traceback -一 end 一一一一一一
+SikutixIDE-2.9.4                                             Uythomn) |R: 171C:1
+
+对于 UI 自动化测试来说,接口测试确实具备更大的优势,基本能实现百分之百的自动化
+测试 ,而且随着 SOA 架构 .微服务架构的流行 ,面向接口的实现越来越多,也就意味着大量的
+单元测试.系统测试都可以借助接口测试来实现,所以做好接口测试的自动化成了许多团队的
+当务之急。

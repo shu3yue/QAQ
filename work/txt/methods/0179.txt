@@ -1,0 +1,27 @@
+软件测试方法和技术(第4版)
+PyCharm 这样的集成开发环境,在 preferences 中设置 project interpreter ,选择 python 的安装路径。
+(5) 如需使用 Selenium IDE 录制测试用例,则在 Selenium 官网下载 Selenium IDE 的压
+缩包,解压缩后直接拖搜到 Chrom 浏览器上的“扩展程序?界面中,即可完成安装,如图 6-6 所
+示。单击图中右上角的扩展程序图标 ,即可启动 Selenium IDE。
+入 扩展尼序              x 十                                                      vv - 0 x
+所     C 和 Chrome | chromeV/extensions                                               失 女 | *] 吉
+三 扩展程序                                                                       QH @
+加载已解庄的扩展程序     打包扩展程序      更新
+saleniumiDE 3172
+怒,  Selenium Record and Playback tool for ease of
+getting acquainted with Selenium WebDriver
+ID: fehckeiniccdncppelegpoepdefnhmdk
+查看视图 区及页
+详情     移除     错训           c  @
+在 UI 自动化测试中 ,通常的操作步骤如下 。
+(1) 定位网页上的页面元素,并获取元素对象。
+(2) 对元素对象执行单击、 双击、移动或输入值等操作 。
+基于 UI 进行自动化测试 ,首先应该能识别 UI 元素,将获取到的元素信息用于编写自动
+化测试脚本。在浏览器中识别元素信息可以借助浏览器自带的开发者工具。单击 F12 键打
+开浏览器开发者工具,进入元素”页面。随后 ,在浏览器界面中选中要识别的元素 ,右键单击
+“检查”按钮,这时该元素的信息就显示在元素”界面中。如图 6-7 所示 ,在 Microsoft Bing 主
+页定位到 Q 按钮的 class 为“search icon tooltip”,id 为”search_icon”。这些元素信息会用在测
+试脚本的元素识别和定位中。
+CD区                                            CR
+可              RE
+@ bwrooo ov rwnbo n ce 有 ER       。

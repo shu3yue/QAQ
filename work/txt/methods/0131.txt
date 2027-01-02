@@ -1,0 +1,65 @@
+和人-沿||:         、
+软件测试方法和技术(第4版)
+一人TCDTTTTTT Fiterhles Pugnsand misc Setings ， Detectorconfguration |
+Minimum rank to report:        一一0-一
+(1 is most severe, 20 is least)                                    Minimum confidence to report Medium        了
+15 (Of Concern)
+Reported (visible) bug categories                                 Mark bugs with …. rank as:
+口 Malicious code vulnerability                          Scariest
+回pedoy oode            Er
+Bad practice
+半             Taoang
+回 corectness
+回 Internarionalization                               ofconeem
+回 performance
+回 secury
+回 Munithreaded correctness
+癌 Experimental
+导* PE
+(3) 不良实践;
+(4) 正确性;
+(5) 国际化问题;
+4名|
+(6) 性能;
+寡公
+(7) 安全性;
+《8) 多线程问题;
+站|] 旦
+(9) 经验性的问题。
+、上人       小、人| 日 丰/                  、\上上       人                                                    -            。         7、
+如果要了解上述各类问题的具体描述,可参见“探测器配置(Detector configuration)”选
+项卡,如图 5-2 所示。
+Reporter Configuration Filter files Plugins and misc. Settings 了居"47 TEL
+Disabled detectors will not participate in FindBugs analysis.
+Grayed out' detectors will run, however they will not report any results to the UL.
+口 Show hidden detectors
+Je oo
+AppendingToAnObjectOutputstream        ID              但st           FindBugs           Correctness
+加 AtomicityProblem                           AT            人st          FindBugs           Multithreaded correctness
+口 BadAppletConstructor                        BAC            人St           FindBugs           Correctness
+回 BadResulrSetAccess                     SQL         人fast        FindBugs         Correctness
+回 BadsyntaxForRegularExpression         RE         人ast        FindBugs        Correctness
+加 BaduseoOfRerurnvalue                         RV             但St           FindBugs           Dodgy code
+回 BadlyoverriddenAdaprer                 BOA         人st         FindBugs         Correctness
+加 BooleanReturnNull                       NP           人ast         FindBugs         Bad practice
+口 CallTounsupportedMethod               Dm          人ast         FindBugs         Dodgy code
+[] CheckExpectedWarnings                     FB             fast           FindBugs           Correctness
+加 checkimmutableAnnoration              JCIP          得st         FindBugs         Bad practice
+加 checkRelaxingNullnessAnnotation          NP             人ast           FindBugs           Dodgy code
+回 checkTypeQualifiers                    TQ          slow        FindBugs         CorrectnesslDodgy codel
+加 Comparatorldiom                        Se           人ast         FindBugs         Bad practice
+回 Confusedinheritance                              CI                全St             FindBugs             Dodgy code
+加 ConfusionBgetweeninheritedAndOuterMe .IIA          moderate “FindBugs        Dodgy code
+加 crosssitescripting                             HRSIPTIXSS ”人ast           FindBugs           Security
+加 DefaukEncodingDerector                  Dm           全St          FindBugs          Internationalizartion
+回 DolnsideDopPrivileged                         DP             fast           FindBugs           Malicious code vulnerability
+加 DonrCatchlllegalMonitorStateException 。 IMSE       人ast       FindBugs        Bad practice
+回 DontlgnoreResultOfPutifAbsent           RV           fast         FindBugs         Multithreaded correctness
+加 DontuseEnum                          Nm          人ast         FindBugs         Bad practice
+Dertector details
+edu-Umd-CsTindbugs.GetecLCIoneldiom
+This detector looks for violations of the idioms for writing cloneable classes.
+Reported patterns:
+CN_IDIOM (CN, BAD_PRACTICB): Class implements Cloneable but does not define or use clone method
+CN_IDIOM_NO_SUPER_CALL (CN, BAD_PRACTICE): clone method does not call super.clone0
+CN _IMPLEMENTS CLONE BUT NOT_ CLONEABLE (CN, BAD PRACTICE): Class defines clone0 but doesn't imolement

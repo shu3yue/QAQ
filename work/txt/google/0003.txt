@@ -1,0 +1,37 @@
+图书在版编目(C I P ) 数据
+Google软件测试之道 / (美) 惠特死
+(Whittaker,丁) ，(美) 阿尔邦 (Arbon, J. ) ，(美) 卡
+罗洛 (Carollo, 本. ) 著 ; 黄利，李中杰，薛明详. -- 北
+京 : 人民邮电出版社，2013.10 (2013.11 重印)
+ISBN 978-7-115-33024-6
+TI ，@G…”工，回惠… 四阿… 图卡… 轩黄… @@李…
+@@巷… 耿，@软件一测试 GDTP311. 5
+中国版本图书馆CIP数据核字 (2013) 第209033号
+版权声明
+Authorized translation from the English language edition, entitled: Fow Google Tesks So1fiware, 9780321803023 by James
+Whittaker, Jason Arbon, Je任Carollo, published by Pearson Education, Inc., copyright @ 2012. Pearson Education,Inc.
+All rights reserved. No part of this book may be reproduced or transmitted in any form or by any means, electronic or
+mechanical, including photocopying, recording or by any information storage retrieval system，without permission ffrom
+Pearson Education, Inc.
+CHINESE SIMPLIFIED language edition published by PEARSON EDUCATION ASIA LTD. and POSTS & TELECOM
+PRESS Copyright @ 2013.
+本书中文简体字版由 Pearson Education Asia Ltd.授权人民邮电出版社独家出版。未经出版者书面许可，不得以任
+何方式复制或抄袭本书内容。
+本书封面贴有 Pearson Education 〈培生教育出版集团) 激光防伪标签，无标签者不得销售。
+版权所有，侵权必究。
+9 苦       [美]James Whittaker Jason Arbon Jeff Carollo
+详          黄 利 李中杰 薛 明
+责任编辑 张 涛
+责任印制程彦红“”焦志炜
+4 人民邮电出版社出版发行 ”北京市丰台区成寿寺路 11 号
+邮编 “100164 电子邮件 315@ptpress.com.cn
+网址 ”http:/Wwww.ptpress.com.,cn
+北京曾正大印刷有限公司印刷
+多 开本: 800x1000 LU16
+印张: 18
+字数: 335 千字             2013年10月第 1版
+印数: 4001 -7 000           2013 年 11 月北京第 2次印刷
+著作权合同登记号”疼字: 01-2012-8860 号
+定价; 59.00 元
+读者服务热线: [010181055410 ”印装质量热线: |010181055316
+反盗版热线: {010181055315

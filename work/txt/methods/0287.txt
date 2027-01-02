@@ -1,0 +1,50 @@
+软件测试方法和技术(第4版)
+Feature: Test User API
+Background :
+# Url 'http://api.example.com'"
+Scenario: Get all users
+Given path '/api/users/'                             //发送请求获取所有用户信息
+When method GET
+Then status 200                                            //验证接口返回 200 状态码
+BRnd match response.msg == "查询列表成功"         //验证响应信息中包含"查询列表成功"
+Rnd match response. data[1].name == "Susan"       //验证响应信息中包含正确的用户名
+Scenario Outline: Rhdd multiple users
+Given path '/api/users/
+Mnd request { id:< id>，name: '<name>' age:<age>} //支持数据驱动的测试脚本,请求批量
+//创建用户
+When method POST
+Then status 200
+Rnd match response.msge == "新增成功"
+Examples :
+| id     | name     | age |
+| 1235     | Nancy       | 23 |
+| 1236     | Susan       | 26 |
+| 1237      | Sherry      | 28 |
+Scenario: Update an user
+Given path '/api/users/1234'
+and request {id:1234,name:'Lily'，age:56}
+When method PUT
+Then status 200
+Rnd match response.msg == "更新成功"
+Scenario: Delete an user
+Given path '/api/users/1233
+When method DELETE
+Then status 200
+Rnd match response.msg == "删除成功"
+
+上面是一个单接口测试的例子 ,在实际的测试中 ,一个业务场景往往是由多个接口的串行
+调用完成的。并且 ,一个业务操作会触发后端一系列 API 的级联调用 ,而后一个 API 需要使
+用前一个 API 返回结果中的某些信息才能进行测试。例如,在以下这段代码中,第二个 API
+的调用地址就是第一个 API 返回结果中的 ID 信息。
+
+Scenario: create and retrieve a cat
+
+Givenur1“http://myhost. com/v1Vcats
+
+Rnd request { name: “Billie'}                  //请求获取用户 name 为"Billie"的用户信息
+
+When method post
+
+Then status 201
+
+Rnd match response == {id:“#notnul1“，name: “Billie“}            //验证响应信息中的 id 和 name

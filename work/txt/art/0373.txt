@@ -1,0 +1,13 @@
+口 一      口
+附录A 极限编程示例程太
+1. check4Prime.java
+编译:
+&>》 javac check4Prime.java
+运行:
+&> java -cp check4pPrime 5
+Yippeee... 5 is a prime number!
+&> java -cp check4prime 10
+Bummer....， 10 is NOT a prime numberl
+&> java -cp Check4Prime A
+Usage: Check4pPrime Xx
+-- Where 0《=x<=1000

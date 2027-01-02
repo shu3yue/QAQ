@@ -1,0 +1,48 @@
+软件测试方法和技术(第4版)
+注册,当注册完毕以后 ,应该从 Web 服务器上返回注册成功的消息。
+
+自动化测试是软件测试的大势所趋 ,而且也只有开展了自动化测试,软件测试才更容易体
+现其技术含量.测试工作的趣味性。根据自动化测试策略的金字塔模型 ,更应该开展基于接口
+的自动化测试,因为接口自动化在执行过程中比 UI 自动化测试更加稳定,执行时间更短,因
+此投入产出比更高。为此要尽量减少基于 UI 的自动化测试,但有时还不得不开展基于 UfI 的
+自动化测试,因为基于 UI 的自动化测试更直观,容易得到用户和第三方的认可。
+
+支持面向接口的功能测试的工具有很多,常用的开源工具包括 Postman、SoapUI、
+JMeter、REST Assured、Karate 等。
+
+(1) Postman 不仅是接口测试工具,而且是一个用于构建、测斌.设计、修改和记录 API 的
+API平台。
+
+(2) JMeter 一般被认为是性能测试工具,但可以应用于面向接口的功能测试,支持 Web
+Services 接口测试。
+
+(3) SoapUI是专业面向接口的测试工具,支持 SOAP、Restful 等不同风格的接口测试。
+
+(4) REST Assured 是为了简化基于 REST 服务的测试而建立的 Java 领域特定语言
+(DSL) ,支持POST .GET、 PUT、DELETE、OPTIONS、PATCH HEAD 等各种方式的请求，
+并能对这些请求的响应进行验证。类似JUnit 框架,可以在测试代码中增加@before .@after、
+@test来完成测试的前置条件的设置.后置条件的设置和测试的执行,可以通过 given().
+param 增加人参数,还可以通过 given(). cookie .given(). header given(). contentType 等设置
+HTTP 的 cookie header 和类型。此外,可以使用JSON schema 进行验证 ,以大大减少测试用
+例和代码的数量。
+
+(5) Karate 是一个遵循 Cucumber 编程风格的接口自动化测试框架,支持纯文本风格的
+测试脚本 ,在本书 9. 4. 1 节提供了比较详细的介绍 。
+
+这里以 Postman 为例 ,详细介绍如何进行基于接口的自动化测试。
+
+Postman 通过模拟客户端向 API 服务器发送请求,服务器接收并处理请求,然后返回一
+个响应给 Postman。Postman 收到响应并将其显示在界面中的响应栏里。Postman 提供一个
+简单的图形用户界面,能够很方便地生成对接口发起调用的各种类型的 HTTP 请求,如
+GET、POST、PUT、PATCH。
+
+用户可以在请求中的 Tests 界面添加 JavaScript 测试代码。SNIPPETS 菜单用于快速添
+加如下常用的测试代码。
+
+(1) 获取环境变量 :
+
+pm. environment.      ("variable _ key" ) ;
+
+(2) 设置环境变量，
+
+pm. environment. set("variable key"，"variable_ value") ;

@@ -1,0 +1,41 @@
+软件测试方法和技术(第4版)
+
+采用机械臂的自动化测试通常由三部分组成: 机械臂、高速摄像机和控制系统。控制系
+统通过摄像机获取图像 ,通过图像分析算法识别被测设备上的组件,向机械臂发送指令 ,模拟
+用户在手机屏幕上的操作实现自动化测试。这种测试方式完全模拟了用户对移动设备的操
+作,并且屏蔽了被测设备系统的差异性,适用于各种不同的操作系统,如 Android\iOS、RTOS
+等。同时,这种方案能很好地支持多设备交互的端到端功能测试,以及手机 APP 的性能测试
+和用户体验测试。
+
+采用纯软件方式的自动化测试框架和工具有很多,如 Appium、Robotium Calabash 、
+Airtest 等。这类测试工具首先需要建立和移动设备中的应用系统的连接,针对 Android 系
+统,工具和被测设备之间通过 ADB 建立连接。ADB(CAndroid Debug Bridge,安卓调试桥)是
+由 Android SDK 自带的工具,是一个客户端-服务器程序,巾三部分进程组成,分别是
+ADBClient\ADBServer、 ADBD,如图 9-9 所示。
+
+(1) ADBClient 运行在 PC 端,用于从 Shell 或脚本中运行 ADB 命令 ,向 ADBServer 发送
+服务请求。
+
+(2) ADBServer 是运行在 PC 端的后台进程,用于检测设备的连接和断开,负责将
+ADBClient 发送的请求通过 USB 或 TCP 的方式发送到对应设备上的 ADBD。
+
+(3) ADBD 是运行于模拟器或 Android 设备的后台守护进程。
+
+ADBServer 和手机上的 ADBD 和守护进程是通过 Socket 进行通信的,而 Socket 又分为基
+于 USB 通信协议和 TCP 通信协议,也就是说,用户既可以通过 USB 线直接将 PC 和手机连
+接起来 :也可以通过无线模式使用 TCP 协议来连接电脑和 Android 手机。
+
+Appium 是目前主流的自动化测试框架,支持 iDOS 和 Android 操作系统的手机上的原生
+应用、Web 应用和混合应用。Appium 继承了 Selenium 的 WebDriver, 也支持标准的
+WebDriver JSON Wire 协议。Appium 类库封装了标准 Selenium 的客户端类库 ,为用户提供
+常规的JSON Wire 协议规定的 Selenium 命令 ,并添加了与移动设备控制相关的命令,如多点
+触控手势和屏幕方向等操作 。
+
+Appium 是在手机操作系统自带的测试框架基础上实现的,在 Android 上基于
+UiAutomator,在 iOS 上基于 UIAutomation。它采用典型的 C/S(客户端/服务器)架构 ,由两
+部分组成: Appium 客户端(Appium Client)和 Appium 服务器(Appium Server) ,且都安装在
+PC 上。客户端与服务器端通过 JSON Wire 协议进行通信。
+
+Appium Client 就是测试脚本 ,将基于 JSON Wire 协议的请求,比如单击某个按钮 ,发送
+给 Appium Server。在 C/S 架构下.Appium Client 可以支持多种语言开发的测试脚本,包括
+Java、Ruby、Python JavaScript\ PHP 和C#等。

@@ -1,0 +1,74 @@
+附录 C ”有关工具和代码的博客文章
+拓已                                                                    |
+这样，工程师就能快速判定在特定的环境下复现问题的步骤，或者判断某个代码变更是否修
+复了特定的问题。
+2 rc  本
+CPP 066gIeLOHU Oriconscp idoor -19 Coogks >tttshic9japksToADGo87daoCuuO9golog&pcpltcilnropry-abhabiwn14dttbtkhn有intnzco=hptptzr=ltoq-coo 六站本2
+2                                                                         BITEDw “oo
+Google seooeaaee                       本 |              1 ae          |
+google test blog                                              aeted werrh                          和
+Search                                                                                                       |
+合 Record/Playback
+veryeiog             Googie Tpsiing Blog                        网                         |
+raoes            re人志Taa BeaiaiGuegsiwaidiianeimuejle               Rn
+capecny                                                    (六 cdr后         和合 Close Consoles
+本              Ce nipEer作par and eve me Too ou ing en                      ear
+_                     ai                                                                   re          酌 :ee
+区              Rad Armiial Googig Test      cs 2011              ER
+人
+                           ve                   sbasaoenovaianrsst
+Wi                                   How GRegkt To9拉--                       ndwxing TI9.Q0
+oa hew td bileeOeeNED Hot                                                     |
+和osaloniou non       evoueweson
+Was Wow cE          How Ceogla Tests 。            January 2011
+os          表AoE
+aceareeersoa               [ramrreeuaicnic
+at                Ts
+Rosa
+和             inkmdunipng Google JS Test- Googis Open Scuros Blog
+人 o
+多区vehar gay NO on Googleip oo
+RenereorriscoianrarehbtarhST
+VFigading fiyidog Gver.愉站可Stbipg,ocp-inu拉Yid Sking
+RowiC wouneowemeiaoeaharnareuonds -hPa
+re
+Gadosg for Blogaer- BioggeLAPIS -Gongle Code
+earpint eaLeednr 全和
+Orce yoove codpd 3 四9 biog acd ihe 53mpie padget in cu btog by gaing                                                                站
+4图 C.1 加入到 Chrome 浏览器的 BITE 扩展程序的菜单
+An
+人入名] 号ap Tawwgpogcamiericonicpc14l9t viEav-iaa-Coepginrintvbiogesh-TaMGG cvoconGqgviogapi=paschers=por shiase-1t40tbih-iahvourcrrhpaniv- ico-Con 们 攻六
+We Was oo io   ER
+Googie      Gocgletestbiog                                5                                            |
+google lest blog                                                                          evmem om
+Search                                        到“ NevwBug 一-                        |
+目
+|
+本          Ra                                   oo                                     |
+iron          etDUwaor OoagTEawdedbienan                                 到            |
+          Ra                       |
+5              oretpeseatro were可                                JS                                         |
+ou              人                                              |
+2            RS         aaeo nameeueeeeeaeor                               |
+How Gooole Taats         intaducang "Tasting on 。         3                                               |
+IN               oatoosrd Niogapot com how    ootittbeEPg biog5Pot 95 FSd                                                首
+[empervoaryoTea                 pr                         Ma enorcna car
+Ce       1和交生生 二全信和        ee
+evereescarerea               Was29eato-            人
+本            sme enn beanpoateona
+Road yaohes                                    AAA     Li    总
+5      Itoducing Gecgla JS Test- Google Open Souro Blog
+TRUETRY
+0 1 Vsan Ca 机 Tasten9aan 由DGongis Mg Goal
+esp
+CRodag JRLYoG ee 了用可时Ring oOeHOHa Yidng
+reswposmas训人eahataento nada ckE Pio
+朴ep
+Gaggas fpr Biogger - BioggerAPt -Google Code
+SEN全 的全全
+和 er和Ta Ge bone各。 al ea
+roserrreyenre meyon人ro
+4图 C.2 BITE 扩展程序的 bug 提交界面
+在 BITE 中还包含了一个录制/回放 〈(RPF) 控制台，它将用户的手工测试自动化。和
+BITE 的录制功能类似，RPF 控制台会自动生成 JavaScript 代码，在将来可用于回放操作。
+246

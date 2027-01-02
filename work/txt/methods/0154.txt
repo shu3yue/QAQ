@@ -1,0 +1,59 @@
+第5章 “单元测试与集成测试
+
+Mockito 为JUnit5 的扩展模式提供了一个实现: Mockito-junit-jupiter。开发人员可以通
+过将@ExtendWithC(MockitoExtension. class)添加到测试类并使用@Mock 注释模拟字段来
+应用扩展。代码示例如下 :
+
+@@gExtendWith(MockitoExtension.class)
+
+public class ExampleTest {
+
+人Mock
+
+private List list;
+
+@Test
+
+public void shouldDoSonething() {
+list.add(100);
+
+}
+
+}
+
+在一个 Gradle 项目中使用 Mockito 时,需要在 build. gradle 中添加 Mockito 的依赖。代
+码示例如下 :
+
+Dependencies {
+
+implementation 'org.mockito:mockito - core:3.7.7'
+
+】}
+
+单元测试用例执行结束后 ,通常还需要利用自动化工具自动统计测试覆盖率 ,通过计算单
+元测试用例对被测应用的代码覆盖率反映单元测试是否充分,为是否需要补充测试用例提供
+依据。常用的测试覆盖率统计工具包括支持 Java 语言的 JaCoCco,支持 Python 语言的
+Coverage,支持多种语言的 Coverity 等。这里以 JaCoCo 为例进行介绍 。
+
+JaCoCo 是一个开源的 Java 测试覆盖率统计工具,使用插桩的方式来记录覆盖率 ,通过在
+被测应用的代码中插入探针(probe)采集覆盖信息。JaCocCo 提供了多种维度的覆盖率计数
+器,主要包括以下几种。
+
+(1) 指令覆盖(Instructions ，COcoverage) : JaCoCo 计数的最小单元是 Java 字节码指令 ，
+指令覆盖率提供有关已执行或遗漏的代码数量的信息。
+
+(2) 分支覆盖(Branches，Clcoverage) : 度量 ii和 switch 语句的分支覆盖情况 ,计算一个
+方法中的所有判断的总分支数.已执行的和未执行的分支数量。
+
+(3) 行覆盖(Lines) : 当分配给该代码行的至少一条指令已经执行时,就认为源代码行已
+经执行了。
+
+(4) 方法覆盖率: 每个非抽象方法至少包含一条指令。当至少执行了一条指令时 ,方法
+就被认为已经执行了。
+
+(5) 类覆盖(classes) : 当一个类中至少有一个方法已执行,该类被认为已执行。
+
+JaCoCo 可以岩入 Ant 、Maven \Gradle 中 ,并提供了 EclEmma Eclipse 插件.也可以使用
+JavaAgent 技术监控 Java 程序。很多第三方的工具提供了对 JaCoco 的集成,如 Sonar、
+Jenkins 等。如图 5-12 所示 ,是在 Eclipse 中安装了 JaCocCo 插件 ,执行完单元测试用例后显示
+的指令分支.类\方法、代码行测试覆盖率报告。

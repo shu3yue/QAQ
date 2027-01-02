@@ -1,0 +1,91 @@
+软件测试方法和技术(第4版)
+
+上面的测试脚本就可以像 5. 6. 2 节介绍的那样在 IDE 环境中执行。
+
+有经验的测试人员还是习惯自己开发测试脚本,可以灵活地选择元素定位方式并利用单
+元测试框架组织和管理测试用例。这里给出一个操作稍微复杂的代码示例,大家可以体会如
+何使用多种定位方式。
+
+假定需要在一个 Web 浏览器界面上完成如下操作。
+
+(1) 打开 Chrome 浏览器;
+
+(2) 访问一个在线教育网站;
+
+(3) 在网站页面上进行登录操作;
+
+(4) 在网站主页选择并进入课程“高效敏捷测试 49 讲”页面;
+
+(5) 关闭课程页面;
+
+(6) 在主页面退出登录;
+
+(7) 关闭 Chrome 浏览器。
+
+一个实现了上述操作的 Python 测试脚本如下所示 。
+
+from Selenium import webdriver
+
+from selenium. webdriver. common.by import BY
+
+import time
+
+井 创建 Chrome 浏览器的 webdriver 对象
+
+driver = webdriver.Chrome()
+
+# 访问网页
+
+driver. get("https://kaiwu. lagou. com/")
+
+# 最大化网页
+
+driver.maximize_window()
+
+time. sleep(5)
+
+并 记录网站首页 handle
+
+homepage_handle = driver.current_window_handle
+
+站 单击页面上方的"登录"按钮
+
+driver.find element(BY.XPRATH,"//span[text() = '登录']").click()
+
+并 修改登录方式为用户名和密码登录
+
+driver. find_element(BYy.XPRTH,"//span[text() = '账户密码登录']").click()
+
+间 输入用户名和密码
+
+driver.find element(BY.CSS_SELECTOR, " input[placeholder = '请输入常用手机号/邮箱'"]"). send_keys
+
+("13912345678")
+
+driver.find element(BY.XPATH,"//input[(@type = 'password']"). send_ keVys("Passl1234")
+
+并 单击"登录"按钮
+
+driver.find element(BY.CSS_SELECTOR,". login - btn").click()
+
+time. sleep(8)
+
+间 单击已购课程开始学习
+
+element = driver.find element(By. ID, "root"). find_element(By.XPaTH,"//div[ contains (text( )，'高
+
+效敏捷测试 49 讲)]")
+
+driver. execute_script("arguments[0].click();"，element)
+
+并 跳转到新的课程页面
+
+driver. switch to. window(driver. window_ handles[ -1])
+
+并 判断课程标题是否正确
+
+assert driver.find_element(BY.CSS_SELECTOR,".name" ) .text == "高效敏捷测试 49 讲"
+
+并 关闭当前课程页面并返回网站首页
+
+driver.closel()

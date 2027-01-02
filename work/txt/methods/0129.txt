@@ -1,0 +1,62 @@
+软件测试方法和技术(第4版)
+}      (IOException ioe) {
+File0peratorException( ioe) ;
+}
+}
+}
+
+}
+
+这段代码在 finally 中最后做了关闭流操作,这是正确的并且安全的写法。如果没有
+finally 这段代码,或是把 finally 中的关闭流方法写到了 try 中或 catch 中 ,那都是很危险的,迟
+早会出问题。Java 中的“try-catch-finally”结构可以这样理解:
+
+(1) try 块中的内容在无异常发生时执行到结束。
+
+(2) 在try 块中内容发生 catch 所声明的异常时,跳转到 catch 块执行。
+
+(3) 无论是否发生异常 ,都会执行 finally 块的内容。
+
+所以,在代码逻辑中,如果存在"无论发生什么都必须执行的代码”,则应放在 finally 块
+中。最常见的就是把关闭连接、释放资源等类似的代码放在 finally 块中。
+
+上述错误在测试中往往不容易发现,可能要等到服务器运行了一段时间以后,服务器在某
+个峰值上骨溃了才知道 ,而想复现它又很难。测试人员可以通过阅读源代码找出此类错误 ,或
+通过集成测试.压力测试来发现类似的问题,另外.让服务器运行一段时间后 ,通过查看错误日
+志(Error Log)也比较容易发现其中的问题。
+
+某网站专门组织各类活动,如演讲比赛.足球赛、舞会等,需要给所有用户发送 Email。程
+序代码如下 :
+
+sendMail(String templateName，
+Map replaceMap，Event event，String sender，String replyYTo,
+
+Locale curlocale) {
+
+//组织每封信的需蔡换的内容
+
+replaceMap. put("EventName" ，event. getEventName( ) ) ;
+
+replaceMap. put("EventDesc"，event. getEventDescription( ) ) ;
+
+replaceMap. put("StartTime"，
+
+TimeUtil. formatDatehndTime(event. getStartTime( ) ,curlocale) ) ;
+
+replaceMap. put("EndTime"，
+
+TimeUtil. formatDatehndTime(event. getEndTime( )，curlocale) )
+
+replaceMap. put("EventHost"，event. getHost() ) ;
+
+//信的模板,收件人,发件人,收件人的语言等准备
+
+MailTBO mailTBO =       MailTBO( ) ;
+
+mailTB0O. setTemplateName(templateName)
+
+mailTB0. setSender( sender) ;
+
+mailTBO. setReplYyTo(replyTo)
+
+mailTB0. setLocale(curlocale) ;

@@ -1,0 +1,48 @@
+         冲18间”维写负忠时测试用例 193
+四                Identifier: WincalcProce8 .1872
+             Purpose: This procedure describes the steps necessary to execute
+the Addition function test cases WinCalc98.0051 through
+Wincalc98.0185.                      “
+Special Requirermnents: No special hardware or software is required to
+run this procedure other than what is outtined in the individual test
+Cases.
+Procedure Steps:
+Log: The tester will use WordPad with the Testtiog teormplate
+as the means fof taking noctes while performing this procedure. All the
+fields marked as required must be filled in. The Mantis bug tracking              加
+mw 0 96d record amy probleme ound whie running 由9
+     Setup: The tester must inatall a clean copy of Windows 98
+on his or her machine prior to running this procedure. Use the test tools
+WipeDisk and Clone before installing the latest version of Windows 98.
+Refer to the test suppbrt doc tiled “Starting fresh” for more information
+on these tools.
+Start:
+Boot up Windows 98.
+Clck the Start Button .
+Select Programs.
+Select Accessories.
+Select Calculator.
+Procedure: Fer each test case ldentified above，
+enter the test input data using the keyboard (not the onscreen   -
+1                     numbers) and compare the results to the specified output.
+Weasure:
+                  图18-3 测试程序的虚构例子说明可以包含多少细节   ，
+组织、重复性、跟踪和测试证实。开发测试用例的软件测试员要力争达到这些目标一一但是
+达到的程度取决于行业、公司、项目和小组的具体情况。通常不太可能需要按照最细致的程
+度编写测试用例，但愿不要参加让人无喘息之机的随意的项目，这些项目中根本不需要编写
+任何文档。最可能的情况是编写工作介于这两者之间。
+
+诀窍是找出最合适的详细程度。参见图18-3所示的测试程序，它要求在PC机上安装
+Windows 98来执行测试。程序在其设置部分声明需要Windows 98一一但是未声明Winddws 98
+的哪个版本。用Winows98 SE或不同服务更新包的Windows 98会有什么不同? 测试程序需要
+进行更新来反映Windows 98的不同吗? 为了避免这个问题，版本可能被省略，取而代之的是
+“可用的最新版本”，但是假如在产品开发周期中出现新版本会怎样? 测试员要在项目中期更
+换操作系统版本吗?
+
+另一个问题是程序告诉测试员只能安装Windcows 98的“干净副本”，于净副本是指什么?
+程序列出了设置期间要用到的一些工具: WipeDisk和Clone,并提供给测试员如何使用这些工
+具的参考文档的出处。这些过程步允是否应该更详细一些，解释清楚从哪里得到该文档和那
+些工具? 如果以前安装过操作系统，就会知道那是一个复杂的过程，要求安装者回答许多问
+
+”题，做许多选择。该程序或者相关程序是否应该详细到这一级?如果不是，如何得知测试运
+行于何种配置? 如果是，当安装过程变化时，就可能有上百个测试程序要更新。太麻烦了。

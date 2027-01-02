@@ -1,0 +1,17 @@
+被执行到。以下是附录A中列举的check4JavaTest类中一个完整的JUnit
+方法。
+public void testCheckprime_falsef )|
+assertFalse(check4prime.primeCheck(0) )，
+assertFalse(check4prime.primeCheck(10000) )，
+注意，JUnit方法assertFalse () 对提供给它的参数进行检查，看
+看是否有误。参数必须是布尔类型，或是一个返回值为布尔类型的本
+数。如果返回的是“false"，则测试可视为成功。
+这个程序片段还提供了一个首先设计测试用例和测试配件所带来
+好处的例子。可以看到，assertFalse () 方法中的参数是
+check4prime.primeCheck (n) 方法。这个方法会出现在应用程序的某
+个类中。首先进行测试设计迫使我们思考该应用程序的结构。从某些
+方面来讲，应用程序是按照测试配件设计出来的。这里我们需要一个
+方法来检查输入是否为素数，因此在应用程序中我们将其包括进来。
+测试设计结束之后，就可以开始程序编码了。根据程序规格说
+明，测试用例、测试配件以及最后的Java程序都由单个check4Prime类
+组成，其定义如下 :

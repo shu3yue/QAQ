@@ -1,0 +1,31 @@
+附录 D 术语表    下喝       ER
+续表
+英文                                                                            中 文
+Test Infrastructure                                        测试基础框架、体系
+Test Artifact                                                                 测试产物
+Mock Object                                          模拟对象
+Fake Object                                                 虚假对象
+Google                                                       谷歌
+Googler                                                              谷歌员工
+Noogsgler                                                          谷歌新员工
+Test Certified                                                     测试认证
+Key Result (OKR)                                        绩效
+TGIF                                                 感谢上帝今天已是星期五(Thank God its Friday)，谷歌早期的周五公司例会
+Dosgfood                                                         狗食，内部试用
+Developer                                                开发人员、开发者、开发
+Tester                                                         测试人员、测试者、测试
+Exploratory Testing                                           控索式测试
+ACC                                 特质、组件、能力《〈一种把系统划分为逻辑相关子模块的方法)
+Browser Integrated Test Environment               浏览器集成测试环境
+HUD                                                                   平视显示器
+Test Case/Test                                                    测试用例
+Bug Triage                                            三方 Bug 讨论 (PM, DEV, Test)
+Google Test Analytics                                     谷歌测试分析系统
+Google Test Case Manager (GTCMD               谷歌测试用例管理系统
+User-Developer                                                  用户开发者
+Free Testing Workflow                                    零成本测试流程
+Pirate Leadership                                               海盗领导力
+Maintenance Mode Testing                           维护模式的测试
+Shipping Early and Often, and Failing Fast | 尽早交付、经常交付、尽快失败
+Quality Bots                                           质量机器人
+258

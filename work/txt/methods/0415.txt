@@ -1,0 +1,52 @@
+软件测试方法和技术(第4版)
+个接口的功能、输入/输出参数 .数据之间的依赖关系,如图 14-11 所示。
+<processiprocess>
+- <process:Atomicprocess rdf:ID="update_FlightInfo_process">
++ <process:hasOutput rdf:resource="#return_code">
++ <process:hasInput rdf:resource="#username">
++ <process:hasInput rdf:resource="才password">
+- <process:hasInput rdf:resource="#flight">
+ddatatypecshttp:/ wwww_w3org/20017XMlLsehenmasenyuRl>http:/Jwwwowi
+ontologlss-com/Gntology1351738s924.ow[FllghtInfo: procass:parameterType>
+</process:hasInput>                                            _] me
+</process:Atomicprocess>                            _ -一
+</process:process>                _ -一一-一
+<owl;Class rdf:ID="FlightInfo">                                           <owI:Class rdf':ID="FlightNumber >
+四  <rdfe:eubClassOf>                                                             -  scasS0人>
+ ty rdf:resource="闪fightNumber"/>               - <owl:oneof rdf:parseType=*Collection'>
+- <owl:allvaluesFrom> 一一-一~                                         <FlightNumber rdf;ID="FN-003"/>
+<owl:Class rdf:ID=kFlightNumbercy盖一--.                               <FlightNumber rdf;ID="FN-002"/>
+</owl:allvaluesFrom> “人-一一                一                                <FlightNumber rdf'ID="XN-767"/>
+<owl:cardinality rdf:datatype="http://www.w3.org/                       <FlightNumber rdf;ID="XN-787"/>
+2001/XMLSchema#int">1c</owl:cardinality>                                     <FllghtNumber rdf;ID="XN-737"/>
+</owl:Restriction>                                                                                      <FlightNumber rdf'ID="FN-001"/>
+</rdfs:subCclassOf>                                                                                    </owl:oneof>
++<rdfs:subclassOf>                                                                     </owl:Class>
+                                                                                          </rdfs:subCclassof>
+<fowi:class>
+
+契约模型一般采用基于谓词逻辑表达的规则诸言 ,并能为接口调用,甚至接口调用链提供
+所需的场景信息,包括相应场景下的预期结果,预期结果采用基于规则的测试断言推理技术来
+实现。其前提是接口文档比较规范,具体操作可参考相关的文档。
+
+如果接口输入参数不存在约束条件 ,那么数据的生成就很简单 ,可以根据数据类型(整型、
+实型,枚举等) ,采用等价类划分方法,边界值方法来生成测试数据。即使有多个参数,这些参
+数之间存在着一定的依赖关系,这时需要用组合测试技术,可以采用基于搜索的算法(如
+In-Parameter-Order-General 算法)来完成组合的选择和优化。
+
+接口输入参数一般会存在约束条件 ,那就需要构造满足约束条件的目标函数,并确定目标
+是什么,如满足约束条件的参数取值的欧几里得距离达到最大还是最小,指导下一步的搜索方
+向。这样在给定一组归一化的初始数据之后,利用目前已经成熟的搜索算法(疏山算法、模拟
+退火算法 .遗传算法和蚁群算法等)来进行达代,如图 14-12 所示 ,生成测试数据。
+
+GA主要参数
+群体规模、                                                             一              对染色体种
+交叉概率户                   Coverage criteria      群进行编码
+变异概率P           Fitness functi                           丰始染
+
+me    -了
+
+虽
+人         息否洽\、否/去
+AN                                是
+二进制编码法、浮点编码法 、符号编码法           ~

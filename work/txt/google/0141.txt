@@ -1,0 +1,42 @@
+站。 苇3亲测试Ti
+
+然而，Buganizer 仍然是 Google 最长寿的和最广泛使用的测试设施，值得我们做更多
+的讨论。就其主要功能而言，它是一个典型的 bug 数据库，并能支持问题跟踪的核心质量
+周期，从发现到解决，以及创建回归测试用例。Buganizer 同样建立在 Google 最新的核心
+存储技术之上，具有和良好的可扩展性和速度。
+
+jarbon@gmaiLcom Y | My 包verles Y | Profle | Sion ou |
+全chromium                                                                          |
+An Oper-scbrce browser projectto help move ine web forwatd                                                                              Search projects  1
+ProjsctHome Downloads Wiki issues                                                                    |
+New issue ”Search [ DGpenisaoes   vv ?foriogo                    Search ”Advanced search Search Ups                   |
+lssue 77354: 人 NEW logo 站 to old iogo in 12.0.712.0 dev                            1时 129 Nexty  |
+status: Assigned           Reported by Mati.@gmailLcom, Mar24,2011
+忆的 onon     hzome version 12.0.712.0 (Gosfieial Butad 79102) dev
+Ce  What is the expected result?
+ea     ee “5 下 sy
+村 区  Mew iogo waa changed to tho old logo.
+2 _                   up 人 二.Gchromiumore, Mar24, 2011
+ne
+4图 3.23 在Issue Tracker 中打开 Chromium 的 bug
+
+下面列出了 bug 的各种字段，只有很少几个是必填的。我们故意不明确这些字段的定
+义，以便每个团队能自主决定其使用方式，以适合自己的工作流程。
+
+e Assigned to (Assignee，被指派者)
+
+[可选] 负责采取下一步动作的人的LDAP 名，问题创建及发生任意修改时，会自动触
+发邮件通知给此人。Buganizer 管理员为每一个组件指定一个缺省的 assignee。
+
+e CC (抄送)
+
+[可选] 当一个问题被创建或修改时，需要发邮件通知的一个或多个人的LDAP 名字。
+名字只能用LDAP 或邮件列表名，不得出现@google，从而只有 Google 邮件列表或 Google
+员工是有效的输入。名字用去号分割。不用包括“Assigned to”中的名字，因为这是在报
+告一个 bug 时缺省会被通知到的人。
+
+e Attachments 〈附件)
+
+[可选] 一个或多个附件。接受所有文件类型，没有数量限制，但每个附件不得超过
+
+114

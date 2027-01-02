@@ -1,0 +1,76 @@
+兰        >
+第6章“ 系统测试
+1
+2   package com.examptLe.android.testing.espresso.BasicSamptLe;
+3
+4   import android.app.Activity;
+5
+6 import org.junit.RutLe;
+7   import org.junit,.Test;
+8   Import org.junit,runner.Runwithi
+9
+10   import androidx.test.espresso.action.ViewActions;
+11   Import androidx.test.espressomatcher.ViewMatchers;
+12    Import androidx.test.ext,junit, ruLes.ActivityScenarioRutLe;
+13    Import androidx.test.ext,junit,runners.Android]JUnit4;
+14 import androidx.test.filters.LargeTest;
+15
+16   Import static androidx.test.espresso.Espresso.onView;
+17   import static androidx.test.espresso.action,.ViewActions,ctLick';
+18   Import static androidx.test.espresso.action.ViewActions.ctLoseSoftKeyboard;
+19 import static androidx.test.espress0.action.ViewActions.typeText;
+20   Import static androidx.test.espresso.assertion.ViewAssertions.matches;
+21   Import static androidx.test.espresso.matcher.ViewMatchers.withId;
+22   Import static androidx.test.espresso.matcher.ViewMatchers.withText;
+23
+24
+25   /本本
+26    水 Basic tests 5howcasing Simple view matchers and actions Like tfG@Link ViewMatchersjtwithId7，
+27    # {fGILink ViewActions#cLick} and {f@Link ViewActions太ypeText) .
+28    炒 <p>
+29    半 Note that there i5 no need to tell Espresso that a view is in a different {f@link Activity} .
+30    水/
+31   G@RunWith(Android]JUnit4.cL1ass)
+32 ”LargeTest
+33 ”public cl1ass ChangeTextBehaviorTest {
+34
+35       publLic static final String STRING_ TO_BE_TYPED =“Espresso";
+36
+37       7
+38        # Use {fG@Link ActivityScenarioRute} to create and Launch the activity Under test，and cl1ose 让t
+39       # after test completes。. This is a replacement for {@link androidx.test.rute.ActivityTestRute} .
+40        水/
+41       GRuLe public ActivityScenarioRuLe<MainActivity> activityScenarioRute
+42                = new ActivityScenarioRuLe<>(MainActivity,class);
+43
+44       GTest
+45       public void changeText_sameActiyvity() {
+46         // Type text and then press the button。
+47           onView(withId(R.id.editTextUserInput) )
+48                               .perform(typeText(STRING_T0_BE_TYPED) ，cLoseSoftKkeyboard());
+49          onView(withId(R. id.changeTextBt)).perform(ctick());
+50
+51         // Check that the text was changed，
+52                  onView(withId(R. id.textToBeChanged)) .check(matches(withText(STRING_T0O_BE_TYPED) ) );
+53       】}
+54
+55       GTest
+56       public void changeText_newActiyvity()
+57          // Type text and then press the button，
+58                   onView(withId(R.id,.editTextUserInput)).perform(typeText(STRING_T0_BE_TYPED)，
+59                     cLoseSoftKkeyboard());
+60           onView(withId(R.id,activityChangeTextBtn)).perform(cLick());
+5651
+62          // This view is in a different Activity，no need to tel1 Espresso。
+63                  onyView(withId(R. id,show_text_view) ) .check(matches(withText(STRING_TO_BE_TYPED)));
+64
+65  }
+Android UI Automator 包括以下三部分。
+7                                .
+(1) 用于检查布局层次结构的查看器,即前面介绍的 UI Automator Viewer。
+于               一、             一                          .      。                 2一        >
+(2) 用于检索状态信息并在目标设备上执行操作的 API,即 UiDevice 类,可执行“改变设
+立蝗、         、       、        -4                 、            区                     和
+备的旋转.音量调节、按返回/主屏幕/菜单按钮.打开通知栏`当前窗口的屏幕截图等操作。
+(3) 支持路应用界面测试的 API,即 UI Automator API 中的 UiCollection 、UiObject、
+UiScrollable、UiSelector 和 Configurator 等类。

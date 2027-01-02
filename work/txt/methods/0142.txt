@@ -1,0 +1,41 @@
+第5章 “单元测试与集成测试
+
+目前应用程序都是分层构造的,如数据访问层`.业务逻辑层 .表示层等,那么在单元测试时
+也要分层进行。下面分别讨论如何对 Action 层、.BIZ 业务逻辑层 ,Servlet 层等不同层次进行
+测试,从而完成对核心功能.数据库存取、页面跳转等功能的验证。
+
+Action 层主要用于接收页面传来的参数,然后调用业务逻辑层的封装方法,最后负责跳
+转到相应的页面。所以对 Action 层的测试主要是对跳转的验证,也就是在相同的情况下 ,能
+不能跳到指定的页面。
+
+对依赖于其他外部系统(如数据库或 EJB 等)的代码进行单元测试,这是一件很困难的工
+作。但在这种情况下 ,进行单元测试能有效地隔离测试对象和外部依赖,以便管理测试对象的
+状态和行为。使用 Mock 对象是隔离外部依赖的一个有效方法。
+
+简单地说, Mock 就是模拟,模拟测试时所需的对象及测试数据。比如, Struts 中的
+Action 类的运行必须依靠服务器的支持,只有服务器可以提供 HttpServletRequest 对象。如
+果不启动服务器,那么就无法对 Action 类进行单元测试。即使当业务逻辑被限定在业务层，
+Struts Action 通常还会包含重要的数据验证.数据转换和数据流控制代码。依靠启动服务器
+运行程序来测试 Action 过于矿烦。如果让 Action 脱离容器,那么测试就变得极为简单。脱
+离了容器,Request 与 Response 对象如何获得? 这时可以使用 Mock 来模拟 Request 与
+Response 对象。
+
+StrutsTestCase 是 Junit TestCase 类的扩展,提供基于 Struts 框架的代码测试。可以通
+过设置请求参数,检查在 Action 被调用后的输出请求或 Session 状态这种方式完成 Struts
+Action 的测试。StrutsTestCase 提供了用框架模拟 Web 容器的模拟测试方法 ,也提供了真实
+的 Web 容器(如 Tomcat)下的测试方法。所有的 StrutsTestCase 单元测试类都源于模拟测试
+MockStrutsTestCase 或容吉内测试的 CactusStrutsTestCase。StrutsTestCase 不仅可以测试
+Action 对象的实现 ,而且可以测试 mapping frombeans 和 forwards 声明 。
+
+(1) MockStrutsTestCase: 是对JUnitTestCase 基类的扩展,从而实现对 Struts Action 对
+象的模拟测试。它借助 Mock 对象方法来模拟 Servlet 容器,为 ActionForm 子类提供相应方
+法设置请求路径 .请求参数并能够验证 ActionForward 正确性和 ActionError 信息。
+
+(2) CactusStrutsTestCase: 是对 CactusServletTestCase 基类的扩展,从而实现对 Struts
+Action 对象的模拟测试。而 cactus 是容需内 Servlet、EJB 等组件的面向服务器端的测试框架
+(见 http:/V/jakarta. apache. org/cactus) 。
+
+(1) 通过 http://sourceforge. net/project/showfiles. php? group_id王39190 来下载它的
+最新版本 。
+
+(2) JavaDoc: http://strutstestcase. sourceforge. net/api/index. html。

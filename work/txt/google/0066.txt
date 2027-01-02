@@ -1,0 +1,39 @@
+2.1 SET 的工作    ，，
+EXPECT_STREQ(\200 OK“，http_reply.text() );
+】}
+。  // Test that RddUr1LFrontend Parses comments correct1ly from its
+// auery parameters .
+TEST_F(RAdadurlFrontendTest， ParsesCommentCorrect1ly) 1{
+，  HTTPRequest http_request'，
+1 HTTPRep1LY httpP_replLy;
+// Configure the request to go to the /addur1l resource and
+// to contain a "ur1l”″ query Parameter and to also contain
+|  // a _ comment” query Parameter that contains the
+，  // url-encoded query string \Test comment ” .
+| http_request.set_text(\GET /addurl?url=http:V//www.foo.com”
+| gcomment=Test+Comment HTTP/1.1NXFNnNENn7)
+| // Tell the FakeaddUr1lService to expect to recelive a URL
+， V// of http://www.foo.com' again。
+fake_add_ url_service ->set_expected_ url("http://www.foo.com“)
+| /1/ Tell the FakeaAddqUr1lService to also expect to receive a
+// comment of \Test comment” this time。
+  fake_add_ url_service_->set_expected_comment (\Test Commen荆“)
+// Send the request to RdqdUrlLEFrontend，which shoulda qispatch
+// a redquest to the FakeaAddqUrlService.
+adqd_url_frontenq_->HandleRadqdUr1IFrontendqRequest 人
+|  &httP_request， &httpP_replLY) ;
+， // Validate that the Tesponse received is a \200 OK'′ response.
+EXPECT_ STREO(\200 OK“，http_reply.text() );
+)
+// Test that RddUrlFrontenqd sendqs Proper error information when
+// the AddUrlService encounters a Client error.
+TEST _F(AddurlFrontendqTest，HandlesBackendqC1lientErrors) 1{
+HTTPRedquest httP_request:
+HTTPRep1ly httpPp_reply7
+， // configure the request to go to the /addurl resource.
+”httpb_ request.set text(\GET /addur1l HTTPV1.1INENnNXENn“)
+，  // Configure the FakeaAddqUr1Service to inject a client error with
+， // error_codqe 400 and error_dqetails of \ClLient Error' ，
+fake_add _ url _ service ->set_error code (400)
+上 fake _add_Uur1l_service ->set_error details (\ClLient EFEOF)
+39

@@ -1,0 +1,35 @@
+第9章，测试自动化及其框架
+AppiumServer 是 Appium 框架的核心,可以运行在 Mac 或 Windows 平台上 ,是一个基
+于 Node.js 实现的 Web 服务器。AppiumServer 的主要功能是监听来自 AppiumClient 发起
+的 WebDriver 标准请求,解析请求内容,调用对应的框架响应操作请求并发送到移动设备上
+执行。Appium 的架构如图 9-10 所示。Appium Server 将解析后的请求通过 Socket 协议发送
+给手机端的代理工具,代理根据 WebDriver 协议解析出需要执行的操作,调用 Android 或iDOS
+平台上的原生测试框架完成模拟器或手机真机上的 UI 自动化操作。Android 平台上的代理
+工具是 appium-UIautomator2-server ,调用的原生测试框架为 UIAutomator2。iOS 平台上的
+代理工具是 WebDriverAgent',调用的原生测试框架为 XCUITest。
+Appium Client                                     Appium Server                                  ioOS模拟器或真机
+(测试脚本)
+      ET
+                              Android模拟器或真机
+Appium-
+一一         -
+Automator Response
+对于 UI 自动化测试来说,页面对象的识别是核心 ,不仅用于页面元素的定位和操作 ,而
+且也用于断言检查。目前通常采用控件识别和图像识别进行对象识别。Appium 采用的是控
+件识别技术 ,通过调用 UIAutomator2 测试框架的命令识别 xpath CssSelector .class ,id .name
+等控件属性来定位控件信息。UiAutomator2 通过调用 Android 系统提供的辅助功能
+Accessibilityservice ,获取当前窗口的控件层次关系及属性信息 ,并查找到目标控件。Appium
+和JUnit\TestNG 等测试框架集成起来,可以形成一套完整的移动应用的 UI 自动化测试框
+架.JUnit 或 TestNG 用来对测试用例进行组织和管理。
+AirtestProjectChttp:/Vairtest. netease. com)是网易公司在 2018 年推出的一款很受欢迎
+的 UI 自动化测试框架,支持 Python 语言的测试脚本 ,其开源部分由以下 3 个组件构成。
+(1) Airtest。一个跨平台的基于图像识别的 UI 自动化测试框架,适用于游戏和 APP,支
+持 Windows、Android 和 iOS。Airtest 测试框架可以简单通过单击.选择、截图完成一套 UI
+自动化代码。Airtest 在 airtest. core. api 模块里,提供了一系列跨平台的 API 可供调用,包括
+常见的单击屏幕 touch 、拖动操作 swipe、输入文字 text 等操作 。
+(2) Poco。一个基于 UI 控件识别的自动化测试框架,支持 Android\iOS 原生 app 和微信
+小程序。
+(3) AirtestIDE。一个跨平台的 UI 自动化测试编辑器,能够快速编写 Airtest 和 Poco 代
+码 ,提供脚本录制.一键回放报告查看等功能。AirtestIDE 界面如图 9-11 所示。
+另外,Airtest 和 Poco 测试框架都运行在 PC 端,通过 ADB 连接到 Android 移动设备,通
+过 Xcode 连接 iOS 移动设备进行通信。连接之后即可在 AirtestIDE 界面上看到该设备屏幕

@@ -1,0 +1,48 @@
+第3章 “软件测试方法
+process timing                               Overall results
+run time : 8 days，98 hrs，12 min，23 sec       cycles done : 6
+last new path : 8 days，98 hrs，8 min，2 Sec        total paths : 4315
+last uniq crash : 8 days， 86 hrs， 86 min。21 sec       uniq crashes : 19
+last uniq hang ;: 8 days，98 hrs，98 min，6 Sec   uniq hangs : 226
+Cycle progress                   map coverage
+now processing ;: 2747 (63.66%)       map denslty : 2.31% / 8.91%
+paths timed out : 8 (8.98X%)        count Coverage : 4.18 bits/tuple
+Stage progress                    findings in depth
+now trying : splice 11            favored paths : 493 (11.43%)
+stage execs : 113/512 (22.697%)》       new edges on : 1625 (23.75%)
+total execs : 999k              total crashes : 28 (19 unique)
+exec Speed ; 32.98/Sec (Slow!)  total tmouts : 616 (226 unique)
+fuzzing strategy Yields                            path geometry
+bit flips : n/a，n/a，nmy/a                     levels : 4
+byte flips : n/a，n/a，n/a                     pending : 49866
+arithmetics : n/a。，n/a。，n/a                   pend fav : 419
+known ints : n/a，n/a，n/a                  own finds : 2264
+dictionary : n/a，n/a，n/a                   imported : 2116
+havoc : 1957/273k，11627182k              Stability : 198.66%
+trim : 6.19X%/499k，n/a
+[cpue862:139%]
+模糊测试工具的核心就是所构造的模糊咒。模糊需一般分为以下两种。
+(1) 基于变异(Mutation-based)的模糊器;
+(2) 基于生成(Generation-based) 的模糊器。
+例如,SPI 模糊器是一个简单但设计很精巧的图形化 Web 应用模糊器,它向用户提供了
+对模糊测试所使用的原始 HTTP 请求的完整的控制。工具可以抓取到客户端和服务器之间
+的通信数据,根据这些数据分析出客户端与服务器之间的通信协议,然后根据协议的定义自动
+填充可变字段的内容,实现数据的变异,最后再向服务器发送这些经过变异的数据,尝试找到
+可能的漏洞。模糊测试工具还可以作为攻击服务吉的武器,例如
+(1) 发送户量的随机数据来进行服务器的攻击测试,可能会导致网站拒绝服务 。
+(2) 通过大量随机测试,可能会实现 HTTP 报文注入,获得服务器的权限,或导致服务器
+的 HTTP 服务不可用,可参考 http://sourceforge. net/projects/taof/ 。
+下面用两个示例来进一步解释模糊测试方法 。
+第一个例子是微软的字处理软件 Word。如果要测试 Word 的容错性,是
+不是需要考虑创建各种不同的文件来验证? 例如,创建几十万个 Word 文档,而且它们的
+文件名大小和内容都不相同,是随机的,当然,这些文档不能让 Word 自身创建,而是通过
+开发一个工具,将随机的二选制数据源输送到某个文件中来生成测试文档。也可以准备一
+份 Word 文件,用随机数据替换该文件中的一部分内容,生成新的测试文件。还可以将整
+个文件打乱 ,而不是仅蔡换其中的一部分。总之,产生大量的包含随机数据的文件来对
+Word 文件分析器进行测试,其测试结果会出现以下 3 种情况。
+(1) 对于大多数测试文件,会出现"文件格式无法识别?或"文件已破坏而无法打开”等
+错误提示。
+(2) 少数文件将会正常打开,在几十万个文档中可能包含某些可识别控件和可打印字
+符的组合。
+(3) Word 可能会出错,可能有几个文件包含文件分析程序没有预见到的数据。
+第 3 种情况正是模糊测试方法的价值,发现了 Word 中的问题。

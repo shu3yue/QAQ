@@ -1,0 +1,64 @@
+软件测试方法和技术(第4版)
+与实际结果为 aabb 不符 ,测试没通过。
+届 project ~                      四三 次一 周Stringutjava   二 StringUtiTestjava
+ REREERREEEE                 3    import org.junit.jupiter-api.AfterEach;
+光                          国有 ore eraeretree
+Y 显gradke                                     6
+Y 旺 wrapper                                import static org.junit.jupiter .api.Assertions.关7
+目 gradle-wrapperjar
+出gradle-wrapper properties                 9 鲜 class StringUtitTest {
+》 知 out                                       6
+ma                              :       void setbpO
+”加jmm                                 1          1
+“到 看Snaun             但 Comparison Failure [addstring0)                                                                          一     口     X
+ resources               T yy 过 Side-by-sideviewer =    Do notignore ”Highightwords v 三加次 ?                     1 difference
+了 旺 test                    量 Expected                                          在Actual
+Y 机java                   ec                                          1 ao
+Y Butis
+同 SuingUtiTest
+ee
+2
+
+Run: 了 二
+
+> 国四县乒三 TYyQE ”Testsfaied:1ofltest-10ms
+
+队 ”了TestResuls             Toms Cc:\VUsers\Vuser\.jdks\openjdk-14.9.1\Vbin\java-exe ..-.
+
+遇 suingutrest               10ms
+
+addstring0              1oms
+
+-                             Et Jj.AssertionFaiUedError:
+
+司                                    的   :aabb  可
+
+Mockito 是目前主流的支持 Java 语言的 Mock 框架,可以利用简单 API 快速创建测试替
+身(Mock 对象) ,可以很容易地编写测试来模拟被测试对象的依赖对象,如类和接口。以下是
+一个 Mockito 测试代码的示例。
+
+import static org. mockito. Mockito. 关            //静态导人 Mockito
+
+List mockedList = mock(List.class) ;                 //在需要 Mock 的接口或者类上创建实例
+
+mockedList.add("one'" ) ;                                                //像调用其他方法一样调用被 Mock 对象的方法
+
+mockedList.clear() ;
+
+Verify(mockedList).add("one" ) ;                                 //验证测试执行时 add("one" )确实被调用
+
+Verify(mockedList).clear();
+
+Mockito 的 verify 方法提供了强大的验证功能。在上面的示例代码中,如果 addC"one")
+方法调用成功,则程序正常运行,反之则会报告错误。此外,verify 方法还可以验证以下几个
+方面。
+
+(1) 调用某个方法的次数,如 verify(CmockedList,times(1)). add() ;语句。
+
+(2) 验证没有调用任何方法,如 verifyZeroInteractions(mockedList) ;语句。
+
+(3) 验证没有调用某个方法,如 verify(mockedList，never()). size() ;语句。
+
+(4) 判断是否有未被验证的调用,如 verifyNoMoreInteractions(mockedList) ;语句。
+
+(5) 验证调用的顺序 ,如 inOrder. verify(mockedList). add(C"one") ;语句。

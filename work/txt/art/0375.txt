@@ -1,0 +1,30 @@
+public static void main (String [] args) 1
+/1Initialize C1a5SS object to work with
+check4prime Check = new check4prime( );
+tryi
+/11/Check arguments and as5ign value to input Variable
+check .checkArgstargs);
+/Check for Exception and display help
+jcatch (Exception e) {
+System.out.printin("Usage: Check4prime x");
+System.out.println(”       -~ Where 0《=xc=1000");
+SyStem,eXxit(1l);
+]
+/Check if input 15 3 prFime number
+详 (check .primeCheck(input))
+System.out .printin( "Yippeee... "+ input + "is aprime numberl");
+el15Se
+System.out.print1n("Bummer..， "+ input + ”is NOT a prime numberl");
+] /End main
+/7Calculates prime numbers and compares 让 to the input
+publfic boolean primeCheck (int mum) [
+double sqroot = Math.sqrt(max);     /11/ Find Square root of nn
+/1Initialize array to ho1d prime numberS
+boolean primeBucket [] = new boolean [max+l];
+/1initialiize al1 eliements ft0 true，then set non-primes t0 falSe
+for (int i=2; ic=max; i++) 1
+primeBucket[i]=true;
+]
+/Do all multiples of 2 first
+int j=2;
+for (int ji=j+j; i=max; i=i+j) {     1/Sstart with 2j as 2 is prime

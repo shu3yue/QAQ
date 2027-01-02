@@ -1,0 +1,19 @@
+} // end main()
+1//Test case 1]
+public void testCheckprime_true() {
+assertTrue(check4prime.primeCheck(3));
+|
+/1/Test cases 2,3
+pub1ic void testCheckpPrime_false() {
+assertFalse(check4prime.primeCheck(0));
+assertFalse(check4prime.primeCheck(1000));
+}
+//Test case 7
+pubiic void testCheck4prime_checkArgs_char_input() {
+try {
+String [] args= new String[1];
+args[0]="r";
+Check4prime.CheckArgs(args);
+fail("9hould raise an Exception.");
+} catch (Exception Success) !
+//SucceSsSsfuU] test
