@@ -1,0 +1,53 @@
+软件测试方法和技术(第4版)
+
+(3) KiwiChttps:/V/github. comy/kiwirbdd/Kiwi/) : 也是基于 BDD 的 iOS 测试框架 ,遵守
+RSpec 脚本规范,具有多层次的嵌套式上下文,具有丰富的测试判断集`Mocks 和 stubs,而且
+它构建在 OCUnit 之上 ,可以复用单元测试代码 ,接口简单而高效,更适合 iOS 开发者使用。
+
+当完成一个iDOS App 版本开发后,需要提交 ipa 给测试人员进行测试,需要对方的串号才
+能打包 ipa,这是 iOS 测试常常遇到的问题。而 TestFlight 就是用来解决这个问题的,其操作
+比较简单 ,在 https://testflightapp. com 注册一个账号,按照它的提示(如创建 teaam 发送邮
+件等)进行操作,对方收到邮件后按照提示操作,串号就能获得,之后的 ipa 安装也变得非常
+方便。
+
+前面结合 Google 和 Apple 官方提供的测试工具分别介绍了 Android 和 iOS 应用的 UI
+自动化测试,这一节要介绍的 Appium 是一款能够同时支持 Android 和 iOS 的移动应用测试
+工具。
+
+Appium 之所以成为主流的移动应用测试工具,在于它跨平台、多语言支持以及灵活强大
+的功能特性 ,主要体现在以下几方面。
+
+(1) 支持多种开发语言编写测试脚本 ,包括 Java、Python、Ruby JavaScript\PHP、C#等。
+
+(2) Appium Server 可以安装在 Windows 和 MacOS 两个操作系统上 。
+
+(3) 支持跨平台应用的测试,也就是说,同样的测试代码在 Android 和 iOS 操作系统的手
+机上都可以执行。
+
+(4) 支持三种类型移动端应用的测试: Web App、Native App 和 Hybrid App。
+
+(5) 支持在多个手机上进行并发测试。
+
+(6) 既支持手机真机,也支持手机模拟器。
+
+Appium 提供了一个用来识别页面元素信息的工具 Appium Inspector,这个工具还可以
+用来录制测试脚本。旧的版本是和 Appium Server 一起集成在 Appium Desktop 中的,目前
+新的版本需要单独下载并使用(https://github. com/appiumyappium-inspector/releases ) 。
+
+使用 Appium Inspector 协助识别定位元素之前需要安装并启动 Appium Server。
+Appium Inspector 界面如图 6-23 所示 ,需要在界面上配置一些重要的参数,包括，
+
+(1) Appium Server 的 IP 地址、端口号和路径(默认为/wd/hub) 。
+
+(2) 指定移动设备操作系统名称和版本: platformName 和 platformVersion。如果是
+Android 设备.platformName 为 Android; 如果是iOS 设备.platformName 填写为 iDS。
+
+(3) 设备(手机真机\模拟器)名称: deviceName。Android 设备可以为空 。
+
+(4) 自动化测试框架的参数: automationName。如果是 Android 设备,填写 uiautomator2;
+如果是 iOS 设备,填写 XCUITest 。
+
+(5) 被测应用的参数: app appPackage 和 appActivity。如果是一个已有的 Native App，
+需要填写 appPackage 和 appAcetivity; 如果 App 还没有安装,则需添加参数“app”,指定 App
+安装包绝对路径或者远程下载地址; 如果被测应用是一个 Web App,则将参数“app”替换为
+“browser”。

@@ -1,0 +1,53 @@
+软件测试方法和技术(第4版)
+
+蕴果公司官方提供了 iOSApp 的集成开发环境 XCode,XCode 由一套工具组成,用来构
+建、测试和优化 App,并将 App 提交到 App Store。XCode 中和 UI 测试相关的两个工具是
+Simulator、Accessbility Inspector,可以在 Xcode 界面中打开,如图 6-18 所示。
+
+名 医C rie Edit view Find Navigate Editor Product Debug
+
+About Xcode
+Preferences.…             器，
+Behaviors                   天
+Services                  关     羽 Simulator
+Hide xcode              3%H     丽 Simulator (Watch)
+Hide Others           3H     全 Accessibility Inspector
+Show All                         二 FileMerge
+
+了                             覃 Application Loader
+Quit Xcode                38Q
+
+More Developer Tools.…
+
+在测试 App 时,如果没有真实设备,可以使用 XCode 提供的一个模拟器 Simulator 模拟
+iPhoneviPad Apple Watch 环境,将被测试的 App 安装到模拟器上对其进行测试。在 XCode
+界面上 ,选择 Windows-> Devices and Simulators 菜单,会看到所有已经连接的iOS 设备和
+XCode已经下载的模拟器列表,如图 6-19 所示。也可以在菜单上选择 Add Additional
+Simulators 或者 Download Simulators 来定制合适的模拟器 。
+
+本                                 一选择真实设备
+uild Only Device
+一一一选择SDK平台构建
+六 Generic ios Device                            的通用设备
+国 ipad 中 generatiom)
+天 iPad (6th generatiom)
+蜗 ipPad Air (3rd generation)
+曙iPadAir2
+曙 ipad Pro (9.7-inch)
+电 ipad Pro (10.5-inch)
+副ipad Pro (11-inch)
+电 iPad Pro (12.9-inch)
+志 ipPad Pro (12.9-inch) (2nd generation)
+曙 ipad Pro (12.9-inch) (3rd generation)       ny           站
+BDI                                                选择系列设备的模拟器
+珊 iPhone 6s Plus
+易 iPhone7
+志 iPhone 7 Plus
+珊 iPhone8
+别 iPhone 8 Plus
+电 iPhone sE
+机 iPhonex
+曙 iPhone xs
+蝇 iPhone xs Max
+v 二iPhone XR
+ER                 一定制本所器

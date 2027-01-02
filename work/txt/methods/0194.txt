@@ -1,0 +1,40 @@
+第6章 “系统测试
+Accessibility Inspector 是一个协助识别 UI 元素、获取元素定位信息的工具,进入
+Accessibility Inspector 主界面 ,其菜单布局如图 6-20 所示 。
+Target Chooser
+Jnspection Pointer
+Jnspection Detail
+有则外                    Accessibaity Inspector                           |
+            rm       [oja
+uickleok
+application                                     q 44 队            Audit
+                                                 Settings
+TPRTPTEEERES                                     二
+让 Project Navigator |cutlinel IDENavi9atorOutimeview|          D
+Fecvseg Wngow nstruCcOnViewModel snifl stsndard window) [IDEWorspecewn 口
+gs 人 可
+Menu Bar <sempty descripticny (meru bar)                       D
+Co AXAPPICaion
+在界面左上方的 Target Chooser 处选择设备和App。然后选中 Inspection Pointer ,将鼠
+标移动到右边显示的设备界面,查看并操作 App 中的界面元素,如图 6-21 所示。
+图 和鳞  Accessibility Inspector            自 图    iOS Simulator - iPhone 5s - iPhone 5.….
+四                                                  Carrier 全               5:43 PM
+PR
+CuL                      Done               Master                 =
+了Attributes
+5         YE wa 5-09-03 09:41:24 +0000 国E
+isAccessibilityFocused           NO
+accessibilityRole                AXButton                          -09-
+ER   <AXWindow:AXSta  全    2015-09-03 09:41:21 +0000
+accessibilityTitle                Delete
+accessibilityHelp                <nil>
+accessibilityValue               <nil>
+accessibilityRoleDescription      button
+accessibilityWindow             <AXWindow:AXStd
+accessibilityFrame              x=1054.50 y=164.
+了Actions
+accessibilityPerformPress
+丽 吕F7 toggles element lock
+在 XCode 中还有一个工具是 Instruments,用来做性能分析和测试,动态跟踪和分析
+macOS iOS 应用,如同时跟踪多个进程,并检查所收集到的数据,从而帮助我们实现自动化测
+试。对于 iDS9. 2 及以下版本,Instruments 包括功能测试组件 UI Automation ,性能分析组件

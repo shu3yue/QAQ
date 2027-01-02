@@ -1,0 +1,64 @@
+第6章 “系统测试
+】}
+
+app.buttons[" + "].tap()
+
+app.buttons["2"].tap()
+
+app.buttons[" ="].tap()
+
+if let textFieldValue = app.textFields["display"].value as? String {
+XCTRssertTrue(textFieldValue == "10"，"Part 2 failed.")
+】}
+
+】}
+
+XCode 提供了界面录制和回放测试用例的功能。XCode 默认创建了 Unit Test 和 UI
+Test 两个 Target 模板 ,可以在新建工程目录 file-> Target 界面上选择 UI Testing Bundle 创
+建一个 UI测试项目,如图 6-22 所示 。
+
+本《>人RS                                                  她动 中           生 局 局
+
+加 new product ) 曾 Testsios 》汉Tests_jos ) No Selection                                          Identity and Type
+import XCTest                                                    和一一             Name Tests_JOS.swlft
+@ elass Tests_i08: xcTestcase {                                    2
+11          一                                                   一      2
+但        A/ Ptcode here Te called before the invocatim “一       Fanpan SR 。
+
+ET    3                 85        WA usually best to stop immediately when                     On Demand Resource Tags
+节       71 In UT tests it's imporrant te set the initial state - such as                 Target Mempership
+hg 1 5 PE 租税                                     四wew peduet os)
+
+19     】                                                                       册 new predoct Imacos)
+了       rride func tearDownwithError() throws 《                                        虽
+er                          2
+国     7                                                                    Text Settings
+O〇    func testExample() throws {                                                 Tant Encoding No Explicit Encoding    日
+       人 application that they test.                       Eee 国
+好        app.launcht)                                                          ndent Using Spaces   加       -本
+相       4 ad ctom to mo ya tests produos                      六三 一
+    和13.8，tvoe 13.8， watehos 7.8， 时 《
+3          2 ETAgiicatdtontauncNtieG ee
+了                 )    XCUIApplication().launch()
+加        》
+
+四  ”                                              Une:1 cob1 | 四
+
+图 6-22 ”XCode 创建 UI 测试工程项目
+
+这时 ,就创建了一个 XCTestCase 的子类方法。接下来可以通过“Record UI Test”(记录
+UI 测试) 功能记录与 App 的交互,即单击界面下方的录制按钮进行录制。在记录执行待测功
+能的工作流程后,可以在脚本中添加测试断言来验证返回的 UI 界面是否符合预期,这样就完
+成了 iOS App 的功能测试。
+
+另外,还有一些专业的测试工具,可以帮助更好地完成 iOS 自动化测试。
+
+(1) Frank/Cucumber(Chttps://github. comyV/TestingWithFrank/Frank): 一款基于 BDD
+(行为驱动开发)开发模式的1iOS App 测试工具,使用Cucumber 作为自然语言来编写结构化
+文字类型的验收测试用例 ,适合模拟用户操作对应用程序进行黑盒测试。Frank 还包含一个
+很有用的 App 检查工具 Symbiote,可以监控正在运行的 App,并获得所需的各种信息。
+
+(2) KIF(CKeep It Functional,https://github. comykif-framework/KIF): Square 公司专
+为iOS 设计的一款 App 测试工具,它是基于 iOS Accessibility 实现的.面向 UI 的自动化测
+试,构建和执行测试都是基于规范的 XCTest 实现的,测试在主线程同步展开,人允许复杂逻辑
+和组合性操作 。

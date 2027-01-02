@@ -1,0 +1,52 @@
+第6章 “系统测试
+
+ET
+扩展 ，                           \ 包含
+
+Test Runner
+验证应用类
+
+|                                                验证特定功能行为或UI输出
+_、、~、、测试单一的
+存取GUI组件和发送UI事件到UIl
+
+MonkeyRunner 人允许在 Python 脚本中继承 Java 类型,允许调用任意的 Java API。
+MonkeyRunner API 由 com. android. monkeyrunner 命名空间中的下列三个类组成。
+
+(1) MonkeyRunner: 提供连接到设备或者模拟器的方法.也提供了为 monkeyrunner
+脚本创建 UI 界面的一些机数.最常用的本数是 waitForConnection ,返回 MonkeyDevice
+对象。
+
+(2) MonkeyDevice: 代表一个设备或模拟器,封装了一系列方法,实现如安装/印载应用、
+启动活动.向应用发送按键或触摸消息等各种操作,如 installPackage、removePackage 、press、
+touch type 、wake startActivity\MonkeyImagetakeSnapshot 等。
+
+(3) MonkeyImage: 完成屏幕截图、转化图片格式`图像比较,将图像写入文件等操作。
+
+更多内容可参考 https://developer. android. comy/studioy/test/ymonkeyrunner。
+
+MonkeyRunner 代码示例如下 。
+
+并 连接当前设备,返回 MonkeyDevice 对象
+
+device = MonkeyRunner. waitForConnection( )
+
+并 安装被测 android 包,返回布尔值,可以增加判断语句,以判断安装是否成功
+
+device. instal1Package( 'myproject/bin/VMYRpplication. apk'")
+
+package = “com. example. androlid. myapplication'
+
+activity = "com. example. android.myapplication. MainRctivitVy"
+
+runComponent = package + '/' + activity
+
+并 运行组件,并单击 menu 菜单进行截屏,最后将图片存储在 png 格式的文件中
+
+device. startactivity(component = runComponent)
+
+device. press( "KEYCODE_ MENU'，MonkeyDevice. DOWN_RMND_UP)
+
+result = device.takeSnapshot()
+
+result. writeToFile('myproject/shot1. png'， "png')

@@ -1,0 +1,31 @@
+第6章 “系统测试
+详细的帮助信息可以参考文档 https://github. com/appiumy/appiumy/blobymaster/docs/
+en/ writing-running-appiumy/caps. md。
+色 Appium                                                                           一   口   X
+File View Help
+Appium Server 。 Select Cloud Providers
+RemoteHos | 127001                                  Remotepor
+Remote path 。 /wd/hub                                   SSL
+> Advanced Settings
+Desired Capabilities 。。 Saved Capability Sets 3 。。 Attach to Session.
+platformName            tedt                         Android                  白        JSON Representation
+platommversion                ted                                      11                                   白
+automationName     te              uiautomator2       白     人 和                      反
+o              Cgprpaamnpal | 日。 -earomaclaaamen -ulartoatoran，
+ 全本本本本届             十     ， app": "CiVWppsVVbaidumap-apk"
+@ Desired Capabilities Documentation                                                                                                     Saveps。         Sar sesion
+上述参数填写后单击 Start Session 按钮,在界面左侧会出现手机 App 界面,单击某个元
+素,在界面右侧会显示元素信息 ,如图 6-24 所示。获取的元素信息如 id、xpath 可用于编写测
+试脚本进行元素定位, 例如, Driver. findElement (By. id com. baidu。BaiduMap: id/
+tvSearchBoxInput”). sendKeys(“西单商场”) 。
+首先需要安装 JavaJDK (https://www. oracle. comy/java/technologies/downloads/ ) , 并
+设置JAVA_HOME、PATH 环境变量。
+测试 iDOS 需要下载安装 XCode,测试 Android App 需要安装 Android SDK 和 Android
+API。以测试 Android App 为例,设置 Android SDK 所在路径 ANDROID_HOME, 把
+<android-sdk >/tools/bin 和 platform-tools 两个目录加入 PATH 路径,在 Android Studio 界
+面上单击“More Actions”进入 SDK manager,安装需要测试的 Android API,如图 6-25 所示 。
+对应测试脚本的开发语言及其集成开发环境,如果选择 Java 作为开发语言就需要安装
+IntelliJ IDEA 或者 Eclipse,如果选择 Python 作为开发语言则需要安装 Python 和 PyCharm。
+接下来在 Appium 官网上下载 Appium 安装包(已包含 Node. js) ,安装 Appium Server。
+Appium 提供了一个环境诊断工具 appium-doctor,通过“npm install -g appium-doctor”命令安
+装 ,并执行“addpium-doctor”命令检查 Appium 所依赖的相关环境变量以及安装包是否都已

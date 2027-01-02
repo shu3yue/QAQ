@@ -1,0 +1,75 @@
+软件测试方法和技术(第4版)
+
+Leaks、Allocations 等。从 iDOS9. 3 版本开始,XCode 提供了新的测试框架 XCTest,可以用来
+
+执行iD0S App 单元测试.集成测试和 UI测试,UI Automation 就从 Instruments 中移除了。
+自动化测试框架 XCTest 提供了多种测试类,例如,XCTestCase 是 XCTest 的子类,定义
+
+测试用例 .测试方法,并运行测试; XCTestSuite 也是 XCTest 的子类,用来管理测试用例集。
+
+UI测试类主要有以下几类。
+
+(1 ) XCUIElement: 定义元素的操作事件,遵循 XCUIElementAttributes 和
+XCUIElementTypeQueryProvider 协议,XCUIElementTypeQueryProvider 协议实现查询所
+有的 UI元素对象,XCUIElementAttributes 则表示元素的属性。
+
+(2) XCUIApplication: 继承自 XCUIElement 类 ,实现了 App 的 launch \active terminal、
+state 等功能。
+
+(3) XCUIElementQuery: 元素查询定位。
+
+XCTest 提供了很多测试断言,例如,XCTAssert (expression，format...) 表示如果
+expression 满足,则测试通过 ,否则输出对应 format 的错误。除了 XCTAssert 外,还有以下和常
+用的断言 。
+
+XCTFail(format...)
+
+XCTRssertTrue(expression, format...)
+
+XCTRssertFalse(expression, format...)
+
+XCTRssertEqual(expressionl, expression2，format...)
+
+XCTRssertNotEqual(expressionl, expression2，format...)
+
+XCTRssertEqualWithRccuracy(expressionl,expression2，accuracy，format...)
+
+XCTIRssertNotEqualWithhccuracy(expressionl, expression2，accuracy，format...)
+
+XCTRssertNil (expression, format...)
+
+XCTRssertNotNil(expression, format...)
+
+XCTest 测试代码示例如下。
+
+class CalcUITests: XCTestCase{
+
+let app = XCUIRpplication()            //获取 XCUIRpplication 对象
+
+override funcsetUp() {
+super. setUp()
+continueRafterFailure = false
+XCUIRpplication(). launch( )        //XCUIRApplication 加载
+
+}
+
+override functearDown() {
+
+super.tearDowmn( )
+
+}
+
+functestaddition() {
+
+//查询到 app 的元素,并发送事件
+
+app.buttons["6" ].tap()
+
+app.buttons[" + "].tap()
+
+app. buttons["2"].tap()
+
+app.buttons[" = "].tap()
+
+if let textFieldValue = app.textFields["display"].value as? String {
+XCTRAssertTrue(textFieldValue == "8"，"Part 1 failed.")
